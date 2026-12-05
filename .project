@@ -1,0 +1,72 @@
+[package]
+	name = "l3"
+	version = "0.1.0"
+	description = "LLVM -> Luau (\"ll2l\", or, \"l3\")"
+	authors = ["felixsidzed"]
+	license = "MIT"
+	repository = "https://github.com/felixsidzed/l3"
+	lang = "c++"
+	std = "c++20"
+
+[bsquet]
+	jobs = 8
+	executor = "thread"
+	profile = "debug"
+	target = ""
+	depsDir = "deps"
+	outDir = "build/${profile.name}"
+	langs = []
+	plugins = []
+	verbose = false
+	quiet = false
+	default = "build"
+
+[profile.debug]
+	flags = ["-O2", "-g", "-Wall", "-Wextra"]
+	defines = ["DEBUG"]
+
+[profile.release]
+	flags = ["-O2", "-Wall", "-Wextra"]
+	defines = ["NDEBUG"]
+
+[hooks]
+	prebuild = []
+	prelink = []
+	postbuild = []
+
+[target.l3]
+	type = "exe"
+	lang = "c++"
+	src = ["src/**/*.cpp", "deps/luau/**/*.cpp"]
+	exclude = []
+	include = ["include", "deps/luau"]
+	defines = []
+	flags = []
+	libs = ["/usr/lib64/libLLVM.so"]
+	libdirs = []
+	ldflags = []
+	compiler = ""
+	out = ""
+	deps = ["luau"] # cant add llvm as a dep because they are retards who cant ship llvm-c
+	needs = []
+	build = []
+	run = ["sh", "./run.sh", "${bsquet.outDir}/l3"]
+
+[target.l3.hooks]
+	prebuild = []
+	prelink = []
+	postbuild = []
+
+[prebuild]
+
+[deps.luau]
+	github = "luau-lang/luau"
+	flatten = true
+	noflatten = ["Luau/*"]
+	include = [
+		"Ast/**/*.cpp",			"Ast/**/*.h",
+		"Bytecode/**/*.cpp",	"Bytecode/**/*.h",
+		"Compiler/**/*.cpp",	"Compiler/**/*.h",
+		"VM/**/*.cpp",			"VM/**/*.h",
+		"Common/**/*.cpp",		"Common/**/*.h",
+	]
