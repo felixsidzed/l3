@@ -13,7 +13,7 @@ bsquet run
 
 ## Dependencies
 
-- `llvm/llvm-project[@llvmorg-23.1.7]`
+- `luau-lang/luau`
 
 ## License
 

@@ -1,5 +1,4 @@
 #include "lifter.h"
-#include "llutil.h"
 
 #include <charconv>
 
@@ -81,9 +80,12 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 
 	switch (LLVMGetValueKind(val)) {
 	case LLVMConstantIntValueKind: {
-		if (LLVMGetIntTypeWidth(LLVMTypeOf(val)) == 1)
+		uint32_t bits = LLVMGetIntTypeWidth(LLVMTypeOf(val));
+		if (bits == 1)
 			return LLVMConstIntGetZExtValue(val) ? "true" : "false";
-		return std::to_string(LLVMConstIntGetSExtValue(val));
+		if (bits >= 64)
+			return std::to_string(LLVMConstIntGetSExtValue(val));
+		return std::to_string(LLVMConstIntGetZExtValue(val));
 	}
 
 	case LLVMConstantFPValueKind: {
@@ -107,16 +109,28 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 	case LLVMPoisonValueValueKind:
 		return "nil";
 
+	case LLVMArgumentValueKind: {
+		const l3::string& name = lname(LLVMGetValueName(val));
+		if (name && !name.empty())
+			return name;
+
+		LLVMValueRef fn = LLVMGetParamParent(val);
+		uint32_t count = LLVMCountParams(fn);
+		for (unsigned i = 0; i < count; i++) {
+			if (LLVMGetParam(fn, i) == val)
+				return "a" + std::to_string(i);
+		}
+		return "nil";
+	}
+
 	// TODO: make some indexes go into premade tables prob ig idk
 	case LLVMFunctionValueKind:
 	case LLVMGlobalVariableValueKind:
-	case LLVMArgumentValueKind:
 	case LLVMGlobalAliasValueKind:
 	case LLVMGlobalIFuncValueKind: {
-		size_t length = 0;
-		const char* name = LLVMGetValueName2(val, &length);
-		if (name && length)
-			return l3::string(name, length);
+		const l3::string& name = lname(LLVMGetValueName(val));
+		if (name)
+			return name;
 		return "nil";
 	}
 
@@ -203,15 +217,30 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 	}
 
 	case LLVMConstantArrayValueKind:
-	case LLVMConstantVectorValueKind:
-	case LLVMConstantDataArrayValueKind:
-	case LLVMConstantDataVectorValueKind: {
+	case LLVMConstantVectorValueKind: {
 		l3::string result = "{";
 		uint32_t count = LLVMGetNumOperands(val);
+
 		for (uint32_t i = 0; i < count; i++) {
 			if (i) result += ", ";
 			result += liftValue(LLVMGetOperand(val, i));
 		}
+
+		return result + "}";
+	}
+
+	case LLVMConstantDataArrayValueKind:
+	case LLVMConstantDataVectorValueKind: {
+		l3::string result = "{";
+		uint32_t count = LLVMGetArrayLength(LLVMTypeOf(val));
+
+		for (uint32_t i = 0; i < count; i++) {
+			if (i) result += ", ";
+
+			LLVMValueRef element = LLVMGetAggregateElement(val, i);
+			result += liftValue(element);
+		}
+
 		return result + "}";
 	}
 
@@ -234,4 +263,13 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 	default:
 		return "nil";
 	}
+}
+
+l3::string Lifter::lname(l3::string name) {
+	std::replace_if(name.data(), name.data() + name.length(),
+		[](unsigned char c) {
+			return !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_');
+		}, '_'
+	);
+	return name;
 }
