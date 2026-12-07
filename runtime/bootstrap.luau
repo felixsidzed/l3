@@ -24,21 +24,100 @@ local function mgetpage(va: number)
 	return page
 end
 
+local sz4ty = {
+	u8 = 1, i8 = 1,
+	u16 = 2, i16 = 2,
+	u32 = 4, i32 = 4,
+	f32 = 4,
+	u64 = 8, i64 = 8,
+	f64 = 8,
+}
+
+-- TODO: this sucks!
 local function mread(ty: string, va: number, count: number?)
-	if ty == "ptr" then
-		return buffer.readu32(mgetpage(va), va % PAGESIZE) + bit32.rshift(buffer.readu32(mgetpage(va + 4), (va + 4) % PAGESIZE), 0x100000)
+	if ty == "raw" then
+		if not count or count <= 0 then
+			return ""
+		end
+
+		local parts: {string} = {}
+
+		while count > 0 do
+			local n = math.min(count, PAGESIZE - va % PAGESIZE)
+			table.insert(parts, buffer.readstring(mgetpage(va), va % PAGESIZE, n))
+			va += n
+			count -= n
+		end
+
+		return table.concat(parts)
+	elseif ty == "ptr" then
+		return mread("u32", va) + mread("u32", va + 4) * 0x100000000
 	else
-		return (buffer :: any)[`read{ty}`](mgetpage(va), va % PAGESIZE, count)
+		local size = sz4ty[ty]
+		assert(size, `unsupported read type: {ty}`)
+		if va % PAGESIZE + size <= PAGESIZE then
+			return (buffer :: any)[`read{ty}`](mgetpage(va), va % PAGESIZE)
+		end
+
+		local bytes = mread("raw", va, size)
+		return (buffer :: any)[`read{ty}`](buffer.fromstring(bytes))
 	end
 end
 
 local function mwrite(ty: string, va: number, value: any, count: number?)
-	if ty == "ptr" then
-		buffer.writeu32(mgetpage(va), va % PAGESIZE, bit32.band(value))
-		buffer.writeu32(mgetpage(va + 4), (va + 4) % PAGESIZE, bit32.rshift(value, 20))
+	if ty == "raw" then
+		local i = 1
+		local len = #value
+
+		while i <= len do
+			local n = math.min(len - i + 1, PAGESIZE - va % PAGESIZE)
+			buffer.writestring(mgetpage(va), va % PAGESIZE, value:sub(i, i + n - 1))
+			va += n
+			i += n
+		end
+
+		return
+	elseif ty == "ptr" then
+		mwrite("u32", va, bit32.band(value, 0xFFFFFFFF))
+		mwrite("u32", va + 4, bit32.rshift(value, 32))
+		return
 	else
-		(buffer :: any)[`write{ty}`](mgetpage(va), va % PAGESIZE, value, count)
+		local size = sz4ty[ty]
+		assert(size, `unsupported write type: {ty}`)
+		if va % PAGESIZE + size <= PAGESIZE then
+			(buffer :: any)[`write{ty}`](mgetpage(va), va % PAGESIZE, value)
+			return
+		end
+
+		local temp = buffer.create(size)
+		;(buffer :: any)[`write{ty}`](temp, 0, value)
+		mwrite("raw", va, buffer.tostring(temp))
 	end
+end
+
+local function mreadbounded(va: number, len: number): string
+	if len <= 0 then
+		return ""
+	end
+
+	local parts: {string} = {}
+
+	while len > 0 do
+		local n = math.min(len, PAGESIZE - va % PAGESIZE)
+		local data: string = mread("raw", va, n)
+		local nul = data:find("\0", 1, true)
+
+		if nul then
+			table.insert(parts, data:sub(1, nul - 1))
+			break
+		end
+
+		table.insert(parts, data)
+		va += n
+		len -= n
+	end
+
+	return table.concat(parts)
 end
 
 local env: any = {
@@ -46,6 +125,7 @@ local env: any = {
 
 	mread = mread,
 	mwrite = mwrite,
+	mreadbounded = mreadbounded,
 
 	-- TODO: find out the limits
 	_functab = {},
@@ -82,16 +162,39 @@ env._mbuiltins = pstr
 
 local help = { atexit = {} :: any }
 do
-	function help.readcstr(va: number)
-		local p = va
-		local s = {}
-		while true do
-			local ch = mread("u8", p)
-			if ch == 0 then break end
-			table.insert(s, string.char(ch))
-			p += 1
+	function help.readcstr(va: number, len: number?): string
+		local parts: {string} = {}
+
+		while len == nil or len > 0 do
+			local n = len and math.min(len, PAGESIZE - va % PAGESIZE) or PAGESIZE - va % PAGESIZE
+			local data: string = mread("raw", va, n)
+			local nul = data:find("\0", 1, true)
+
+			if nul then
+				table.insert(parts, data:sub(1, nul - 1))
+				break
+			end
+
+			table.insert(parts, data)
+			va += n
+
+			if len then
+				len -= n
+			end
 		end
-		return table.concat(s)
+
+		return table.concat(parts)
+	end
+
+	function help.builtinstaticstr(s: string): number
+		local p: number = env._mbuiltins
+		for i = 1, #s do
+			env.mwrite("u8", p + i - 1, s:byte(i))
+		end
+
+		env.mwrite("u8", p + #s, 0)
+		env._mbuiltins += #s + 1
+		return p
 	end
 
 	help.etrap = newproxy(false)

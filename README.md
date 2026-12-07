@@ -6,9 +6,9 @@ LLVM -> Luau ("ll2l", or, "l3")
 
 ## Progress
 
-- **libc**: 25/119 (21.0%)
+- **libc**: 115/121 (95.0%)
 - **libstdc++**: 0/104 (0.0%)
-**Overall: 25/223 (11.2%)**
+**Overall: 115/225 (51.1%)**
 
 ## Build
 

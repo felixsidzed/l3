@@ -1,9 +1,7 @@
-#include <cstdio>
-#include <cstdint>
+#include <cstdlib>
 
 int main(int argc, char** argv) {
-	printf("argc = %d | argv = 0x%x\n", argc, (uint32_t)(uintptr_t)argv);
-	for (int i = 0; i < argc; i++)
-		printf("  #%d: %s\n", i, argv[i]);
-	return 0;
+	volatile int* p = (volatile int*)malloc(sizeof(argv));
+	*p = argc;
+	return *p;
 }

@@ -9,13 +9,16 @@ type File = {
 	mode: string,
 	fileno: number,
 	content: {string},
+	size: number,
 	position: number,
 	closed: boolean,
 	error: boolean,
+	eof: boolean,
+	dirty: boolean,
 	standard: boolean?,
 }
 
-local fs = (require :: any)("@merry/fs")
+const fs = (require :: any)("@merry/fs")
 
 return function(env: {[string]: any}, help: any)
 	local function contentString(file: File, trim: boolean?): string
@@ -27,21 +30,28 @@ return function(env: {[string]: any}, help: any)
 			end
 			return table.concat(t)
 		else
-			return table.concat(file.content)
+			if #file.content > 1 then
+				file.content = {table.concat(file.content)}
+			end
+
+			return file.content[1] or ""
 		end
 	end
 
-	local no2file = {}
-	local function newFile(path: string?, mode: string, content: string?, standard: boolean?): File
+	local no2file: {[number]: File} = {}
+	local function newFile(path: string?, mode: string, content: string?, standard: boolean?, fileno: number?): File
 		local value = content or ""
 		local t = {
 			path = path,
 			mode = mode,
-			fileno = #no2file + 1,
+			fileno = fileno or #no2file + 1,
 			content = if #value > 0 then {value} else {},
+			size = #value,
 			position = if mode:find("a") then #value else 0,
 			closed = false,
 			error = false,
+			eof = false,
+			dirty = false,
 			standard = standard,
 		}
 		no2file[t.fileno] = t
@@ -57,18 +67,77 @@ return function(env: {[string]: any}, help: any)
 	env.stdout = env._mbuiltins; env.mwrite("u32", env._mbuiltins, stdout.fileno); env._mbuiltins += 4
 	env.stderr = env._mbuiltins; env.mwrite("u32", env._mbuiltins, stderr.fileno); env._mbuiltins += 4
 
+	local function readable(file: File): boolean
+		return file.mode:sub(1, 1) == "r" or file.mode:find("+", 1, true) ~= nil
+	end
+
+	local function writable(file: File): boolean
+		return file.mode:sub(1, 1) ~= "r" or file.mode:find("+", 1, true) ~= nil
+	end
+
+	local function save(file: File): boolean
+		local path = file.path
+		if path == nil then
+			return true
+		end
+
+		if fs.writeFile(path, contentString(file)) == false then
+			file.error = true
+			return false
+		end
+
+		file.dirty = false
+		return true
+	end
+
 	local function fflush(file: File)
-		if file == stdout or file == stderr then
+		if file.standard == true and file ~= stdin then
 			if #file.content > 0 then
 				print(contentString(file, true))
 				table.clear(file.content)
 			end
+		elseif file.dirty and not file.closed then
+			save(file)
 		end
 	end
 
 	local function flush()
 		fflush(stdout)
 		fflush(stderr)
+
+		for _, file in no2file do
+			if file.dirty and not file.closed then
+				save(file)
+			end
+		end
+	end
+
+	local function putData(file: File, data: string)
+		if #data == 0 then
+			return
+		end
+
+		if file.mode:find("a") then
+			file.position = file.size
+		end
+
+		if file.position > file.size then
+			table.insert(file.content, string.rep("\0", file.position - file.size))
+			file.size = file.position
+		end
+
+		if file.position == file.size then
+			table.insert(file.content, data)
+			file.size += #data
+		else
+			local current = contentString(file)
+			local joined = current:sub(1, file.position) .. data .. current:sub(file.position + #data + 1)
+			file.content = {joined}
+			file.size = #joined
+		end
+
+		file.position += #data
+		file.dirty = true
 	end
 
 	local function writeStream(file: File, data: string)
@@ -77,30 +146,66 @@ return function(env: {[string]: any}, help: any)
 			return
 		end
 
-		if #data > 0 then
-			table.insert(file.content, data)
-		end
+		if file.standard == true then
+			local last = data:find("\n[^\n]*$")
+			if last then
+				table.insert(file.content, data:sub(1, last))
+				fflush(file)
 
-		if (file == stdout or file == stderr) and data:find("\n", 1, true) then
-			fflush(file)
+				if last < #data then
+					table.insert(file.content, data:sub(last + 1))
+				end
+			elseif #data > 0 then
+				table.insert(file.content, data)
+			end
+		else
+			putData(file, data)
 		end
 	end
 
-	-- TODO: proper formatting
-	local function format(pfmt: ptr, args: va_list): string
-		local i = 1
-		local fmt = help.readcstr(pfmt)
+	local function fscan(file: File, fmt: string, args: va_list): number
+		local result, newpos, eof = help.fmtscan(contentString(file), file.position, fmt, args)
+		file.position = newpos
 
-		fmt = fmt:gsub("%%[+-#0 ]*%d*%.?%d*[hlLzjt]*[diouxXfFeEgGaAcspn]", function(specifier)
-			if specifier:sub(-1) == "s" then
-				args[i] = help.readcstr(args[i])
+		if eof then
+			file.eof = true
+		end
+
+		return result
+	end
+
+	local function openContent(path: string, mode: string): string?
+		local first = mode:sub(1, 1)
+		if first ~= "r" and first ~= "w" and first ~= "a" then
+			env.set_errno(22) -- EINVAL
+			return nil
+		end
+
+		if first == "w" then
+			if fs.writeFile(path, "") == false then
+				env.set_errno(13) -- EACCES
+				return nil
 			end
 
-			i += 1
-			return specifier
-		end)
+			return ""
+		end
 
-		return string.format(fmt, table.unpack(args))
+		local existing = fs.readFile(path)
+		if existing == nil then
+			if first == "r" then
+				env.set_errno(2) -- ENOENT
+				return nil
+			end
+
+			if fs.writeFile(path, "") == false then
+				env.set_errno(13) -- EACCES
+				return nil
+			end
+
+			return ""
+		end
+
+		return existing
 	end
 
 	table.insert(help.atexit, flush)
@@ -110,7 +215,7 @@ return function(env: {[string]: any}, help: any)
 	end
 
 	function env.vprintf(fmt: ptr, args: va_list): number
-		local value = format(fmt, args)
+		local value = help.format(fmt, args)
 		writeStream(stdout, value)
 		return #value
 	end
@@ -127,7 +232,7 @@ return function(env: {[string]: any}, help: any)
 
 	function env.fputs(str: ptr, fileno: number): number
 		local stream = no2file[fileno]
-		if not stream or stream == stdin or stream.closed then
+		if not stream or stream.closed or not writable(stream) then
 			env.set_errno(9) -- EBADF
 			return -1
 		end
@@ -139,7 +244,7 @@ return function(env: {[string]: any}, help: any)
 
 	function env.fputc(char: number, fileno: number): number
 		local stream = no2file[fileno]
-		if not stream or stream == stdin or stream.closed then
+		if not stream or stream.closed or not writable(stream) then
 			env.set_errno(9) -- EBADF
 			return -1
 		end
@@ -148,8 +253,10 @@ return function(env: {[string]: any}, help: any)
 		return char
 	end
 
+	env.putc = env.fputc
+
 	function env.fflush(fileno: number?): number
-		if fileno == nil then
+		if fileno == nil or fileno == 0 then
 			flush()
 		else
 			local stream = no2file[fileno]
@@ -169,12 +276,12 @@ return function(env: {[string]: any}, help: any)
 
 	function env.vfprintf(fileno: number, fmt: ptr, args: va_list): number
 		local stream = no2file[fileno]
-		if not stream or stream.closed or stream == stdin then
+		if not stream or stream.closed or not writable(stream) then
 			env.set_errno(9) -- EBADF
 			return -1
 		end
 
-		local value = format(fmt, args)
+		local value = help.format(fmt, args)
 		writeStream(stream, value)
 		return #value
 	end
@@ -184,8 +291,8 @@ return function(env: {[string]: any}, help: any)
 	end
 
 	function env.vsprintf(buffer: ptr, fmt: ptr, args: va_list): number
-		local value = format(fmt, args)
-		env.mwrite("string", buffer, value .. "\0")
+		local value = help.format(fmt, args)
+		help.writeraw(buffer, value .. "\0")
 		return #value
 	end
 
@@ -194,38 +301,97 @@ return function(env: {[string]: any}, help: any)
 	end
 
 	function env.vsnprintf(buffer: ptr, size: number, fmt: ptr, args: va_list): number
-		local value = format(fmt, args)
+		local value = help.format(fmt, args)
 		local written = value:sub(1, math.max(0, size - 1))
 
 		if size > 0 then
-			env.mwrite("string", buffer, written .. "\0")
+			help.writeraw(buffer, written .. "\0")
 		end
 
 		return #value
 	end
 
-	function env.fopen(path: ptr, mode: ptr): number?
-		local filePath = help.readcstr(path)
-		local fileMode = help.readcstr(mode)
-		local content = ""
+	function env.scanf(fmt: ptr, ...: any): number
+		return env.vfscanf(stdin.fileno, fmt, {...})
+	end
 
-		if fileMode:find("r") or fileMode:find("a") then
-			local existing = fs.readFile(filePath)
-			if existing == nil and fileMode:find("r") and not fileMode:find("%+") then
-				env.set_errno(2) -- ENOENT
-				return nil
-			end
-			content = existing or ""
-		elseif not fileMode:find("w") then
-			env.set_errno(22) -- EINVAL
-			return nil
+	function env.vscanf(fmt: ptr, args: va_list): number
+		return env.vfscanf(stdin.fileno, fmt, args)
+	end
+
+	function env.fscanf(fileno: number, fmt: ptr, ...: any): number
+		return env.vfscanf(fileno, fmt, {...})
+	end
+
+	function env.vfscanf(fileno: number, fmt: ptr, args: va_list): number
+		local file = no2file[fileno]
+		if not file or file.closed or not readable(file) then
+			env.set_errno(9) -- EBADF
+			return -1
 		end
 
-		if fileMode:find("w") then
-			content = ""
+		return fscan(file, help.readcstr(fmt), args)
+	end
+
+	function env.sscanf(str: ptr, fmt: ptr, ...: any): number
+		return env.vsscanf(str, fmt, {...})
+	end
+
+	function env.vsscanf(str: ptr, fmt: ptr, args: va_list): number
+		return help.fmtscan(help.readcstr(str), 0, help.readcstr(fmt), args)
+	end
+
+	function env.fopen(path: ptr, mode: ptr): number
+		local filePath = help.readcstr(path)
+		local fileMode = help.readcstr(mode)
+
+		local content = openContent(filePath, fileMode)
+		if content == nil then
+			return 0
 		end
 
 		return newFile(filePath, fileMode, content).fileno
+	end
+
+	function env.freopen(path: ptr, mode: ptr, fileno: number): number
+		local file = no2file[fileno]
+		if not file then
+			env.set_errno(9) -- EBADF
+			return 0
+		end
+
+		local fileMode = help.readcstr(mode)
+		local filePath = if path == 0 then file.path else help.readcstr(path)
+		if filePath == nil then
+			if file.standard == true then
+				return fileno
+			end
+
+			env.set_errno(9) -- EBADF
+			return 0
+		end
+
+		if not file.closed then
+			fflush(file)
+		end
+
+		local content = openContent(filePath, fileMode)
+		if content == nil then
+			file.closed = true
+			return 0
+		end
+
+		file.path = filePath
+		file.mode = fileMode
+		file.content = if #content > 0 then {content} else {}
+		file.size = #content
+		file.position = if fileMode:find("a") then #content else 0
+		file.closed = false
+		file.error = false
+		file.eof = false
+		file.dirty = false
+		file.standard = false
+		return fileno
 	end
 
 	function env.fclose(fileno: number): number
@@ -235,17 +401,14 @@ return function(env: {[string]: any}, help: any)
 			return -1
 		end
 
-		if file.mode:find("w") or file.mode:find("a") or file.mode:find("%+") then
-			fs.writeFile(file.path, contentString(file))
-			if not file.path then
-				file.error = true
-				env.set_errno(5) -- EIO
-				return -1
-			end
+		local result = 0
+		if file.dirty and not save(file) then
+			env.set_errno(5) -- EIO
+			result = -1
 		end
 
 		file.closed = true
-		return 0
+		return result
 	end
 
 	function env.fread(buffer: ptr, size: number, count: number, fileno: number): number
@@ -260,7 +423,7 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		if not file.mode:find("r") then
+		if not readable(file) then
 			env.set_errno(9) -- EBADF
 			return 0
 		end
@@ -271,7 +434,11 @@ return function(env: {[string]: any}, help: any)
 		file.position += #chunk
 
 		if #chunk > 0 then
-			env.mwrite("string", buffer, chunk)
+			help.writeraw(buffer, chunk)
+		end
+
+		if #chunk < length then
+			file.eof = true
 		end
 
 		return math.floor(#chunk / size)
@@ -289,27 +456,13 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		if not file.mode:find("w") and not file.mode:find("a") and not file.mode:find("%+") then
+		if not writable(file) then
 			env.set_errno(9) -- EBADF
 			return 0
 		end
 
-		if not file.mode:find("w") and not file.mode:find("a") and not file.mode:find("%+") then
-			return 0
-		end
-
-		local data = help.read(buffer, size * count)
-		local current = contentString(file)
-		local before = current:sub(1, file.position)
-		local after = current:sub(file.position + #data + 1)
-
-		file.content = {}
-		if #before > 0 then table.insert(file.content, before) end
-		if #data > 0 then table.insert(file.content, data) end
-		if #after > 0 then table.insert(file.content, after) end
-
-		file.position += #data
-		return math.floor(#data / size)
+		writeStream(file, help.readraw(buffer, size * count))
+		return count
 	end
 
 	function env.fseek(fileno: number, offset: number, whence: number?): number
@@ -332,6 +485,7 @@ return function(env: {[string]: any}, help: any)
 		end
 
 		file.position = math.max(0, file.position)
+		file.eof = false
 		return 0
 	end
 
@@ -348,13 +502,13 @@ return function(env: {[string]: any}, help: any)
 		if file and not file.closed then
 			file.position = 0
 			file.error = false
+			file.eof = false
 		end
 	end
 
 	function env.feof(fileno: number): number
 		local file = no2file[fileno]
-		if not file then return 0 end
-		return file.position >= #contentString(file) and 1 or 0
+		return if file and file.eof then 1 else 0
 	end
 
 	function env.ferror(fileno: number): number
@@ -366,6 +520,7 @@ return function(env: {[string]: any}, help: any)
 		local file = no2file[fileno]
 		if file then
 			file.error = false
+			file.eof = false
 		end
 	end
 
@@ -397,8 +552,8 @@ return function(env: {[string]: any}, help: any)
 		return 0
 	end
 
-	function env.tmpfile(): number?
-		return nil
+	function env.tmpfile(): number
+		return newFile(nil, "w+", "").fileno
 	end
 
 	function env.tmpnam(): any
@@ -415,22 +570,65 @@ return function(env: {[string]: any}, help: any)
 
 	function env.fgetc(fileno: number): number
 		local file = no2file[fileno]
-		if not file or file.closed or not file.mode:find("r")  then
+		if not file or file.closed or not readable(file) then
 			env.set_errno(9) -- EBADF
 			return -1
 		end
 
+		local byte = contentString(file):byte(file.position + 1)
+		if byte == nil then
+			file.eof = true
+			return -1
+		end
+
 		file.position += 1
-		return contentString(file):byte(file.position) or -1
+		return byte
+	end
+
+	function env.fgets(buffer: ptr, size: number, fileno: number): ptr
+		local file = no2file[fileno]
+		if not file or file.closed or not readable(file) then
+			env.set_errno(9) -- EBADF
+			return 0
+		end
+
+		if size <= 0 then
+			return 0
+		end
+
+		local data = contentString(file)
+		if size == 1 then
+			help.writeraw(buffer, "\0")
+			return buffer
+		end
+
+		if file.position >= #data then
+			file.eof = true
+			return 0
+		end
+
+		local limit = math.min(#data, file.position + size - 1)
+		local newline = data:find("\n", file.position + 1, true)
+		local last = if newline and newline <= limit then newline else limit
+		local chunk = data:sub(file.position + 1, last)
+
+		file.position = last
+		if not (newline and newline <= limit) and #chunk < size - 1 then
+			file.eof = true
+		end
+
+		help.writeraw(buffer, chunk .. "\0")
+		return buffer
 	end
 
 	function env.ungetc(char: number, fileno: number): number
 		local file = no2file[fileno]
-		if not file or file.closed or file.position <= 0 then
+		if not file or file.closed or char % 4294967296 == 4294967295 or file.position <= 0 then
 			return -1
 		end
 
 		file.position -= 1
+		file.eof = false
 		return char
 	end
 
@@ -439,23 +637,27 @@ return function(env: {[string]: any}, help: any)
 		return if not stream or stream.closed then -1 else 0
 	end
 
-	function env.fgetpos(fileno: number): number
-		return env.ftell(fileno)
-	end
-
-	function env.fsetpos(fileno: number, position: number): number
+	function env.fgetpos(fileno: number, pos: ptr): number
 		local file = no2file[fileno]
 		if not file or file.closed then
 			env.set_errno(9) -- EBADF
 			return -1
 		end
 
-		if position < 0 then
-			env.set_errno(22) -- EINVAL
+		env.mwrite("u32", pos, file.position)
+		env.mwrite("u32", pos + 4, 0)
+		return 0
+	end
+
+	function env.fsetpos(fileno: number, pos: ptr): number
+		local file = no2file[fileno]
+		if not file or file.closed then
+			env.set_errno(9) -- EBADF
 			return -1
 		end
 
-		file.position = position
+		file.position = env.mread("u32", pos)
+		file.eof = false
 		return 0
 	end
 

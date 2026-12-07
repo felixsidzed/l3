@@ -1,89 +1,89 @@
 libc:
-	malloc
-	calloc
-	realloc
-	free
-	aligned_alloc
-	posix_memalign
-	memcpy
-	memmove
-	memset
-	memcmp
-	memchr
+	malloc x
+	calloc x
+	realloc x
+	free x
+	aligned_alloc x
+	posix_memalign x
+	memcpy x
+	memmove x
+	memset x
+	memcmp x
+	memchr x
 
-	strdup
-	strndup
+	strdup x
+	strndup x
 	strerror x
 	strerror_r x
-	strcoll
-	strxfrm
-	strtok
-	strtok_r
-	strcasestr
-	strspn
-	strcspn
-	strpbrk
-	strstr
-	strchr
-	strrchr
+	strcoll x
+	strxfrm x
+	strtok x
+	strtok_r x
+	strcasestr x
+	strspn x
+	strcspn x
+	strpbrk x
+	strstr x
+	strchr x
+	strrchr x
 
-	strtol
-	strtoll
-	strtoul
-	strtoull
-	strtof
-	strtod
-	strtold
-	strtoimax
-	strtoumax
+	strtol x
+	strtoll x
+	strtoul x
+	strtoull x
+	strtof x
+	strtod x
+	strtold x
+	strtoimax x
+	strtoumax x
 
-	sqrt
-	pow
-	exp
-	exp2
-	log
-	log2
-	log10
-	sin
-	cos
-	tan
-	asin
-	acos
-	atan
-	atan2
-	sinh
-	cosh
-	tanh
-	floor
-	ceil
-	trunc
-	round
-	fmod
-	remainder
-	hypot
-	nextafter
-	frexp
-	ldexp
-	modf
-	scalbn
+	sqrt x
+	pow x
+	exp x
+	exp2 x
+	log x
+	log2 x
+	log10 x
+	sin x
+	cos x
+	tan x
+	asin x
+	acos x
+	atan x
+	atan2 x
+	sinh x
+	cosh x
+	tanh x
+	floor x
+	ceil x
+	trunc x
+	round x
+	fmod x
+	remainder x
+	hypot x
+	nextafter x
+	frexp x
+	ldexp x
+	modf x
+	scalbn x
 
 	fopen x
-	freopen
+	freopen x
 	fclose x
 	fflush x
 	fread x
 	fwrite x
 	fgetc x
-	fgets
+	fgets x
 	fputc x
 	fputs x
 	printf x
 	fprintf x
 	sprintf x
 	snprintf x
-	scanf
-	fscanf
-	sscanf
+	scanf x
+	fscanf x
+	sscanf x
 	vprintf x
 	vfprintf x
 	vsprintf x
@@ -93,39 +93,41 @@ libc:
 	fgetpos x
 	fsetpos x
 	perror x
-	setvbuf
-	tmpfile
+	setvbuf x
+	tmpfile x
 	remove x
 	rename x
 
-	getenv
+	getenv x
 	system
-	abort
-	exit
-	_Exit
-	atexit
-	quick_exit
+	abort x
+	exit x
+	_Exit x
+	atexit x
+	quick_exit x
 	getpid
 	getuid
 	getgid
 
-	time
-	clock
-	difftime
-	mktime
-	gmtime
-	localtime
-	strftime
-	timespec_get
+	time x
+	clock x
+	difftime x
+	mktime x
+	gmtime x
+	localtime x
+	strftime x
+	timespec_get x
 
-	qsort
-	bsearch
-	setlocale
-	localeconv
-	signal
-	raise
-	longjmp
+	qsort x
+	bsearch x
+	setlocale x
+	localeconv x
+	signal x
+	raise x
+	longjmp x
+	setjmp
 
+# NEVERCOMING TM
 libstdc++:
 	__cxa_atexit
 	__cxa_finalize
