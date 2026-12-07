@@ -1,21 +1,14 @@
 #include <stdio.h>
+#include <stdint.h>
 
-int main(void) {
-    FILE* fp = fopen("output.txt", "w");
-    char buffer[64];
+int main() {
+	int64_t a = 5000000000ll;
+	int64_t b = 3000000000ll;
+	int64_t sum = a + b;
+	int64_t product = a * b;
 
-    printf("hi2\n");
-    puts("qwertyuiop");
-    putchar('A');
-    putchar('\n');
+	printf("Sum: %lld\n", (long long)sum);
+	printf("Product: %llu\n", (long long)product);
 
-    snprintf(buffer, sizeof(buffer), "42 = %d\n", 42);
-    fprintf(stdout, "%s", buffer);
-
-    perror("file status");
-    fputs("lorem ipsum dolor sit amen o algo\n", fp);
-    fprintf(fp, "muber: %d\n", 123);
-
-    fclose(fp);
-    return 0;
+	return 0;
 }

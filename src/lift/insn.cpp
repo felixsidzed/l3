@@ -123,14 +123,14 @@ static l3::string intbin64(LLVMOpcode op, const l3::string& a, const l3::string&
 	case LLVMXor:
 		return "bit32.bxor("+al+ ", "+bl+ "), bit32.bxor("+ah+ ", "+bh+ ")";
 
-	case LLVMMul: return "_i64.mul("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
-	case LLVMUDiv: return "_i64.udiv("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
-	case LLVMSDiv: return "_i64.sdiv("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
-	case LLVMURem: return "_i64.urem("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
-	case LLVMSRem: return "_i64.srem("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
-	case LLVMShl: return "_i64.shl("+al+ ", "+ah+ ", "+bl+ ")";
-	case LLVMLShr: return "_i64.lshr("+al+ ", "+ah+ ", "+bl+ ")";
-	case LLVMAShr: return "_i64.ashr("+al+ ", "+ah+ ", "+bl+ ")";
+	case LLVMMul: return "_i64_mul("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
+	case LLVMUDiv: return "_i64_udiv("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
+	case LLVMSDiv: return "_i64_sdiv("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
+	case LLVMURem: return "_i64_urem("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
+	case LLVMSRem: return "_i64_srem("+al+ ", "+ah+ ", "+bl+ ", "+bh+ ")";
+	case LLVMShl: return "_i64_shl("+al+ ", "+ah+ ", "+bl+ ")";
+	case LLVMLShr: return "_i64_lshr("+al+ ", "+ah+ ", "+bl+ ")";
+	case LLVMAShr: return "_i64_ashr("+al+ ", "+ah+ ", "+bl+ ")";
 	default: return "";
 	}
 }
@@ -259,11 +259,11 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 			return "";
 		if (db == 64) {
 			if (sb == 1) {
-				l3::string m = "(" + v + " and 0xFFFFFFFF or 0)";
+				const l3::string& m = "(" + v + " and 0xFFFFFFFF or 0)";
 				return m + ", " + m;
 			}
 
-			l3::string s = sext(sb, v);
+			const l3::string& s = sext(sb, v);
 			return s + ", bit32.arshift(" + s + ", 31)";
 		}
 		if (sb == 1)
@@ -276,7 +276,7 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 		if (!db || db == 1)
 			return "";
 		if (db == 64)
-			return (op == LLVMFPToUI ? "_i64.fptoui(" : "_i64.fptosi(") + v + ")";
+			return (op == LLVMFPToUI ? "_i64_fptoui(" : "_i64_fptosi(") + v + ")";
 		return wrap(db, "_trunc(" + v + ")");
 
 	case LLVMSIToFP:
@@ -312,7 +312,7 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 	case LLVMBitCast:
 	case LLVMAddrSpaceCast:
 	case LLVMFreeze:
-		// int64 <-> float bitcasts need real reinterpretation
+		// TODO: int64 <-> float bitcasts need real reinterpretation
 		if ((sb == 64) != (db == 64))
 			return "";
 		return v;
@@ -383,7 +383,7 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 			halves(operand(1), tl, th);
 			halves(operand(2), fl, fh);
 
-			l3::string c = operand(0);
+			const l3::string& c = operand(0);
 			expr = "(if " + c + " then " + tl + " else " + fl + "), (if " + c + " then " + th + " else " + fh + ")";
 		} else
 			expr = "(if " + operand(0) + " then " + operand(1) + " else " + operand(2) + ")";
@@ -418,7 +418,6 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 			l3::string iv = liftValue(idx);
 			uint32_t ib = intbits(LLVMTypeOf(idx));
 			if (ib == 64) {
-				// addresses are 32-bit, only the low half matters
 				l3::string ilo, ihi;
 				halves(iv, ilo, ihi);
 				iv = ilo;
@@ -470,11 +469,9 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 
 		if (isi64(ty)) {
 			LLVMTypeRef i32 = LLVMInt32TypeInContext(LLVMGetTypeContext(ty));
-			l3::string addr = liftValue(ptr);
+			const l3::string& addr = liftValue(ptr);
 
-			l3::string lo = vmread(i32, false, addr);
-			l3::string hi = vmread(i32, false, "(" + addr + " + 4)");
-			resultingInsn64("%s, %s", lo.c(), hi.c());
+			resultingInsn64("%s, %s", vmread(i32, false, addr).c(), vmread(i32, false, "(" + addr + " + 4)").c()); // Hi-C LoLz!
 			return;
 		}
 
@@ -495,7 +492,7 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 
 		if (isi64(vty)) {
 			LLVMTypeRef i32 = LLVMInt32TypeInContext(LLVMGetTypeContext(vty));
-			l3::string addr = liftValue(ptr);
+			const l3::string& addr = liftValue(ptr);
 
 			l3::string lo, hi;
 			halves(v, lo, hi);
@@ -599,11 +596,11 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 			return;
 		}
 
-		l3::string addr = operand(0);
-		l3::string val = operand(1);
+		const l3::string& addr = operand(0);
+		const l3::string& val = operand(1);
 
 		resultingInsn("%s", vmread(ty, false, addr).c());
-		l3::string old = liftValue(insn);
+		const l3::string& old = liftValue(insn);
 
 		uint32_t bits = intbits(ty);
 		l3::string next;
@@ -635,10 +632,10 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 			return;
 		}
 
-		l3::string addr = operand(0);
+		const l3::string& addr = operand(0);
 
 		resultingInsn("{%s, false}", vmread(vty, false, addr).c());
-		l3::string self = liftValue(insn);
+		const l3::string& self = liftValue(insn);
 
 		fputc('\n', out);
 		indent();

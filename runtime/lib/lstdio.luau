@@ -18,13 +18,17 @@ type File = {
 local fs = (require :: any)("@merry/fs")
 
 return function(env: {[string]: any}, help: any)
-	local function contentString(file: File): string
-		local t = table.clone(file.content)
-		local last = t[#t]
-		if last and last:sub(#last) == "\n" then
-			t[#t] = last:sub(1, #last - 1)
+	local function contentString(file: File, trim: boolean?): string
+		if trim then
+			local t = table.clone(file.content)
+			local last = t[#t]
+			if last and last:sub(#last) == "\n" then
+				t[#t] = last:sub(1, #last - 1)
+			end
+			return table.concat(t)
+		else
+			return table.concat(file.content)
 		end
-		return table.concat(t)
 	end
 
 	local no2file = {}
@@ -56,7 +60,7 @@ return function(env: {[string]: any}, help: any)
 	local function fflush(file: File)
 		if file == stdout or file == stderr then
 			if #file.content > 0 then
-				print(contentString(file))
+				print(contentString(file, true))
 				table.clear(file.content)
 			end
 		end
@@ -86,13 +90,90 @@ return function(env: {[string]: any}, help: any)
 	local function format(pfmt: ptr, args: va_list): string
 		local i = 1
 		local fmt = help.readcstr(pfmt)
+
+		fmt = fmt:gsub("%%([+-#0 ]*)(%d*)(%.?%d*)(l?l?)([diuoxX])", function(flags: string, width: string, precision: string, length: string, spec: string)
+			local hi = 0
+			local lo = args[i] % 0x100000000
+
+			if length == "ll" then
+				hi = args[i + 1] % 0x100000000
+				i += 2
+			else
+				i += 1
+			end
+
+			local result
+			if length == "l" then
+				if spec == "d" or spec == "i" then
+					result = tostring(lo >= 2147483648 and lo - 0x100000000 or lo)
+				else
+					result = tostring(lo)
+				end
+			else
+				local base = (spec == "x" or spec == "X") and 16
+					or spec == "o" and 8
+					or 10
+
+				local negative = (spec == "d" or spec == "i") and hi >= 2147483648
+
+				if negative then
+					lo = 0x100000000 - lo
+					if lo == 0x100000000 then
+						lo = 0
+					else
+						hi = 0xFFFFFFFF - hi
+					end
+
+					if lo ~= 0 then
+						hi -= 1
+					end
+				end
+
+				local digits = spec == "X" and "0123456789ABCDEF" or "0123456789abcdef"
+				result = ""
+
+				repeat
+					local qhi = math.floor(hi / base)
+					local rem = hi - qhi * base
+
+					local combined = rem * 0x100000000 + lo
+					local qlo = math.floor(combined / base)
+					local remainder = combined - qlo * base
+
+					result = digits:sub(remainder + 1, remainder + 1) .. result
+					lo, hi = qlo, qhi
+				until lo == 0 and hi == 0
+
+				if negative then
+					result = "-" .. result
+				end
+			end
+
+			local p = tonumber(precision:sub(2)) or 0
+			if precision ~= "" then
+				local sign = result:sub(1, 1) == "-" and "-" or ""
+				local body = sign ~= "" and result:sub(2) or result
+				result = sign .. string.rep("0", math.max(0, p - #body)) .. body
+			end
+
+			local w = tonumber(width) or 0
+			if #result < w then
+				local pad = string.rep(" ", w - #result)
+				result = flags:find("-", 1, true) and result .. pad or pad .. result
+			end
+
+			return result
+		end)
+
 		fmt = fmt:gsub("%%[+-#0 ]*%d*%.?%d*[hlLzjt]*[diouxXfFeEgGaAcspn]", function(specifier)
 			if specifier:sub(-1) == "s" then
 				args[i] = help.readcstr(args[i])
 			end
+
 			i += 1
 			return specifier
 		end)
+
 		return string.format(fmt, table.unpack(args))
 	end
 

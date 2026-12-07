@@ -6,8 +6,8 @@ const HIDE_RUNTIME_IN_STACK = false
 const fs = (require)("@merry/fs")
 
 local stdlib: any = {"lstdio", "linstrin", "lerrno"}
-for i, v in stdlib do
-	stdlib[i] = (require)(v)
+for i, v in fs.listDir("runtime/lib") do
+	stdlib[i] = (require)(`lib/{v:split(".")[1]}`)
 end
 
 local mpages = {}

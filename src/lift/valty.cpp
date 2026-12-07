@@ -45,9 +45,7 @@ l3::string Lifter::liftType(LLVMTypeRef val) {
 			LLVMGetParamTypes(val, params.data);
 
 		for (uint32_t i = 0; i < count; i++) {
-			if (i && i != count-1)
-				result += ", ";
-
+			if (i) result += ", ";
 			result += liftType(params[i]);
 		}
 
@@ -83,7 +81,11 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 		uint32_t bits = LLVMGetIntTypeWidth(LLVMTypeOf(val));
 		if (bits == 1)
 			return LLVMConstIntGetZExtValue(val) ? "true" : "false";
-		if (bits >= 64)
+		if (bits == 64) {
+			uint64_t v = LLVMConstIntGetZExtValue(val);
+			return std::to_string(v & 0xFFFFFFFFull) + ", " + std::to_string(v >> 32);
+		}
+		if (bits > 64)
 			return std::to_string(LLVMConstIntGetSExtValue(val));
 		return std::to_string(LLVMConstIntGetZExtValue(val));
 	}
@@ -106,8 +108,12 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 		return "nil";
 
 	case LLVMUndefValueValueKind:
-	case LLVMPoisonValueValueKind:
+	case LLVMPoisonValueValueKind: {
+		LLVMTypeRef ty = LLVMTypeOf(val);
+		if (LLVMGetTypeKind(ty) == LLVMIntegerTypeKind && LLVMGetIntTypeWidth(ty) == 64)
+			return "nil, nil"; // ?????????????????????????????????????????????????????
 		return "nil";
+	}
 
 	case LLVMArgumentValueKind: {
 		const l3::string& name = lname(LLVMGetValueName(val));
@@ -255,8 +261,13 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 	}
 
 	case LLVMInstructionValueKind: {
-		if (auto it = insnResult.find(val))
-			return "v" + std::to_string(*it);
+		if (auto it = insnResult.find(val)) {
+			LLVMTypeRef ty = LLVMTypeOf(val);
+			const l3::string id = std::to_string(*it);
+			if (LLVMGetTypeKind(ty) == LLVMIntegerTypeKind && LLVMGetIntTypeWidth(ty) == 64)
+				return "v" + id + "lo, v" + id + "hi";
+			return "v" + id;
+		}
 		return "nil";
 	} break;
 
