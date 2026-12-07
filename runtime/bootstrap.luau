@@ -101,7 +101,9 @@ end
 for _, f in stdlib do f(env, help) end
 
 env = setmetatable({}, { __index = env })
-assert(setfenv(assert(loadstring(fs.readFile("playground/out/test.luau"), "l3")), env))()
+for _, f in fs.listDir("playground/out") do
+	assert(setfenv(assert(loadstring(fs.readFile(`playground/out/{f}`), `@{f}`)), env))()
+end
 
 local succ, result = xpcall(env.main, function(err)
 	for _, f in help.atexit do f() end

@@ -1,0 +1,240 @@
+libc:
+	malloc
+	calloc
+	realloc
+	free
+	aligned_alloc
+	posix_memalign
+	memcpy
+	memmove
+	memset
+	memcmp
+	memchr
+
+	strdup
+	strndup
+	strerror x
+	strerror_r x
+	strcoll
+	strxfrm
+	strtok
+	strtok_r
+	strcasestr
+	strspn
+	strcspn
+	strpbrk
+	strstr
+	strchr
+	strrchr
+
+	strtol
+	strtoll
+	strtoul
+	strtoull
+	strtof
+	strtod
+	strtold
+	strtoimax
+	strtoumax
+
+	sqrt
+	pow
+	exp
+	exp2
+	log
+	log2
+	log10
+	sin
+	cos
+	tan
+	asin
+	acos
+	atan
+	atan2
+	sinh
+	cosh
+	tanh
+	floor
+	ceil
+	trunc
+	round
+	fmod
+	remainder
+	hypot
+	nextafter
+	frexp
+	ldexp
+	modf
+	scalbn
+
+	fopen x
+	freopen
+	fclose x
+	fflush x
+	fread x
+	fwrite x
+	fgetc x
+	fgets
+	fputc x
+	fputs x
+	printf x
+	fprintf x
+	sprintf x
+	snprintf x
+	scanf
+	fscanf
+	sscanf
+	vprintf x
+	vfprintf x
+	vsprintf x
+	vsnprintf x
+	fseek x
+	ftell x
+	fgetpos x
+	fsetpos x
+	perror x
+	setvbuf
+	tmpfile
+	remove x
+	rename x
+
+	getenv
+	system
+	abort
+	exit
+	_Exit
+	atexit
+	quick_exit
+	getpid
+	getuid
+	getgid
+
+	time
+	clock
+	difftime
+	mktime
+	gmtime
+	localtime
+	strftime
+	timespec_get
+
+	qsort
+	bsearch
+	setlocale
+	localeconv
+	signal
+	raise
+	longjmp
+
+libstdc++:
+	__cxa_atexit
+	__cxa_finalize
+	__cxa_guard_acquire
+	__cxa_guard_release
+	__cxa_guard_abort
+	__cxa_throw
+	__cxa_begin_catch
+	__cxa_end_catch
+	__cxa_rethrow
+	__cxa_allocate_exception
+	__cxa_free_exception
+	__cxa_pure_virtual
+	__cxa_deleted_virtual
+	__cxa_demangle
+	__gxx_personality_v0
+	__dynamic_cast
+	__cxa_thread_atexit
+
+	operator new
+	operator new[]
+	operator delete
+	operator delete[]
+
+	std::terminate
+	std::unexpected (legacy)
+	std::bad_alloc
+	std::bad_cast
+	std::bad_typeid
+	std::exception
+
+	std::ios_base runtime functions
+	std::basic_ios runtime functions
+	std::basic_istream runtime functions
+	std::basic_ostream runtime functions
+	std::basic_filebuf runtime functions
+	std::basic_stringbuf runtime functions
+	std::locale runtime functions
+	std::num_get facets
+	std::num_put facets
+	std::ctype facets
+
+	std::filesystem runtime functions
+	std::regex runtime functions
+	std::thread runtime functions
+	std::mutex runtime functions
+	std::condition_variable runtime functions
+	std::future runtime functions
+	std::random_device runtime functions
+
+	__stack_chk_fail
+	__stack_chk_guard
+	__cxa_guard_acquire
+	__cxa_guard_release
+	__cxa_guard_abort
+	__udivti3
+	__divti3
+	__umodti3
+	__modti3
+	__multi3
+	__ashlti3
+	__ashrti3
+	__lshrti3
+	__fixsfti
+	__fixdfti
+	__floattisf
+	__floattidf
+
+	__atomic_load
+	__atomic_load_n
+	__atomic_store
+	__atomic_store_n
+	__atomic_exchange
+	__atomic_exchange_n
+	__atomic_compare_exchange
+	__atomic_compare_exchange_n
+	__atomic_add_fetch
+	__atomic_sub_fetch
+	__atomic_and_fetch
+	__atomic_or_fetch
+	__atomic_xor_fetch
+	__atomic_nand_fetch
+	__atomic_fetch_add
+	__atomic_fetch_sub
+	__atomic_fetch_and
+	__atomic_fetch_or
+	__atomic_fetch_xor
+	__atomic_fetch_nand
+	__atomic_test_and_set
+	__atomic_clear
+	__atomic_thread_fence
+	__atomic_signal_fence
+	__atomic_always_lock_free
+	__atomic_is_lock_free
+
+	__sync_fetch_and_add
+	__sync_fetch_and_sub
+	__sync_fetch_and_or
+	__sync_fetch_and_and
+	__sync_fetch_and_xor
+	__sync_fetch_and_nand
+	__sync_add_and_fetch
+	__sync_sub_and_fetch
+	__sync_or_and_fetch
+	__sync_and_and_fetch
+	__sync_xor_and_fetch
+	__sync_nand_and_fetch
+	__sync_bool_compare_and_swap
+	__sync_val_compare_and_swap
+	__sync_synchronize
+	__sync_lock_test_and_set
+	__sync_lock_release
