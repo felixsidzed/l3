@@ -4,10 +4,11 @@
 const HIDE_RUNTIME_IN_STACK = false
 
 const fs = (require)("@merry/fs")
+const process = (require)("@merry/process")
 
-local stdlib: any = {"lstdio", "linstrin", "lerrno"}
+local stdlib: any = {}
 for i, v in fs.listDir("runtime/lib") do
-	stdlib[i] = (require)(`lib/{v:split(".")[1]}`)
+	table.insert(stdlib, (require)(`lib/{v:split(".")[1]}`))
 end
 
 local mpages = {}
@@ -42,8 +43,26 @@ local env: any = {
 	_mbuiltins	= 0x8000000,
 	_mglobals	= 0x10000000,
 	_mheap		= 0x20000000,
-	_mstack		= 0x40000000,
+	_mstack = 0x40000000
 }
+env._msp = env._mstack
+
+local argc = #process.args
+local argv = env._mbuiltins
+
+local pstr = argv + (argc + 1) * 4
+for i, arg in process.args do
+    mwrite("u32", argv + (i - 1) * 4, pstr)
+
+    for j = 1, #arg do
+        mwrite("u8", pstr + j - 1, string.byte(arg, j))
+    end
+
+    mwrite("u8", pstr + #arg, 0)
+    pstr += #arg + 1
+end
+
+mwrite("u32", argv + argc * 4, 0)
 
 local help = { atexit = {} :: any }
 do
@@ -58,6 +77,9 @@ do
 		end
 		return table.concat(s)
 	end
+
+	help.etrap = newproxy(false)
+	help.edebugtrap = newproxy(false)
 end
 
 for _, f in stdlib do f(env, help) end
@@ -65,7 +87,7 @@ for _, f in stdlib do f(env, help) end
 env = setmetatable({}, { __index = env })
 assert(setfenv(assert(loadstring(fs.readFile("playground/out/test.luau"), "l3")), env))()
 
-xpcall(env.main, function(err)
+local succ, result = xpcall(env.main, function(err)
 	for _, f in help.atexit do f() end
 	local lines = {}
 	for i, v in debug.traceback():split("\n") do
@@ -74,5 +96,8 @@ xpcall(env.main, function(err)
 		end
 	end
 	print(`\27[31m{err}\n\27[90m[\27[34mStack Begin\27[90m]\n\27[0m{table.concat(lines, "\n")}\n\27[90m[\27[34mStack End\27[90m]`)
-end, 0, 0)
+end, argc, argv)
 for _, f in help.atexit do f() end
+if succ then
+	print(`\nmain() returned {result}`)
+end

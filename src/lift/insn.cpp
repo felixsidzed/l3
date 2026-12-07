@@ -455,12 +455,12 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 			bytes = clo + " * " + num(size);
 		}
 
-		fprintf(out, "_mstack += (-_mstack) %% %u\n", align);
+		fprintf(out, "_msp += (-_msp) %% %u\n", align);
 		indent();
-		resultingInsn("%s", "_mstack");
+		resultingInsn("%s", "_msp");
 		fputc('\n', out);
 		indent();
-		fprintf(out, "_mstack += %s", bytes.c());
+		fprintf(out, "_msp += %s", bytes.c());
 		return;
 	}
 

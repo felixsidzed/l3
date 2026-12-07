@@ -60,11 +60,9 @@ void Lifter::liftModule(LLVMModuleRef M) {
 			if (i) fputs(", ", out);
 
 			LLVMValueRef param = LLVMGetParam(func, i);
-			l3::string pname;
+			l3::string pname = lname(LLVMGetValueName(param));
 			if (pname.empty())
 				pname = "a" + std::to_string(i);
-			else
-				pname = lname(LLVMGetValueName(param));
 			
 			LLVMTypeRef paramTy = LLVMTypeOf(param);
 			if (LLVMGetTypeKind(paramTy) == LLVMIntegerTypeKind && LLVMGetIntTypeWidth(paramTy) == 64)
@@ -74,22 +72,31 @@ void Lifter::liftModule(LLVMModuleRef M) {
 		}
 		fprintf(out, "): %s\n", liftType(LLVMGetReturnType(functy)).c());
 
-		depth++;
-		LLVMBasicBlockRef bb = LLVMGetFirstBasicBlock(func);
-		while (bb) {
+		depth++; {
 			ssaBump = 0;
+			loops.clear();
+			blocks.clear();
+			emitted.clear();
 
-			LLVMValueRef insn = LLVMGetFirstInstruction(bb);
-			while (insn) {
-				indent();
-				//fprintf(out, "--[[%s  ]] ", llstrvalue(insn).get());
-				liftInsn(bb, insn);
-				fputc('\n', out);
-				insn = LLVMGetNextInstruction(insn);
+			for (LLVMBasicBlockRef bb = LLVMGetFirstBasicBlock(func); bb; bb = LLVMGetNextBasicBlock(bb)) {
+				bbIndex[bb] = (uint32_t)blocks.size;
+				blocks.push(bb);
+				emitted.push(false);
 			}
-			bb = LLVMGetNextBasicBlock(bb);
-		}
-		depth--;
+
+			for (uint32_t i = 0; i < blocks.size; i++) {
+				for (LLVMValueRef phi = LLVMGetFirstInstruction(blocks[i]); phi && LLVMGetInstructionOpcode(phi) == LLVMPHI; phi = LLVMGetNextInstruction(phi)) {
+					uint32_t id = ssavar(phi);
+					indent();
+					if (is64(LLVMTypeOf(phi)))
+						fprintf(out, "local v%ulo: number, v%uhi: number\n", id, id);
+					else
+						fprintf(out, "local v%u: %s\n", id, liftType(LLVMTypeOf(phi)).c());
+				}
+			}
+
+			emitRegion(blocks[0], nullptr, true);
+		} depth--;
 
 		fprintf(out, "end\n_functab[%u] = %s\nmwrite(\"u32\", _mfunctab + %lu, %u)\n\n", functabBump, name.c(), mfunctabBump, functabBump);
 		mfunctabBump += 4;

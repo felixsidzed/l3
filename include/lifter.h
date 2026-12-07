@@ -13,6 +13,11 @@
 
 class Lifter { // technically raiser/lifter (instead of transpiler/translator) since luau is higher than llvm ir
 public:
+	struct Loop {
+		bool repeat;
+		LLVMBasicBlockRef header, latch, exit;
+	};
+
 	FILE* out; // this has to be a dogwhistle
 	LLVMTargetDataRef dl;
 
@@ -25,6 +30,11 @@ public:
 
 	uint32_t depth = 0;
 
+	l3::vector<Loop> loops;
+	l3::vector<bool> emitted;
+	l3::vector<LLVMBasicBlockRef> blocks;
+	l3::map<LLVMBasicBlockRef, uint32_t> bbIndex;
+
 	void liftModule(LLVMModuleRef M);
 	void liftInsn(LLVMBasicBlockRef bb, LLVMValueRef insn);
 
@@ -34,6 +44,23 @@ public:
 
 	l3::string vmread(LLVMTypeRef ty, bool sign, const l3::string& addr);
 	void vmwrite(LLVMTypeRef ty, bool sign, const l3::string& addr, const l3::string& val);
+
+	void liftCfg(LLVMValueRef func);
+	void emitBody(LLVMBasicBlockRef bb);
+	LLVMBasicBlockRef emitLoop(LLVMBasicBlockRef header);
+	LLVMBasicBlockRef emitIf(LLVMBasicBlockRef bb, bool tail);
+	void emitEdge(LLVMBasicBlockRef from, LLVMBasicBlockRef to);
+	void emitRegion(LLVMBasicBlockRef bb, LLVMBasicBlockRef stop, bool tail, bool entry = false);
+
+	bool isHeader(LLVMBasicBlockRef bb);
+	bool hasPhi(LLVMBasicBlockRef bb) {
+		LLVMValueRef first = LLVMGetFirstInstruction(bb);
+		return first && LLVMGetInstructionOpcode(first) == LLVMPHI;
+	}
+	l3::vector<bool> reach(LLVMBasicBlockRef from, uint32_t lo, uint32_t hi);
+	bool is64(LLVMTypeRef ty) { return LLVMGetTypeKind(ty) == LLVMIntegerTypeKind && LLVMGetIntTypeWidth(ty) == 64; }
+	LLVMBasicBlockRef succ(LLVMBasicBlockRef bb, uint32_t i) { return LLVMGetSuccessor(LLVMGetBasicBlockTerminator(bb), i); }
+	uint32_t nsucc(LLVMBasicBlockRef bb) { return LLVMGetNumSuccessors(LLVMGetBasicBlockTerminator(bb)); }
 
 	void indent() {
 		for (uint32_t i = 0; i < depth; i++)

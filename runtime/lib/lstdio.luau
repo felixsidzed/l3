@@ -105,7 +105,7 @@ return function(env: {[string]: any}, help: any)
 			local result
 			if length == "l" then
 				if spec == "d" or spec == "i" then
-					result = tostring(lo >= 2147483648 and lo - 0x100000000 or lo)
+					result = tostring(lo >= 0x80000000 and lo - 0x100000000 or lo)
 				else
 					result = tostring(lo)
 				end
@@ -114,7 +114,7 @@ return function(env: {[string]: any}, help: any)
 					or spec == "o" and 8
 					or 10
 
-				local negative = (spec == "d" or spec == "i") and hi >= 2147483648
+				local negative = (spec == "d" or spec == "i") and hi >= 0x80000000
 
 				if negative then
 					lo = 0x100000000 - lo

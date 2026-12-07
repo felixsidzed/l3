@@ -1,14 +1,17 @@
-#include <stdio.h>
-#include <stdint.h>
+#include <cstdint>
 
-int main() {
-	int64_t a = 5000000000ll;
-	int64_t b = 3000000000ll;
-	int64_t sum = a + b;
-	int64_t product = a * b;
+__attribute__((noinline)) int foo(int x, int y, volatile int* cond) {
+	int result;
 
-	printf("Sum: %lld\n", (long long)sum);
-	printf("Product: %llu\n", (long long)product);
+	if (*cond)
+		result = x;
+	else
+		result = y;
 
-	return 0;
+	return result + 1;
+}
+
+int main(int argc, char** argv) {
+	volatile int cond = argv != nullptr;
+	return foo(argc, (int)(uintptr_t)argv, &cond);
 }
