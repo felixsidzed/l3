@@ -10,6 +10,7 @@
 #include "core/set.h"
 #include "core/string.h"
 #include "core/vector.h"
+#include "llutil.h"
 
 class Lifter { // technically raiser/lifter (instead of transpiler/translator) since luau is higher than llvm ir
 public:

@@ -1,6 +1,7 @@
 --!strict
 --!optimize 2
 
+const PAGESIZE = 4096
 const HIDE_RUNTIME_IN_STACK = false
 
 const fs = (require)("@merry/fs")
@@ -13,22 +14,31 @@ end
 
 local mpages = {}
 local function mgetpage(va: number)
-	local pgidx = va // 4096
+	local pgidx = va // PAGESIZE
 	assert(pgidx ~= 0, `access violation attempting to access address {va}`)
 	local page = mpages[pgidx]
 	if not page then
-		page = buffer.create(4096)
+		page = buffer.create(PAGESIZE)
 		mpages[pgidx] = page
 	end
 	return page
 end
 
 local function mread(ty: string, va: number, count: number?)
-	return (buffer :: any)[`read{ty}`](mgetpage(va), va % 4096, count)
+	if ty == "ptr" then
+		return buffer.readu32(mgetpage(va), va % PAGESIZE) + bit32.rshift(buffer.readu32(mgetpage(va + 4), (va + 4) % PAGESIZE), 0x100000)
+	else
+		return (buffer :: any)[`read{ty}`](mgetpage(va), va % PAGESIZE, count)
+	end
 end
 
 local function mwrite(ty: string, va: number, value: any, count: number?)
-	(buffer :: any)[`write{ty}`](mgetpage(va), va % 4096, value, count)
+	if ty == "ptr" then
+		buffer.writeu32(mgetpage(va), va % PAGESIZE, bit32.band(value))
+		buffer.writeu32(mgetpage(va + 4), (va + 4) % PAGESIZE, bit32.rshift(value, 20))
+	else
+		(buffer :: any)[`write{ty}`](mgetpage(va), va % PAGESIZE, value, count)
+	end
 end
 
 local env: any = {
@@ -43,26 +53,32 @@ local env: any = {
 	_mbuiltins	= 0x8000000,
 	_mglobals	= 0x10000000,
 	_mheap		= 0x20000000,
-	_mstack = 0x40000000
+	_mstack		= 0x40000000
 }
 env._msp = env._mstack
 
-local argc = #process.args
+local args2 = process.args
+table.insert(args2, 1, "test")
+
+local argc = #args2
 local argv = env._mbuiltins
 
-local pstr = argv + (argc + 1) * 4
-for i, arg in process.args do
-    mwrite("u32", argv + (i - 1) * 4, pstr)
+local pargv = argv
+local pstr = argv + (argc + 1) * 8
+for i, arg in args2 do
+	mwrite("ptr", pargv, pstr)
+	
+	for j = 1, #arg do
+		mwrite("u8", pstr, arg:byte(j))
+		pstr += 1
+	end
 
-    for j = 1, #arg do
-        mwrite("u8", pstr + j - 1, string.byte(arg, j))
-    end
-
-    mwrite("u8", pstr + #arg, 0)
-    pstr += #arg + 1
+	mwrite("u8", pstr, 0)
+	pargv += 8
+	pstr += 1
 end
-
-mwrite("u32", argv + argc * 4, 0)
+mwrite("ptr", pargv, 0)
+env._mbuiltins = pstr
 
 local help = { atexit = {} :: any }
 do
@@ -90,11 +106,12 @@ assert(setfenv(assert(loadstring(fs.readFile("playground/out/test.luau"), "l3"))
 local succ, result = xpcall(env.main, function(err)
 	for _, f in help.atexit do f() end
 	local lines = {}
-	for i, v in debug.traceback():split("\n") do
+	for i, v in debug.traceback(nil, 2):split("\n") do
 		if (not HIDE_RUNTIME_IN_STACK or not v:find("runtime")) and #v > 0 then
 			table.insert(lines, `    {v}`)
 		end
 	end
+	table.remove(lines)
 	print(`\27[31m{err}\n\27[90m[\27[34mStack Begin\27[90m]\n\27[0m{table.concat(lines, "\n")}\n\27[90m[\27[34mStack End\27[90m]`)
 end, argc, argv)
 for _, f in help.atexit do f() end

@@ -78,9 +78,38 @@ void Lifter::liftModule(LLVMModuleRef M) {
 			blocks.clear();
 			emitted.clear();
 
-			for (LLVMBasicBlockRef bb = LLVMGetFirstBasicBlock(func); bb; bb = LLVMGetNextBasicBlock(bb)) {
-				bbIndex[bb] = (uint32_t)blocks.size;
-				blocks.push(bb);
+			l3::vector<uint32_t> next;
+			l3::vector<LLVMBasicBlockRef> post;
+			l3::vector<LLVMBasicBlockRef> stack;
+
+			LLVMBasicBlockRef entry = LLVMGetEntryBasicBlock(func);
+			bbIndex[entry] = 0;
+			stack.push(entry);
+			next.push(0);
+
+			while (stack.size) {
+				LLVMBasicBlockRef top = stack[stack.size - 1];
+				uint32_t i = next[next.size - 1];
+
+				if (i < nsucc(top)) {
+					next[next.size - 1]++;
+
+					LLVMBasicBlockRef s = succ(top, i);
+					if (!bbIndex.find(s)) {
+						bbIndex[s] = 0;
+						stack.push(s);
+						next.push(0);
+					}
+				} else {
+					post.push(top);
+					stack.pop();
+					next.pop();
+				}
+			}
+
+			for (uint32_t k = post.size; k > 0; k--) {
+				bbIndex[post[k - 1]] = (uint32_t)blocks.size;
+				blocks.push(post[k - 1]);
 				emitted.push(false);
 			}
 
@@ -124,7 +153,7 @@ l3::string Lifter::vmread(LLVMTypeRef ty, bool sign, const l3::string& addr) {
 	case LLVMHalfTypeKind:
 	case LLVMFloatTypeKind: return "mread(\"f32\", " + addr + ")"; break;
 	case LLVMDoubleTypeKind: return "mread(\"f64\", " + addr + ")"; break;
-	case LLVMPointerTypeKind: return "mread(\"u32\", " + addr + ")"; break;
+	case LLVMPointerTypeKind: return "mread(\"ptr\", " + addr + ")"; break;
 	default:
 		break;
 	}
@@ -152,7 +181,7 @@ void Lifter::vmwrite(LLVMTypeRef ty, bool sign, const l3::string& addr, const l3
 	case LLVMHalfTypeKind:
 	case LLVMFloatTypeKind: s = "mwrite(\"f32\", " + addr + ", " + val + ")"; break;
 	case LLVMDoubleTypeKind: s = "mwrite(\"f64\", " + addr + ", " + val + ")"; break;
-	case LLVMPointerTypeKind: s = "mwrite(\"u32\", " + addr + ", " + val + ")"; break;
+	case LLVMPointerTypeKind: s = "mwrite(\"ptr\", " + addr + ", " + val + ")"; break;
 
 	case LLVMArrayTypeKind: {
 		uint32_t count = LLVMGetArrayLength(ty);

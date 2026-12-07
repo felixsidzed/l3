@@ -3,10 +3,10 @@
 #include <cassert>
 #include <llvm-c/Core.h>
 
-#define bidx(bb) (*bbIndex.find((bb)))
+#define bbidx(bb) (*bbIndex.find((bb)))
 
 bool Lifter::isHeader(LLVMBasicBlockRef bb) {
-	uint32_t idx = bidx(bb);
+	uint32_t idx = bbidx(bb);
 	for (uint32_t i = idx; i < blocks.size; i++) {
 		for (uint32_t n = 0; n < nsucc(blocks[i]); n++) {
 			if (succ(blocks[i], n) == bb)
@@ -23,20 +23,20 @@ l3::vector<bool> Lifter::reach(LLVMBasicBlockRef from, uint32_t lo, uint32_t hi)
 	for (uint32_t i = 0; i < blocks.size; i++)
 		seen.push(false);
 
-	if (bidx(from) >= lo && bidx(from) <= hi)
+	if (bbidx(from) >= lo && bbidx(from) <= hi)
 		work.push(from);
 
 	while (work.size) {
 		LLVMBasicBlockRef bb = work[work.size - 1];
 		work.pop();
 
-		uint32_t i = bidx(bb);
+		uint32_t i = bbidx(bb);
 		if (seen[i]) continue;
 		seen[i] = true;
 
 		for (uint32_t n = 0; n < nsucc(bb); n++) {
 			LLVMBasicBlockRef s = succ(bb, n);
-			uint32_t j = bidx(s);
+			uint32_t j = bbidx(s);
 			if (j > i && j >= lo && j <= hi)
 				work.push(s);
 		}
@@ -45,7 +45,7 @@ l3::vector<bool> Lifter::reach(LLVMBasicBlockRef from, uint32_t lo, uint32_t hi)
 }
 
 void Lifter::emitBody(LLVMBasicBlockRef bb) {
-	uint32_t idx = bidx(bb);
+	uint32_t idx = bbidx(bb);
 	assert(!emitted[idx] && "unstructured cfg is unsuppored");
 	emitted[idx] = true;
 
@@ -54,6 +54,7 @@ void Lifter::emitBody(LLVMBasicBlockRef bb) {
 	while (insn && insn != term) {
 		if (LLVMGetInstructionOpcode(insn) != LLVMPHI) {
 			indent();
+			//fprintf(out, "--[[%s ]] ", llstrvalue(insn).get());
 			liftInsn(bb, insn);
 			fputc('\n', out);
 		}
@@ -83,7 +84,7 @@ void Lifter::emitEdge(LLVMBasicBlockRef from, LLVMBasicBlockRef to) {
 
 				if (LLVMIsAConstantInt(v)) {
 					uint64_t c = LLVMConstIntGetZExtValue(v);
-					snprintf(buf, sizeof(buf), "%lu, %lu", c & 0xfffffffful, c >> 32);
+					snprintf(buf, sizeof(buf), "%llu, %lu", c & 0xffffffffull, c >> 32);
 				} else {
 					assert(LLVMIsAInstruction(v) && "unsupported i64 phi incoming");
 					uint32_t vid = ssavar(v);
@@ -113,8 +114,8 @@ LLVMBasicBlockRef Lifter::emitIf(LLVMBasicBlockRef bb, bool tail) {
 
 	uint32_t lo = 0, hi = (uint32_t)blocks.size - 1;
 	if (loops.size) {
-		lo = bidx(loops[loops.size - 1].header);
-		hi = bidx(loops[loops.size - 1].latch);
+		lo = bbidx(loops[loops.size - 1].header);
+		hi = bbidx(loops[loops.size - 1].latch);
 	}
 
 	l3::vector<bool> rt = reach(t, lo, hi);
@@ -153,7 +154,7 @@ LLVMBasicBlockRef Lifter::emitIf(LLVMBasicBlockRef bb, bool tail) {
 }
 
 LLVMBasicBlockRef Lifter::emitLoop(LLVMBasicBlockRef header) {
-	uint32_t lo = bidx(header), hi = lo;
+	uint32_t lo = bbidx(header), hi = lo;
 	for (uint32_t i = lo; i < blocks.size; i++) {
 		for (uint32_t n = 0; n < nsucc(blocks[i]); n++) {
 			if (succ(blocks[i], n) == header)
@@ -162,7 +163,8 @@ LLVMBasicBlockRef Lifter::emitLoop(LLVMBasicBlockRef header) {
 	}
 
 	LLVMBasicBlockRef latch = blocks[hi];
-	auto inLoop = [&](LLVMBasicBlockRef b) { return bidx(b) >= lo && bidx(b) <= hi; };
+	// TODO: ??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
+	auto inLoop = [&](LLVMBasicBlockRef b) { return bbidx(b) >= lo && bbidx(b) <= hi; };
 
 	LLVMValueRef hterm = LLVMGetBasicBlockTerminator(header);
 	LLVMValueRef lterm = LLVMGetBasicBlockTerminator(latch);
@@ -174,15 +176,13 @@ LLVMBasicBlockRef Lifter::emitLoop(LLVMBasicBlockRef header) {
 		LLVMBasicBlockRef body = trueIn ? succ(header, 0) : succ(header, 1);
 		lp.exit = trueIn ? succ(header, 1) : succ(header, 0);
 
-		const l3::string& cond = liftValue(LLVMGetCondition(hterm));
-
 		indent();
 		fputs("while true do\n", out);
 		depth++;
 		emitBody(header);
 
 		indent();
-		fprintf(out, trueIn ? "if not (%s) then\n" : "if %s then\n", cond.c());
+		fprintf(out, trueIn ? "if not (%s) then\n" : "if %s then\n", liftValue(LLVMGetCondition(hterm)).c());
 		depth++;
 		emitEdge(header, lp.exit);
 		indent();
@@ -200,14 +200,10 @@ LLVMBasicBlockRef Lifter::emitLoop(LLVMBasicBlockRef header) {
 		indent();
 		fputs("end\n", out);
 		return lp.exit;
-	}
-
-	if (LLVMGetInstructionOpcode(lterm) == LLVMCondBr && (succ(latch, 0) == header) != (succ(latch, 1) == header)) {
+	} else if (LLVMGetInstructionOpcode(lterm) == LLVMCondBr && (succ(latch, 0) == header) != (succ(latch, 1) == header)) {
 		bool trueBack = succ(latch, 0) == header;
 		lp.exit = trueBack ? succ(latch, 1) : succ(latch, 0);
 		lp.repeat = true;
-
-		const l3::string& cond = liftValue(LLVMGetCondition(lterm));
 
 		indent();
 		fputs("repeat\n", out);
@@ -218,7 +214,7 @@ LLVMBasicBlockRef Lifter::emitLoop(LLVMBasicBlockRef header) {
 		depth--;
 
 		indent();
-		fprintf(out, trueBack ? "until not (%s)\n" : "until %s\n", cond.c());
+		fprintf(out, trueBack ? "until not (%s)\n" : "until %s\n", liftValue(LLVMGetCondition(hterm)).c());
 		return lp.exit;
 	}
 
@@ -254,10 +250,8 @@ void Lifter::emitRegion(LLVMBasicBlockRef bb, LLVMBasicBlockRef stop, bool tail,
 				LLVMValueRef lterm = LLVMGetBasicBlockTerminator(bb);
 				if (hasPhi(lp.header) || hasPhi(lp.exit)) {
 					bool trueBack = succ(bb, 0) == lp.header;
-					const l3::string& cond = liftValue(LLVMGetCondition(lterm));
-
 					indent();
-					fprintf(out, trueBack ? "if %s then\n" : "if not (%s) then\n", cond.c());
+					fprintf(out, trueBack ? "if %s then\n" : "if not (%s) then\n", liftValue(LLVMGetCondition(lterm)).c());
 					depth++;
 					emitEdge(bb, lp.header);
 					depth--;

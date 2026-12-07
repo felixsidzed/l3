@@ -1,17 +1,9 @@
+#include <cstdio>
 #include <cstdint>
 
-__attribute__((noinline)) int foo(int x, int y, volatile int* cond) {
-	int result;
-
-	if (*cond)
-		result = x;
-	else
-		result = y;
-
-	return result + 1;
-}
-
 int main(int argc, char** argv) {
-	volatile int cond = argv != nullptr;
-	return foo(argc, (int)(uintptr_t)argv, &cond);
+	printf("argc = %d | argv = 0x%x\n", argc, (uint32_t)(uintptr_t)argv);
+	for (int i = 0; i < argc; i++)
+		printf("  #%d: %s\n", i, argv[i]);
+	return 0;
 }

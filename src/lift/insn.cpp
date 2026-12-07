@@ -172,7 +172,7 @@ static l3::string icmp64(LLVMIntPredicate pred, const l3::string& a, const l3::s
 
 	if (pred == LLVMIntEQ)
 		return "("+al+ " == "+bl+ " and "+ah+ " == "+bh+ ")";
-	if (pred == LLVMIntNE)
+	else if (pred == LLVMIntNE)
 		return "("+al+ " ~= "+bl+ " or "+ah+ " ~= "+bh+ ")";
 
 	bool sign = false;
@@ -657,7 +657,7 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 		break;
 	}
 
-	if (*expr.c()) {
+	if (!expr.empty()) {
 		if (isi64(ty))
 			resultingInsn64("%s", expr.c());
 		else
