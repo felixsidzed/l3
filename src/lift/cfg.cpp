@@ -46,7 +46,7 @@ l3::vector<bool> Lifter::reach(LLVMBasicBlockRef from, uint32_t lo, uint32_t hi)
 
 void Lifter::emitBody(LLVMBasicBlockRef bb) {
 	uint32_t idx = bbidx(bb);
-	assert(!emitted[idx] && "unstructured cfg is unsuppored");
+	duplicateBlock |= emitted[idx];
 	emitted[idx] = true;
 
 	LLVMValueRef insn = LLVMGetFirstInstruction(bb);
@@ -54,7 +54,7 @@ void Lifter::emitBody(LLVMBasicBlockRef bb) {
 	while (insn && insn != term) {
 		if (LLVMGetInstructionOpcode(insn) != LLVMPHI) {
 			indent();
-			//fprintf(out, "--[[%s ]] ", llstrvalue(insn).get());
+			//fprintf(out, "--[[%s ]] ", llstrvalue(insn).c());
 			liftInsn(bb, insn);
 			fputc('\n', out);
 		}
@@ -65,37 +65,25 @@ void Lifter::emitBody(LLVMBasicBlockRef bb) {
 void Lifter::emitEdge(LLVMBasicBlockRef from, LLVMBasicBlockRef to) {
 	l3::string lhs, rhs;
 
-	char buf[128];
 	for (LLVMValueRef phi = LLVMGetFirstInstruction(to); phi && LLVMGetInstructionOpcode(phi) == LLVMPHI; phi = LLVMGetNextInstruction(phi)) {
 		for (uint32_t i = 0; i < LLVMCountIncoming(phi); i++) {
 			if (LLVMGetIncomingBlock(phi, i) != from) continue;
 
 			LLVMValueRef v = LLVMGetIncomingValue(phi, i);
 			uint32_t id = ssavar(phi);
+			LLVMTypeRef ty = LLVMTypeOf(phi);
 
 			if (!lhs.empty()) {
 				lhs = lhs + ", ";
 				rhs = rhs + ", ";
 			}
 
-			if (is64(LLVMTypeOf(phi))) {
-				snprintf(buf, sizeof(buf), "v%ulo, v%uhi", id, id);
-				lhs = lhs + buf;
-
-				if (LLVMIsAConstantInt(v)) {
-					uint64_t c = LLVMConstIntGetZExtValue(v);
-					snprintf(buf, sizeof(buf), "%llu, %lu", c & 0xffffffffull, c >> 32);
-				} else {
-					assert(LLVMIsAInstruction(v) && "unsupported i64 phi incoming");
-					uint32_t vid = ssavar(v);
-					snprintf(buf, sizeof(buf), "v%ulo, v%uhi", vid, vid);
-				}
-				rhs = rhs + buf;
-			} else {
-				snprintf(buf, sizeof(buf), "v%u", id);
-				lhs = lhs + buf;
-				rhs = rhs + liftValue(v);
-			}
+			if (LLVMGetTypeKind(ty) == LLVMIntegerTypeKind && LLVMGetIntTypeWidth(ty) == 64)
+				lhs = lhs + vname(id, 0) + ", " + vname(id, 1);
+			else
+				lhs = lhs + vname(id);
+			rhs = rhs + liftValue(v);
+			break;
 		}
 	}
 
@@ -214,7 +202,7 @@ LLVMBasicBlockRef Lifter::emitLoop(LLVMBasicBlockRef header) {
 		depth--;
 
 		indent();
-		fprintf(out, trueBack ? "until not (%s)\n" : "until %s\n", liftValue(LLVMGetCondition(hterm)).c());
+		fprintf(out, trueBack ? "until not (%s)\n" : "until %s\n", liftValue(LLVMGetCondition(lterm)).c());
 		return lp.exit;
 	}
 
@@ -241,6 +229,7 @@ LLVMBasicBlockRef Lifter::emitLoop(LLVMBasicBlockRef header) {
 
 void Lifter::emitRegion(LLVMBasicBlockRef bb, LLVMBasicBlockRef stop, bool tail, bool entry) {
 	while (bb && bb != stop) {
+		if (duplicateBlock) return;
 		if (loops.size) {
 			Loop& lp = loops[loops.size - 1];
 
@@ -307,9 +296,214 @@ void Lifter::emitRegion(LLVMBasicBlockRef bb, LLVMBasicBlockRef stop, bool tail,
 			fputc('\n', out);
 			return;
 
+		case LLVMSwitch: {
+			LLVMBasicBlockRef def = succ(bb, 0);
+			LLVMValueRef v = LLVMGetOperand(term, 0);
+			LLVMValueRef term = LLVMGetBasicBlockTerminator(bb);
+			uint32_t lo = 0, hi = (uint32_t)blocks.size - 1;
+			if (loops.size) {
+				lo = bbidx(loops[loops.size - 1].header);
+				hi = bbidx(loops[loops.size - 1].latch);
+			}
+
+			l3::vector<uint32_t> hits;
+			for (uint32_t i = 0; i < blocks.size; i++)
+				hits.push(0);
+			for (uint32_t n = 0; n < nsucc(bb); n++) {
+				bool dup = false;
+				for (uint32_t m = 0; m < n; m++)
+					dup |= succ(bb, m) == succ(bb, n);
+				if (dup) continue;
+				l3::vector<bool> r = reach(succ(bb, n), lo, hi);
+				for (uint32_t i = lo; i <= hi; i++)
+					hits[i] += r[i];
+			}
+
+			LLVMBasicBlockRef merge = nullptr;
+			uint32_t best = 1;
+			for (uint32_t i = lo; i <= hi; i++) {
+				if (hits[i] > best) {
+					best = hits[i];
+					merge = blocks[i];
+				}
+			}
+
+			bool childTail = merge ? false : tail;
+			bool first = true;
+			char buf[128];
+
+			for (uint32_t n = 1; n < nsucc(bb); n++) {
+				LLVMBasicBlockRef s = succ(bb, n);
+				bool skip = s == def;
+				for (uint32_t m = 1; m < n; m++)
+					skip |= succ(bb, m) == s;
+				if (skip) continue;
+
+				l3::string cond;
+				for (uint32_t m = n; m < nsucc(bb); m++) {
+					if (succ(bb, m) != s) continue;
+					if (!cond.empty()) cond = cond + " or ";
+
+					LLVMValueRef c = LLVMGetSwitchCaseValue(term, m);
+					if (is64(LLVMTypeOf(v))) {
+						uint64_t x = LLVMConstIntGetZExtValue(c);
+						uint32_t id = ssavar(v);
+						snprintf(buf, sizeof(buf), "%s == %llu and %s == %llu", vname(id, 0).c(), (unsigned long long)(x & 0xffffffffull), vname(id, 1).c(), (unsigned long long)(x >> 32));
+						cond = cond + buf;
+					} else {
+						cond = cond + liftValue(v);
+						cond = cond + " == ";
+						cond = cond + liftValue(c);
+					}
+				}
+
+				indent();
+				fprintf(out, first ? "if %s then\n" : "elseif %s then\n", cond.c());
+				first = false;
+				depth++;
+				emitEdge(bb, s);
+				if (s != merge) emitRegion(s, merge, childTail);
+				depth--;
+			}
+
+			if (first || def != merge || hasPhi(def)) {
+				indent();
+				fputs(first ? "do\n" : "else\n", out);
+				depth++;
+				emitEdge(bb, def);
+				if (def != merge) emitRegion(def, merge, childTail);
+				depth--;
+			}
+
+			indent();
+			fputs("end\n", out);
+			bb = merge;
+		} break;
+
 		default:
 			assert(false && "unsupported terminator");
 			return;
 		}
 	}
+}
+
+void Lifter::emitCfg(LLVMBasicBlockRef entry) {
+	FILE* real = out;
+	uint32_t d = depth;
+	out = tmpfile();
+	assert(out);
+	duplicateBlock = false;
+	emitRegion(entry, nullptr, true);
+
+	FILE* tmp = out;
+	out = real;
+	depth = d;
+	if (!duplicateBlock) {
+		rewind(tmp);
+		for (int c; (c = fgetc(tmp)) != EOF;)
+			fputc(c, out);
+		fclose(tmp);
+		return;
+	}
+	fclose(tmp);
+
+	auto jump = [&](LLVMBasicBlockRef from, LLVMBasicBlockRef to) {
+		emitEdge(from, to);
+		indent();
+		fprintf(out, "__PC = %u\n", (uint32_t)bbidx(to));
+	};
+
+	indent();
+	fprintf(out, "local __PC = %u\n", (uint32_t)bbidx(entry));
+	indent();
+	fputs("while true do\n", out);
+	depth++;
+
+	for (uint32_t i = 0; i < blocks.size; i++) {
+		LLVMBasicBlockRef bb = blocks[i];
+		LLVMValueRef term = LLVMGetBasicBlockTerminator(bb);
+
+		indent();
+		fprintf(out, i ? "elseif __PC == %u then\n" : "if __PC == %u then\n", i);
+		depth++;
+		emitBody(bb);
+
+		switch (LLVMGetInstructionOpcode(term)) {
+		case LLVMUncondBr:
+			jump(bb, succ(bb, 0));
+			break;
+		case LLVMCondBr:
+			indent();
+			fprintf(out, "if %s then\n", liftValue(LLVMGetCondition(term)).c());
+			depth++;
+			jump(bb, succ(bb, 0));
+			depth--;
+			indent();
+			fputs("else\n", out);
+			depth++;
+			jump(bb, succ(bb, 1));
+			depth--;
+			indent();
+			fputs("end\n", out);
+			break;
+		case LLVMSwitch: {
+			LLVMValueRef v = LLVMGetOperand(term, 0);
+			LLVMBasicBlockRef def = succ(bb, 0);
+			bool first = true;
+			char buf[128];
+
+			for (uint32_t n = 1; n < nsucc(bb); n++) {
+				LLVMBasicBlockRef s = succ(bb, n);
+				bool skip = s == def;
+				for (uint32_t m = 1; m < n; m++)
+					skip |= succ(bb, m) == s;
+				if (skip) continue;
+
+				l3::string cond;
+				for (uint32_t m = n; m < nsucc(bb); m++) {
+					if (succ(bb, m) != s) continue;
+					if (!cond.empty()) cond = cond + " or ";
+
+					LLVMValueRef c = LLVMGetSwitchCaseValue(term, m);
+					if (is64(LLVMTypeOf(v))) {
+						uint64_t x = LLVMConstIntGetZExtValue(c);
+						uint32_t id = ssavar(v);
+						snprintf(buf, sizeof(buf), "v%ulo == %llu and v%uhi == %llu", id, (unsigned long long)(x & 0xffffffffull), id, (unsigned long long)(x >> 32));
+						cond = cond + buf;
+					} else {
+						cond = cond + liftValue(v);
+						cond = cond + " == ";
+						cond = cond + liftValue(c);
+					}
+				}
+
+				indent();
+				fprintf(out, first ? "if %s then\n" : "elseif %s then\n", cond.c());
+				first = false;
+				depth++;
+				jump(bb, s);
+				depth--;
+			}
+
+			indent();
+			fputs(first ? "do\n" : "else\n", out);
+			depth++;
+			jump(bb, def);
+			depth--;
+			indent();
+			fputs("end\n", out);
+		} break;
+		default:
+			indent();
+			liftInsn(bb, term);
+			fputc('\n', out);
+		}
+		depth--;
+	}
+
+	indent();
+	fputs("end\n", out);
+	depth--;
+	indent();
+	fputs("end\n", out);
 }

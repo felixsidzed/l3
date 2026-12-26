@@ -438,13 +438,13 @@ return function(env: {[string]: any}, help: any)
 		help.exitcode = status
 		help.exited = true
 		help.runatexit()
-		error(help.eexit)
+		error(help.eexit(status))
 	end
 
 	function env._Exit(status: number)
 		help.exitcode = status
 		help.exited = true
-		error(help.eexit)
+		error(help.eexit(status))
 	end
 
 	env.quick_exit = env._Exit

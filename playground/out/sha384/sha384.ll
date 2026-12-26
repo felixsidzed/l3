@@ -1,20 +1,20 @@
-; ModuleID = 'playground/sources/sha384.c'
-source_filename = "playground/sources/sha384.c"
+; ModuleID = 'playground/sources/sha384/sha384.cpp'
+source_filename = "playground/sources/sha384/sha384.cpp"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-redhat-linux-gnu"
 
-@__const.sha384.state = private unnamed_addr constant [8 x i64] [i64 -3766243637369397544, i64 7105036623409894663, i64 -7973340178411365097, i64 1526699215303891257, i64 7436329637833083697, i64 -8163818279084223215, i64 -2662702644619276377, i64 5167115440072839076], align 16
+@__const._Z6sha384PKvmPh.state = private unnamed_addr constant [8 x i64] [i64 -3766243637369397544, i64 7105036623409894663, i64 -7973340178411365097, i64 1526699215303891257, i64 7436329637833083697, i64 -8163818279084223215, i64 -2662702644619276377, i64 5167115440072839076], align 16
 @.str = private unnamed_addr constant [14 x i8] c"Hello, World!\00", align 1
 @.str.1 = private unnamed_addr constant [5 x i8] c"%02x\00", align 1
-@K = internal unnamed_addr constant [80 x i64] [i64 4794697086780616226, i64 8158064640168781261, i64 -5349999486874862801, i64 -1606136188198331460, i64 4131703408338449720, i64 6480981068601479193, i64 -7908458776815382629, i64 -6116909921290321640, i64 -2880145864133508542, i64 1334009975649890238, i64 2608012711638119052, i64 6128411473006802146, i64 8268148722764581231, i64 -9160688886553864527, i64 -7215885187991268811, i64 -4495734319001033068, i64 -1973867731355612462, i64 -1171420211273849373, i64 1135362057144423861, i64 2597628984639134821, i64 3308224258029322869, i64 5365058923640841347, i64 6679025012923562964, i64 8573033837759648693, i64 -7476448914759557205, i64 -6327057829258317296, i64 -5763719355590565569, i64 -4658551843659510044, i64 -4116276920077217854, i64 -3051310485924567259, i64 489312712824947311, i64 1452737877330783856, i64 2861767655752347644, i64 3322285676063803686, i64 5560940570517711597, i64 5996557281743188959, i64 7280758554555802590, i64 8532644243296465576, i64 -9096487096722542874, i64 -7894198246740708037, i64 -6719396339535248540, i64 -6333637450476146687, i64 -4446306890439682159, i64 -4076793802049405392, i64 -3345356375505022440, i64 -2983346525034927856, i64 -860691631967231958, i64 1182934255886127544, i64 1847814050463011016, i64 2177327727835720531, i64 2830643537854262169, i64 3796741975233480872, i64 4115178125766777443, i64 5681478168544905931, i64 6601373596472566643, i64 7507060721942968483, i64 8399075790359081724, i64 8693463985226723168, i64 -8878714635349349518, i64 -8302665154208450068, i64 -8016688836872298968, i64 -6606660893046293015, i64 -4685533653050689259, i64 -4147400797238176981, i64 -3880063495543823972, i64 -3348786107499101689, i64 -1523767162380948706, i64 -757361751448694408, i64 500013540394364858, i64 748580250866718886, i64 1242879168328830382, i64 1977374033974150939, i64 2944078676154940804, i64 3659926193048069267, i64 4368137639120453308, i64 4836135668995329356, i64 5532061633213252278, i64 6448918945643986474, i64 6902733635092675308, i64 7801388544844847127], align 16
+@_ZL1K = internal unnamed_addr constant [80 x i64] [i64 4794697086780616226, i64 8158064640168781261, i64 -5349999486874862801, i64 -1606136188198331460, i64 4131703408338449720, i64 6480981068601479193, i64 -7908458776815382629, i64 -6116909921290321640, i64 -2880145864133508542, i64 1334009975649890238, i64 2608012711638119052, i64 6128411473006802146, i64 8268148722764581231, i64 -9160688886553864527, i64 -7215885187991268811, i64 -4495734319001033068, i64 -1973867731355612462, i64 -1171420211273849373, i64 1135362057144423861, i64 2597628984639134821, i64 3308224258029322869, i64 5365058923640841347, i64 6679025012923562964, i64 8573033837759648693, i64 -7476448914759557205, i64 -6327057829258317296, i64 -5763719355590565569, i64 -4658551843659510044, i64 -4116276920077217854, i64 -3051310485924567259, i64 489312712824947311, i64 1452737877330783856, i64 2861767655752347644, i64 3322285676063803686, i64 5560940570517711597, i64 5996557281743188959, i64 7280758554555802590, i64 8532644243296465576, i64 -9096487096722542874, i64 -7894198246740708037, i64 -6719396339535248540, i64 -6333637450476146687, i64 -4446306890439682159, i64 -4076793802049405392, i64 -3345356375505022440, i64 -2983346525034927856, i64 -860691631967231958, i64 1182934255886127544, i64 1847814050463011016, i64 2177327727835720531, i64 2830643537854262169, i64 3796741975233480872, i64 4115178125766777443, i64 5681478168544905931, i64 6601373596472566643, i64 7507060721942968483, i64 8399075790359081724, i64 8693463985226723168, i64 -8878714635349349518, i64 -8302665154208450068, i64 -8016688836872298968, i64 -6606660893046293015, i64 -4685533653050689259, i64 -4147400797238176981, i64 -3880063495543823972, i64 -3348786107499101689, i64 -1523767162380948706, i64 -757361751448694408, i64 500013540394364858, i64 748580250866718886, i64 1242879168328830382, i64 1977374033974150939, i64 2944078676154940804, i64 3659926193048069267, i64 4368137639120453308, i64 4836135668995329356, i64 5532061633213252278, i64 6448918945643986474, i64 6902733635092675308, i64 7801388544844847127], align 16
 @stdout = external dso_local local_unnamed_addr global ptr, align 8
 
-; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define dso_local void @sha384(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, ptr nofree noundef writeonly captures(none) %2) local_unnamed_addr #0 {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
+define dso_local void @_Z6sha384PKvmPh(ptr nofree noundef readonly captures(none) %0, i64 noundef %1, ptr nofree noundef writeonly captures(none) %2) local_unnamed_addr #0 {
   %4 = alloca [8 x i64], align 16
   %5 = alloca [128 x i8], align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %4, ptr noundef nonnull align 16 dereferenceable(64) @__const.sha384.state, i64 64, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %4, ptr noundef nonnull align 16 dereferenceable(64) @__const._Z6sha384PKvmPh.state, i64 64, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
   %6 = lshr i64 %1, 7
   %7 = icmp eq i64 %6, 0
@@ -35,13 +35,13 @@ define dso_local void @sha384(ptr nofree noundef readonly captures(none) %0, i64
   %15 = phi i64 [ %18, %14 ], [ 0, %3 ]
   %16 = shl nuw i64 %15, 7
   %17 = getelementptr inbounds nuw i8, ptr %0, i64 %16
-  call fastcc void @sha384_transform(ptr noundef %4, ptr noundef %17)
+  call fastcc void @_ZL16sha384_transformPmPKh(ptr noundef %4, ptr noundef %17)
   %18 = add nuw nsw i64 %15, 1
   %19 = icmp eq i64 %18, %6
   br i1 %19, label %8, label %14, !llvm.loop !8
 
 20:                                               ; preds = %8
-  call fastcc void @sha384_transform(ptr noundef %4, ptr noundef nonnull %5)
+  call fastcc void @_ZL16sha384_transformPmPKh(ptr noundef %4, ptr noundef nonnull %5)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %5, i8 0, i64 128, i1 false)
   br label %21
 
@@ -78,7 +78,7 @@ define dso_local void @sha384(ptr nofree noundef readonly captures(none) %0, i64
   %44 = trunc i64 %22 to i8
   %45 = getelementptr inbounds nuw i8, ptr %5, i64 127
   store i8 %44, ptr %45, align 1, !tbaa !7
-  call fastcc void @sha384_transform(ptr noundef %4, ptr noundef nonnull %5)
+  call fastcc void @_ZL16sha384_transformPmPKh(ptr noundef %4, ptr noundef nonnull %5)
   %46 = load i64, ptr %4, align 16, !tbaa !10
   %47 = lshr i64 %46, 56
   %48 = trunc nuw i64 %47 to i8
@@ -286,8 +286,8 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
 
-; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
-define internal fastcc void @sha384_transform(ptr nofree noundef nonnull captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #0 {
+; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable
+define internal fastcc void @_ZL16sha384_transformPmPKh(ptr nofree noundef nonnull captures(none) %0, ptr nofree noundef readonly captures(none) %1) unnamed_addr #0 {
   %3 = alloca [80 x i64], align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #6
   br label %4
@@ -425,7 +425,7 @@ define internal fastcc void @sha384_transform(ptr nofree noundef nonnull capture
   %115 = xor i64 %105, -1
   %116 = and i64 %107, %115
   %117 = or i64 %114, %116
-  %118 = getelementptr inbounds nuw [8 x i8], ptr @K, i64 %100
+  %118 = getelementptr inbounds nuw [8 x i8], ptr @_ZL1K, i64 %100
   %119 = load i64, ptr %118, align 8, !tbaa !10
   %120 = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %100
   %121 = load i64, ptr %120, align 8, !tbaa !10
@@ -456,14 +456,14 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #2
 
-; Function Attrs: nofree nounwind uwtable
+; Function Attrs: mustprogress nofree norecurse nounwind uwtable
 define dso_local noundef i32 @main() local_unnamed_addr #3 {
   %1 = alloca [8 x i64], align 16
   %2 = alloca [128 x i8], align 16
   %3 = alloca [48 x i8], align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #6
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %1, ptr noundef nonnull align 16 dereferenceable(64) @__const.sha384.state, i64 64, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %1, ptr noundef nonnull align 16 dereferenceable(64) @__const._Z6sha384PKvmPh.state, i64 64, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #6
   %4 = getelementptr inbounds nuw i8, ptr %2, i64 14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(106) %4, i8 0, i64 106, i1 false)
@@ -474,7 +474,7 @@ define dso_local noundef i32 @main() local_unnamed_addr #3 {
   %7 = getelementptr inbounds nuw i8, ptr %2, i64 127
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %6, i8 0, i64 7, i1 false)
   store i8 104, ptr %7, align 1, !tbaa !7
-  call fastcc void @sha384_transform(ptr noundef %1, ptr noundef nonnull %2)
+  call fastcc void @_ZL16sha384_transformPmPKh(ptr noundef %1, ptr noundef nonnull %2)
   %8 = load i64, ptr %1, align 16, !tbaa !10
   %9 = lshr i64 %8, 56
   %10 = trunc nuw i64 %9 to i8
@@ -701,10 +701,10 @@ declare dso_local noundef i32 @putc(i32 noundef, ptr noundef captures(none)) loc
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.fshl.i64(i64, i64, i64) #5
 
-attributes #0 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" }
+attributes #0 = { mustprogress nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" }
 attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #3 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" }
+attributes #3 = { mustprogress nofree norecurse nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" }
 attributes #4 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" }
 attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #6 = { nounwind }
@@ -719,7 +719,7 @@ attributes #6 = { nounwind }
 !3 = !{!"__libc_errno", !4, i64 0}
 !4 = !{!"int", !5, i64 0}
 !5 = !{!"omnipotent char", !6, i64 0}
-!6 = !{!"Simple C/C++ TBAA"}
+!6 = !{!"Simple C++ TBAA"}
 !7 = !{!5, !5, i64 0}
 !8 = distinct !{!8, !9}
 !9 = !{!"llvm.loop.mustprogress"}

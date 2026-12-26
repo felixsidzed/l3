@@ -12,16 +12,17 @@
 #define __debugprint2(x) __debugprint3(x)
 #define debugprint() fprintf(stderr, __FILE__ ":" __debugprint2(__LINE__) "\n")
 
-class AutoCString {
-public:
-	std::unique_ptr<char, decltype(&LLVMDisposeMessage)> p;
+// class AutoCString {
+// public:
+// 	std::unique_ptr<char, decltype(&LLVMDisposeMessage)> p;
 
-	AutoCString(char* s) : p(s, &LLVMDisposeMessage) {}
+// 	AutoCString(char* s) : p(s, &LLVMDisposeMessage) {}
 
-	char* get() const { return p.get(); }
-	operator char*() const { return get(); }
-	operator const char*() const { return get(); }
-};
+// 	char* c() const { return p.get(); }
+// 	operator char*() const { return c(); }
+// 	operator const char*() const { return c(); }
+// };
+typedef l3::string AutoCString;
 
 inline AutoCString llstrtype(LLVMTypeRef ty) { return LLVMPrintTypeToString(ty); }
 inline AutoCString llstrvalue(LLVMValueRef val) { return LLVMPrintValueToString(val); }

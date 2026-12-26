@@ -3,10 +3,10 @@
 
 type ptr = number
 
--- @__const.sha384.state = private unnamed_addr constant [8 x i64] [i64 -3766243637369397544, i64 7105036623409894663, i64 -7973340178411365097, i64 1526699215303891257, i64 7436329637833083697, i64 -8163818279084223215, i64 -2662702644619276377, i64 5167115440072839076], align 16
-local __const_sha384_state = _mglobals + 0
+-- @__const._Z6sha384PKvmPh.state = private unnamed_addr constant [8 x i64] [i64 -3766243637369397544, i64 7105036623409894663, i64 -7973340178411365097, i64 1526699215303891257, i64 7436329637833083697, i64 -8163818279084223215, i64 -2662702644619276377, i64 5167115440072839076], align 16
+local __const__Z6sha384PKvmPh_state = _mglobals + 0
 local _vmwritetmp = {3238371032, 3418070365, 914150663, 1654270250, 812702999, 2438529370, 4144912697, 355462360, 4290775857, 1731405415, 1750603025, 2394180231, 1694076839, 3675008525, 3204075428, 1203062813}
-for i = 1, 8 do mwrite("u32", __const_sha384_state + (i - 1) * 8, _vmwritetmp[i * 2 - 1])mwrite("u32", __const_sha384_state + (i - 1) * 8 + 4, _vmwritetmp[i * 2]) end
+for i = 1, 8 do mwrite("u32", __const__Z6sha384PKvmPh_state + (i - 1) * 8, _vmwritetmp[i * 2 - 1])mwrite("u32", __const__Z6sha384PKvmPh_state + (i - 1) * 8 + 4, _vmwritetmp[i * 2]) end
 -- @.str = private unnamed_addr constant [14 x i8] c"Hello, World!\00", align 1
 local _str = _mglobals + 64
 local _vmwritetmp = {72, 101, 108, 108, 111, 44, 32, 87, 111, 114, 108, 100, 33, 0}
@@ -15,13 +15,13 @@ for i = 1, 14 do mwrite("u8", _str + (i - 1) * 1, _vmwritetmp[i]) end
 local _str_1 = _mglobals + 78
 local _vmwritetmp = {37, 48, 50, 120, 0}
 for i = 1, 5 do mwrite("u8", _str_1 + (i - 1) * 1, _vmwritetmp[i]) end
--- @K = internal unnamed_addr constant [80 x i64] [i64 4794697086780616226, i64 8158064640168781261, i64 -5349999486874862801, i64 -1606136188198331460, i64 4131703408338449720, i64 6480981068601479193, i64 -7908458776815382629, i64 -6116909921290321640, i64 -2880145864133508542, i64 1334009975649890238, i64 2608012711638119052, i64 6128411473006802146, i64 8268148722764581231, i64 -9160688886553864527, i64 -7215885187991268811, i64 -4495734319001033068, i64 -1973867731355612462, i64 -1171420211273849373, i64 1135362057144423861, i64 2597628984639134821, i64 3308224258029322869, i64 5365058923640841347, i64 6679025012923562964, i64 8573033837759648693, i64 -7476448914759557205, i64 -6327057829258317296, i64 -5763719355590565569, i64 -4658551843659510044, i64 -4116276920077217854, i64 -3051310485924567259, i64 489312712824947311, i64 1452737877330783856, i64 2861767655752347644, i64 3322285676063803686, i64 5560940570517711597, i64 5996557281743188959, i64 7280758554555802590, i64 8532644243296465576, i64 -9096487096722542874, i64 -7894198246740708037, i64 -6719396339535248540, i64 -6333637450476146687, i64 -4446306890439682159, i64 -4076793802049405392, i64 -3345356375505022440, i64 -2983346525034927856, i64 -860691631967231958, i64 1182934255886127544, i64 1847814050463011016, i64 2177327727835720531, i64 2830643537854262169, i64 3796741975233480872, i64 4115178125766777443, i64 5681478168544905931, i64 6601373596472566643, i64 7507060721942968483, i64 8399075790359081724, i64 8693463985226723168, i64 -8878714635349349518, i64 -8302665154208450068, i64 -8016688836872298968, i64 -6606660893046293015, i64 -4685533653050689259, i64 -4147400797238176981, i64 -3880063495543823972, i64 -3348786107499101689, i64 -1523767162380948706, i64 -757361751448694408, i64 500013540394364858, i64 748580250866718886, i64 1242879168328830382, i64 1977374033974150939, i64 2944078676154940804, i64 3659926193048069267, i64 4368137639120453308, i64 4836135668995329356, i64 5532061633213252278, i64 6448918945643986474, i64 6902733635092675308, i64 7801388544844847127], align 16
-local K = _mglobals + 88
+-- @_ZL1K = internal unnamed_addr constant [80 x i64] [i64 4794697086780616226, i64 8158064640168781261, i64 -5349999486874862801, i64 -1606136188198331460, i64 4131703408338449720, i64 6480981068601479193, i64 -7908458776815382629, i64 -6116909921290321640, i64 -2880145864133508542, i64 1334009975649890238, i64 2608012711638119052, i64 6128411473006802146, i64 8268148722764581231, i64 -9160688886553864527, i64 -7215885187991268811, i64 -4495734319001033068, i64 -1973867731355612462, i64 -1171420211273849373, i64 1135362057144423861, i64 2597628984639134821, i64 3308224258029322869, i64 5365058923640841347, i64 6679025012923562964, i64 8573033837759648693, i64 -7476448914759557205, i64 -6327057829258317296, i64 -5763719355590565569, i64 -4658551843659510044, i64 -4116276920077217854, i64 -3051310485924567259, i64 489312712824947311, i64 1452737877330783856, i64 2861767655752347644, i64 3322285676063803686, i64 5560940570517711597, i64 5996557281743188959, i64 7280758554555802590, i64 8532644243296465576, i64 -9096487096722542874, i64 -7894198246740708037, i64 -6719396339535248540, i64 -6333637450476146687, i64 -4446306890439682159, i64 -4076793802049405392, i64 -3345356375505022440, i64 -2983346525034927856, i64 -860691631967231958, i64 1182934255886127544, i64 1847814050463011016, i64 2177327727835720531, i64 2830643537854262169, i64 3796741975233480872, i64 4115178125766777443, i64 5681478168544905931, i64 6601373596472566643, i64 7507060721942968483, i64 8399075790359081724, i64 8693463985226723168, i64 -8878714635349349518, i64 -8302665154208450068, i64 -8016688836872298968, i64 -6606660893046293015, i64 -4685533653050689259, i64 -4147400797238176981, i64 -3880063495543823972, i64 -3348786107499101689, i64 -1523767162380948706, i64 -757361751448694408, i64 500013540394364858, i64 748580250866718886, i64 1242879168328830382, i64 1977374033974150939, i64 2944078676154940804, i64 3659926193048069267, i64 4368137639120453308, i64 4836135668995329356, i64 5532061633213252278, i64 6448918945643986474, i64 6902733635092675308, i64 7801388544844847127], align 16
+local _ZL1K = _mglobals + 88
 local _vmwritetmp = {3609767458, 1116352408, 602891725, 1899447441, 3964484399, 3049323471, 2173295548, 3921009573, 4081628472, 961987163, 3053834265, 1508970993, 2937671579, 2453635748, 3664609560, 2870763221, 2734883394, 3624381080, 1164996542, 310598401, 1323610764, 607225278, 3590304994, 1426881987, 4068182383, 1925078388, 991336113, 2162078206, 633803317, 2614888103, 3479774868, 3248222580, 2666613458, 3835390401, 944711139, 4022224774, 2341262773, 264347078, 2007800933, 604807628, 1495990901, 770255983, 1856431235, 1249150122, 3175218132, 1555081692, 2198950837, 1996064986, 3999719339, 2554220882, 766784016, 2821834349, 2566594879, 2952996808, 3203337956, 3210313671, 1034457026, 3336571891, 2466948901, 3584528711, 3758326383, 113926993, 168717936, 338241895, 1188179964, 666307205, 1546045734, 773529912, 1522805485, 1294757372, 2643833823, 1396182291, 2343527390, 1695183700, 1014477480, 1986661051, 1206759142, 2177026350, 344077627, 2456956037, 1290863460, 2730485921, 3158454273, 2820302411, 3505952657, 3259730800, 106217008, 3345764771, 3606008344, 3516065817, 1432725776, 3600352804, 1467031594, 4094571909, 851169720, 275423344, 3100823752, 430227734, 1363258195, 506948616, 3750685593, 659060556, 3785050280, 883997877, 3318307427, 958139571, 3812723403, 1322822218, 2003034995, 1537002063, 3602036899, 1747873779, 1575990012, 1955562222, 1125592928, 2024104815, 2716904306, 2227730452, 442776044, 2361852424, 593698344, 2428436474, 3733110249, 2756734187, 2999351573, 3204031479, 3815920427, 3329325298, 3928383900, 3391569614, 566280711, 3515267271, 3454069534, 3940187606, 4000239992, 4118630271, 1914138554, 116418474, 2731055270, 174292421, 3203993006, 289380356, 320620315, 460393269, 587496836, 685471733, 1086792851, 852142971, 365543100, 1017036298, 2618297676, 1126000580, 3409855158, 1288033470, 4234509866, 1501505948, 987167468, 1607167915, 1246189591, 1816402316}
-for i = 1, 80 do mwrite("u32", K + (i - 1) * 8, _vmwritetmp[i * 2 - 1])mwrite("u32", K + (i - 1) * 8 + 4, _vmwritetmp[i * 2]) end
+for i = 1, 80 do mwrite("u32", _ZL1K + (i - 1) * 8, _vmwritetmp[i * 2 - 1])mwrite("u32", _ZL1K + (i - 1) * 8 + 4, _vmwritetmp[i * 2]) end
 
 -- void (ptr, i64, ptr)
-function sha384(a0: ptr, hia1: number, loa1: number, a2: ptr): unknown
+function _Z6sha384PKvmPh(a0: ptr, hia1: number, loa1: number, a2: ptr): unknown
 	local v0: ptr, v1: ptr, v2: number, v3: boolean, v4: number, v5: number, v6: ptr, v7: ptr, v8: boolean, v9: number, v10: number, v11: ptr, v12: number, v13: boolean, v14: number, v15: number, v16: number, v17: ptr, v18: number, v19: number, v20: ptr, v21: number, v22: number, v23: ptr, v24: number, v25: number, v26: ptr, v27: number, v28: number, v29: ptr, v30: number, v31: number, v32: ptr, v33: number, v34: number, v35: ptr, v36: number, v37: ptr, v38: number, v39: number, v40: number, v41: number, v42: number, v43: ptr, v44: number, v45: number, v46: ptr, v47: number, v48: number, v49: ptr, v50: number, v51: number, v52: ptr, v53: number, v54: number, v55: ptr, v56: number, v57: number, v58: ptr, v59: number, v60: ptr, v61: ptr, v62: number, v63: number, v64: number, v65: ptr, v66: number, v67: number, v68: ptr, v69: number, v70: number, v71: ptr, v72: number, v73: number, v74: ptr, v75: number, v76: number, v77: ptr, v78: number, v79: number, v80: ptr, v81: number, v82: number, v83: ptr, v84: number, v85: ptr, v86: ptr, v87: number, v88: number, v89: number, v90: ptr, v91: number, v92: number, v93: ptr, v94: number, v95: number, v96: ptr, v97: number, v98: number, v99: ptr, v100: number, v101: number, v102: ptr, v103: number, v104: number, v105: ptr, v106: number, v107: number, v108: ptr, v109: number, v110: ptr, v111: ptr, v112: number, v113: number, v114: number, v115: ptr, v116: number, v117: number, v118: ptr, v119: number, v120: number, v121: ptr, v122: number, v123: number, v124: ptr, v125: number, v126: number, v127: ptr, v128: number, v129: number, v130: ptr, v131: number, v132: number, v133: ptr, v134: number, v135: ptr, v136: ptr, v137: number, v138: number, v139: number, v140: ptr, v141: number, v142: number, v143: ptr, v144: number, v145: number, v146: ptr, v147: number, v148: number, v149: ptr, v150: number, v151: number, v152: ptr, v153: number, v154: number, v155: ptr, v156: number, v157: number, v158: ptr, v159: number, v160: ptr, v161: ptr, v162: number, v163: number, v164: number, v165: ptr, v166: number, v167: number, v168: ptr, v169: number, v170: number, v171: ptr, v172: number, v173: number, v174: ptr, v175: number, v176: number, v177: ptr, v178: number, v179: number, v180: ptr, v181: number, v182: number, v183: ptr, v184: number, v185: ptr
 	local v9lo: number, v9hi: number
 	_msp += (-_msp) % 16
@@ -31,7 +31,7 @@ function sha384(a0: ptr, hia1: number, loa1: number, a2: ptr): unknown
 	v1 = _msp
 	_msp += 128
 	llvm_lifetime_start_p0(v0)
-	llvm_memcpy_p0_p0_i64(v0, __const_sha384_state, 64, 0, false)
+	llvm_memcpy_p0_p0_i64(v0, __const__Z6sha384PKvmPh_state, 64, 0, false)
 	llvm_lifetime_start_p0(v1)
 	v2lo, v2hi = _i64_lshr(a1, 0, 7)
 	v3 = (v2lo == 0 and v2hi == 0)
@@ -41,7 +41,7 @@ function sha384(a0: ptr, hia1: number, loa1: number, a2: ptr): unknown
 		while true do
 			v10lo, v10hi = _i64_shl(v9lo, v9hi, 7)
 			v11 = (a0 + bit32.arshift(bit32.lshift(v10lo, 32 - 32), 32 - 32))
-			sha384_transform(v0, v11)
+			_ZL16sha384_transformPmPKh(v0, v11)
 			v12lo, v12hi = bit32.band(v9lo + 1, 0xFFFFFFFF), bit32.band(v9hi + 0 + (v9lo + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
 			v13 = (v12lo == v2lo and v12hi == v2hi)
 			if v13 then
@@ -59,7 +59,7 @@ function sha384(a0: ptr, hia1: number, loa1: number, a2: ptr): unknown
 	mwrite("u8", v7, 128)
 	v8 = (v4hi > 0 or (v4hi == 0 and v4lo > 111))
 	if v8 then
-		sha384_transform(v0, v1)
+		_ZL16sha384_transformPmPKh(v0, v1)
 		llvm_memset_p0_i64(v1, 0, 128, 0, false)
 	end
 	v14lo, v14hi = _i64_shl(a1, 0, 3)
@@ -94,7 +94,7 @@ function sha384(a0: ptr, hia1: number, loa1: number, a2: ptr): unknown
 	v36 = bit32.band(v14lo, 255)
 	v37 = (v1 + 127)
 	mwrite("u8", v37, v36)
-	sha384_transform(v0, v1)
+	_ZL16sha384_transformPmPKh(v0, v1)
 	v38lo, v38hi = mread("u32", v0), mread("u32", (v0 + 4))
 	v39lo, v39hi = _i64_lshr(v38lo, v38hi, 56)
 	v40 = bit32.band(v39lo, 255)
@@ -295,11 +295,11 @@ function sha384(a0: ptr, hia1: number, loa1: number, a2: ptr): unknown
 	llvm_lifetime_end_p0(v0)
 	return
 end
-_functab[1] = sha384
+_functab[1] = _Z6sha384PKvmPh
 mwrite("u32", _mfunctab + 0, 1)
 
 -- void (ptr, ptr)
-function sha384_transform(a0: ptr, a1: ptr): unknown
+function _ZL16sha384_transformPmPKh(a0: ptr, a1: ptr): unknown
 	local v0: ptr, v1: number, v2: number, v3: ptr, v4: number, v5: number, v6: number, v7: ptr, v8: number, v9: number, v10: number, v11: number, v12: ptr, v13: number, v14: number, v15: number, v16: number, v17: ptr, v18: number, v19: number, v20: number, v21: number, v22: ptr, v23: number, v24: number, v25: number, v26: number, v27: ptr, v28: number, v29: number, v30: number, v31: number, v32: ptr, v33: number, v34: number, v35: number, v36: number, v37: ptr, v38: number, v39: number, v40: number, v41: ptr, v42: number, v43: boolean, v44: number, v45: ptr, v46: number, v47: ptr, v48: number, v49: ptr, v50: number, v51: ptr, v52: number, v53: ptr, v54: number, v55: ptr, v56: number, v57: ptr, v58: number, v59: number, v60: ptr, v61: ptr, v62: number, v63: number, v64: number, v65: number, v66: number, v67: number, v68: ptr, v69: number, v70: number, v71: number, v72: number, v73: number, v74: number, v75: ptr, v76: number, v77: number, v78: ptr, v79: number, v80: number, v81: number, v82: number, v83: boolean, v84: number, v85: number, v86: number, v87: number, v88: number, v89: number, v90: number, v91: number, v92: number, v93: number, v94: number, v95: number, v96: number, v97: number, v98: number, v99: number, v100: number, v101: number, v102: number, v103: number, v104: number, v105: number, v106: number, v107: number, v108: number, v109: number, v110: ptr, v111: number, v112: ptr, v113: number, v114: number, v115: number, v116: number, v117: number, v118: number, v119: number, v120: number, v121: number, v122: number, v123: number, v124: number, v125: number, v126: number, v127: number, v128: number, v129: number, v130: number, v131: boolean
 	local v1lo: number, v1hi: number
 	local v59lo: number, v59hi: number
@@ -426,7 +426,7 @@ function sha384_transform(a0: ptr, a1: ptr): unknown
 		v107lo, v107hi = bit32.bxor(v97lo, 4294967295), bit32.bxor(v97hi, 4294967295)
 		v108lo, v108hi = bit32.band(v99lo, v107lo), bit32.band(v99hi, v107hi)
 		v109lo, v109hi = bit32.bor(v106lo, v108lo), bit32.bor(v106hi, v108hi)
-		v110 = (K + bit32.arshift(bit32.lshift(v92lo, 32 - 32), 32 - 32) * 8)
+		v110 = (_ZL1K + bit32.arshift(bit32.lshift(v92lo, 32 - 32), 32 - 32) * 8)
 		v111lo, v111hi = mread("u32", v110), mread("u32", (v110 + 4))
 		v112 = (v0 + bit32.arshift(bit32.lshift(v92lo, 32 - 32), 32 - 32) * 8)
 		v113lo, v113hi = mread("u32", v112), mread("u32", (v112 + 4))
@@ -480,7 +480,7 @@ function sha384_transform(a0: ptr, a1: ptr): unknown
 	llvm_lifetime_end_p0(v0)
 	return
 end
-_functab[2] = sha384_transform
+_functab[2] = _ZL16sha384_transformPmPKh
 mwrite("u32", _mfunctab + 4, 2)
 
 -- i32 ()
@@ -498,7 +498,7 @@ function main(): number
 	_msp += 48
 	llvm_lifetime_start_p0(v2)
 	llvm_lifetime_start_p0(v0)
-	llvm_memcpy_p0_p0_i64(v0, __const_sha384_state, 64, 0, false)
+	llvm_memcpy_p0_p0_i64(v0, __const__Z6sha384PKvmPh_state, 64, 0, false)
 	llvm_lifetime_start_p0(v1)
 	v3 = (v1 + 14)
 	llvm_memset_p0_i64(v3, 0, 106, 0, false)
@@ -509,7 +509,7 @@ function main(): number
 	v6 = (v1 + 127)
 	llvm_memset_p0_i64(v5, 0, 7, 0, false)
 	mwrite("u8", v6, 104)
-	sha384_transform(v0, v1)
+	_ZL16sha384_transformPmPKh(v0, v1)
 	v7lo, v7hi = mread("u32", v0), mread("u32", (v0 + 4))
 	v8lo, v8hi = _i64_lshr(v7lo, v7hi, 56)
 	v9 = bit32.band(v8lo, 255)

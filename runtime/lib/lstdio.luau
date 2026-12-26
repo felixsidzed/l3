@@ -44,7 +44,7 @@ return function(env: {[string]: any}, help: any)
 		local t = {
 			path = path,
 			mode = mode,
-			fileno = fileno or #no2file + 1,
+			fileno = fileno or #no2file,
 			content = if #value > 0 then {value} else {},
 			size = #value,
 			position = if mode:find("a") then #value else 0,
@@ -54,7 +54,7 @@ return function(env: {[string]: any}, help: any)
 			dirty = false,
 			standard = standard,
 		}
-		no2file[t.fileno] = t
+		no2file[t.fileno + 1] = t
 		return t
 	end
 
@@ -63,9 +63,9 @@ return function(env: {[string]: any}, help: any)
 	local stderr: File = newFile(nil, "w", "", true)
 
 	-- TODO: prob a helper for this
-	env.stdin = env._mbuiltins; env.mwrite("u32", env._mbuiltins, stdin.fileno); env._mbuiltins += 4
-	env.stdout = env._mbuiltins; env.mwrite("u32", env._mbuiltins, stdout.fileno); env._mbuiltins += 4
-	env.stderr = env._mbuiltins; env.mwrite("u32", env._mbuiltins, stderr.fileno); env._mbuiltins += 4
+	env.stdin = env._mbuiltins; env.mwrite("ptr", env._mbuiltins, stdin.fileno); env._mbuiltins += 8
+	env.stdout = env._mbuiltins; env.mwrite("ptr", env._mbuiltins, stdout.fileno); env._mbuiltins += 8
+	env.stderr = env._mbuiltins; env.mwrite("ptr", env._mbuiltins, stderr.fileno); env._mbuiltins += 8
 
 	local function readable(file: File): boolean
 		return file.mode:sub(1, 1) == "r" or file.mode:find("+", 1, true) ~= nil

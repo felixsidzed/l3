@@ -99,13 +99,15 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 		if (ec != std::error_code()) return "";
 
 		std::string s(buf, p);
+		if (s == "inf")
+			return "math.huge";
 		if (s.find_first_of(".eE") == std::string::npos)
 			s += ".0";
 		return s;
 	}
 
 	case LLVMConstantPointerNullValueKind:
-		return "nil";
+		return "0";
 
 	case LLVMUndefValueValueKind:
 	case LLVMPoisonValueValueKind: {
@@ -129,8 +131,11 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 		return "nil";
 	}
 
-	// TODO: make some indexes go into premade tables prob ig idk
 	case LLVMFunctionValueKind:
+		if (auto it = funcIds.find(val))
+			return std::to_string(*it);
+		return lname(LLVMGetValueName(val));
+
 	case LLVMGlobalVariableValueKind:
 	case LLVMGlobalAliasValueKind:
 	case LLVMGlobalIFuncValueKind: {
@@ -263,13 +268,72 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 	case LLVMInstructionValueKind: {
 		if (auto it = insnResult.find(val)) {
 			LLVMTypeRef ty = LLVMTypeOf(val);
-			const l3::string id = std::to_string(*it);
 			if (LLVMGetTypeKind(ty) == LLVMIntegerTypeKind && LLVMGetIntTypeWidth(ty) == 64)
-				return "v" + id + "lo, v" + id + "hi";
-			return "v" + id;
+				return vname(*it, 0) + ", " + vname(*it, 1);
+			return vname(*it);
 		}
 		return "nil";
 	} break;
+
+	case LLVMConstantAggregateZeroValueKind: {
+		LLVMTypeRef ty = LLVMTypeOf(val);
+
+		switch (LLVMGetTypeKind(ty)) {
+		case LLVMIntegerTypeKind:
+			if (LLVMGetIntTypeWidth(ty) == 64)
+				return "0, 0";
+			return "0";
+
+		case LLVMFloatTypeKind:
+		case LLVMDoubleTypeKind:
+			return "0.0";
+
+		case LLVMPointerTypeKind:
+			return "nil";
+
+		case LLVMArrayTypeKind:
+		case LLVMVectorTypeKind:
+		case LLVMStructTypeKind: {
+			uint32_t count = 0;
+			bool isStruct = LLVMGetTypeKind(ty) == LLVMStructTypeKind;
+
+			if (isStruct)
+				count = LLVMCountStructElementTypes(ty);
+			else if (LLVMGetTypeKind(ty) == LLVMArrayTypeKind)
+				count = LLVMGetArrayLength(ty);
+			else
+				count = LLVMGetVectorSize(ty);
+
+			l3::string result = "{";
+
+			for (uint32_t i = 0; i < count; i++) {
+				if (i) result += ", ";
+
+				LLVMTypeRef elty = isStruct ? LLVMStructGetTypeAtIndex(ty, i) : LLVMGetElementType(ty);
+				switch (LLVMGetTypeKind(elty)) {
+				case LLVMIntegerTypeKind:
+					result += LLVMGetIntTypeWidth(elty) == 64 ? "0, 0" : "0";
+					break;
+				case LLVMPointerTypeKind:
+					result += "nil";
+					break;
+				case LLVMFloatTypeKind:
+				case LLVMDoubleTypeKind:
+					result += "0.0";
+					break;
+				default:
+					result += "nil";
+					break;
+				}
+			}
+
+			return result + "}";
+		}
+
+		default:
+			return "nil";
+		}
+	}
 
 	default:
 		return "nil";
@@ -283,4 +347,11 @@ l3::string Lifter::lname(l3::string name) {
 		}, '_'
 	);
 	return name;
+}
+
+l3::string Lifter::vname(uint32_t id, int half) {
+	char buf[32];
+	if (id >= L3_MAX_LOCALS) snprintf(buf, sizeof(buf), "__v[%u]", id * 2 + (half == 1));
+	else snprintf(buf, sizeof(buf), "v%u%s", id, half < 0 ? "" : half ? "hi" : "lo");
+	return buf;
 }

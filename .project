@@ -20,11 +20,11 @@
 
 [profile.debug]
 	flags = ["-O2", "-g", "-Wall", "-Wextra", "-fcolor-diagnostics"]
-	defines = ["_DEBUG", "L3_VERSION=${package.version}"]
+	defines = ["_DEBUG", "L3_VERSION=${package.version}", "L3_MAX_LOCALS=100"]
 
 [profile.release]
 	flags = ["-O2", "-Wall", "-Wextra", "-fcolor-diagnostics"]
-	defines = ["NDEBUG", "L3_VERSION=${package.version}"]
+	defines = ["NDEBUG", "L3_VERSION=${package.version}", "L3_MAX_LOCALS=100"]
 
 [target.l3]
 	lang = "c++"
@@ -36,12 +36,7 @@
 	libs = ["/usr/lib64/libLLVM.so"]
 	needs = []
 	build = { luau = "merry check ${file}" }
-	run = [
-		"clang -emit-llvm -S playground/sources/sha384.c -o playground/test.ll -O2",
-		"${out} playground/out playground/test.ll",
-		"cat playground/out/test.luau",
-		"merry run runtime/bootstrap.luau"
-	]
+	run = ["./run.sh ${out}"]
 	options = { std = "c++20" }
 
 [deps.luau]

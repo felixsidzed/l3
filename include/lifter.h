@@ -22,14 +22,17 @@ public:
 	FILE* out; // this has to be a dogwhistle
 	LLVMTargetDataRef dl;
 
+	l3::map<LLVMValueRef, uint32_t> funcIds;
 	l3::map<LLVMValueRef, uint32_t> insnResult;
 	
 	uint32_t ssaBump = 0;
+	uint32_t tmpBump = 0;
 	uint32_t functabBump = 1;
 	uint64_t mglobalsBump = 0;
 	uint64_t mfunctabBump = 0;
 
 	uint32_t depth = 0;
+	bool duplicateBlock = false;
 
 	l3::vector<Loop> loops;
 	l3::vector<bool> emitted;
@@ -48,6 +51,7 @@ public:
 
 	void liftCfg(LLVMValueRef func);
 	void emitBody(LLVMBasicBlockRef bb);
+	void emitCfg(LLVMBasicBlockRef entry);
 	LLVMBasicBlockRef emitLoop(LLVMBasicBlockRef header);
 	LLVMBasicBlockRef emitIf(LLVMBasicBlockRef bb, bool tail);
 	void emitEdge(LLVMBasicBlockRef from, LLVMBasicBlockRef to);
@@ -76,4 +80,6 @@ public:
 		insnResult[insn] = i;
 		return i;
 	}
+
+	l3::string vname(uint32_t id, int half = -1);
 };

@@ -325,8 +325,8 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 }
 
 #define operand(i) (liftValue(LLVMGetOperand(insn, i)))
-#define resultingInsn(fmt, ...) fprintf(out, "v%u = " fmt, ssavar(insn), __VA_ARGS__)
-#define resultingInsn64(fmt, ...) do { uint32_t id_ = ssavar(insn); fprintf(out, "v%ulo, v%uhi = " fmt, id_, id_, __VA_ARGS__); } while (false)
+#define resultingInsn(fmt, ...) fprintf(out, "%s = " fmt, vname(ssavar(insn)).c(), __VA_ARGS__)
+#define resultingInsn64(fmt, ...) do { uint32_t id_ = ssavar(insn); fprintf(out, "%s, %s = " fmt, vname(id_, 0).c(), vname(id_, 1).c(), __VA_ARGS__); } while (false)
 void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 	LLVMOpcode op = LLVMGetInstructionOpcode(insn);
 	LLVMTypeRef ty = LLVMTypeOf(insn);
@@ -576,7 +576,9 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 	}
 
 	case LLVMExtractElement: {
-		expr = operand(0) + "[" + operand(1) + " + 1]";
+		l3::string lo, hi;
+		halves(operand(1), lo, hi);
+		expr = operand(0) + "[" + lo + " + 1]";
 	} break;
 
 	case LLVMInsertElement: {
@@ -587,7 +589,9 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 		resultingInsn("table.clone(%s)", vec.c());
 		fputc('\n', out);
 		indent();
-		fprintf(out, "%s[%s + 1] = %s", liftValue(insn).c(), operand(2).c(), operand(1).c());
+		l3::string lo, hi;
+		halves(operand(2), lo, hi);
+		fprintf(out, "%s[%s + 1] = %s", liftValue(insn).c(), lo.c(), operand(1).c());
 		return;
 	}
 
@@ -666,7 +670,7 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 		return;
 	}
 
-	fprintf(out, "-- %s", llstrvalue(insn).get());
+	fprintf(out, "-- %s", llstrvalue(insn).c());
 }
 #undef resultingInsn64
 #undef resultingInsn

@@ -62,6 +62,14 @@ int main(int argc, char** argv) {
 
 		lifter.out = nullptr;
 		fclose(out);
+
+		lifter.funcIds.clear();
+		lifter.insnResult.clear();
+
+		lifter.loops.clear();
+		lifter.emitted.clear();
+		lifter.blocks.clear();
+		lifter.bbIndex.clear();
 	}
 
 	LLVMContextDispose(context);

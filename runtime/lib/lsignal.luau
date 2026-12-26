@@ -40,10 +40,6 @@ return function(env: {[string]: any}, help: any)
 	end
 
 	function env.longjmp(buf: ptr, value: number)
-		error({
-			tag = help.elongjmp,
-			jmpbuf = buf,
-			value = if value == 0 then 1 else value,
-		})
+		error(help.elongjmp(buf, if value == 0 then 1 else value))
 	end
 end

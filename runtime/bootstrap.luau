@@ -136,7 +136,7 @@ local env: any = {
 env._msp = env._mstack
 
 local args2 = process.args
-table.insert(args2, 1, "test")
+table.remove(args2, 1)
 
 local argc = #args2
 local argv = env._mbuiltins
@@ -158,6 +158,7 @@ end
 mwrite("ptr", pargv, 0)
 env._mbuiltins = pstr
 
+local TOKEN4: {[string]: { [number]: any, me: string }} = {}
 local help = { atexit = {} :: any }
 do
 	function help.readcstr(va: number, len: number?): string
@@ -194,9 +195,30 @@ do
 		env._mbuiltins += #s + 1
 		return p
 	end
+	
+	local function wegroombro(me: string, tokenize: boolean)
+		local ud = newproxy(true)
+		local mt = getmetatable(ud)
+		if tokenize then
+			mt.__call = function(self, ...)
+				local tok = ('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'):gsub('[xy]', function(c)
+					return ('%x'):format(c == 'x' and math.random(0, 15) or math.random(8, 11))
+				end)
+				TOKEN4[tok] = { me = me, ... }
+				return tok
+			end
+		end
+		mt.__tostring = function()
+			return me
+		end
+		mt.__metatable = math.random()
+		return ud
+	end
 
-	help.etrap = newproxy(false)
-	help.edebugtrap = newproxy(false)
+	help.eexit = wegroombro("E:EXIT", true)
+	help.etrap = wegroombro("E:TRAP", false)
+	help.elongjmp = wegroombro("E:LONGJMP", true)
+	help.edebugtrap = wegroombro("E:DEBUGTRAP", false)
 end
 
 for _, f in stdlib do f(env, help) end
@@ -215,11 +237,32 @@ else
 	env = setmetatable({}, { __index = env })
 end
 
-for _, f in fs.listDir("playground/out") do
-	assert(setfenv(assert(getfenv().loadstring(fs.readFile(`playground/out/{f}`), `@{f}`)), env))()
+local OUTDIR = process.args[1]
+for _, f in fs.listDir(OUTDIR) do
+	local fnsplit = f:split(".")
+	if fnsplit[#fnsplit] == "luau" then
+		assert(setfenv(assert(getfenv().loadstring(fs.readFile(`{OUTDIR}/{f}`), `@{f}`)), env))()
+	end
 end
 
-local succ, result = xpcall(env.main, function(err)
+local entryp
+local entryPoints = {"main", "_start", "WinMain", "wmain"}
+for _, v in entryPoints do
+	entryp = env[v]
+	if entryp then
+		break
+	end
+end
+
+local _, result = xpcall(entryp, function(err: string)
+	local err2 = err:split(" ")
+	local untok = TOKEN4[err2[#err2]]
+	if untok then
+		if untok.me == "E:EXIT" then
+			return untok[1]
+		end
+	end
+
 	for _, f in help.atexit do f() end
 	local lines = {}
 	for i, v in debug.traceback(nil, 2):split("\n") do
@@ -229,8 +272,9 @@ local succ, result = xpcall(env.main, function(err)
 	end
 	table.remove(lines)
 	print(`\27[31m{err}\n\27[90m[\27[34mStack Begin\27[90m]\n\27[0m{table.concat(lines, "\n")}\n\27[90m[\27[34mStack End\27[90m]`)
+	return nil
 end, argc, argv)
 for _, f in help.atexit do f() end
-if succ	then
+if type(result) == "number" then
 	process.exit(result)
 end
