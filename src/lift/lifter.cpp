@@ -78,6 +78,20 @@ void Lifter::liftModule(LLVMModuleRef M) {
 			blocks.clear();
 			emitted.clear();
 
+			// TODD: prob move from ssaBump/ssavar w this new botswanna h00d discovery
+			indent();
+			fprintf(out, "local ");
+			for (LLVMBasicBlockRef bb = LLVMGetFirstBasicBlock(func); bb; bb = LLVMGetNextBasicBlock(bb)) {
+				for (LLVMValueRef insn = LLVMGetFirstInstruction(bb); insn; insn = LLVMGetNextInstruction(insn)) {
+					if (LLVMGetTypeKind(LLVMTypeOf(insn)) != LLVMVoidTypeKind) {
+						if (ssaBump) fprintf(out, ", ");
+						fprintf(out, "v%u: %s", ssavar(insn), liftType(LLVMTypeOf(insn)).c());
+					}
+				}
+			}
+			fputc('\n', out);
+			ssaBump = 0;
+
 			l3::vector<uint32_t> next;
 			l3::vector<LLVMBasicBlockRef> post;
 			l3::vector<LLVMBasicBlockRef> stack;
@@ -190,7 +204,12 @@ void Lifter::vmwrite(LLVMTypeRef ty, bool sign, const l3::string& addr, const l3
 
 		fprintf(out, "local _vmwritetmp = %s\n", val.c());
 		fprintf(out, "for i = 1, %u do ", count);
-		vmwrite( elty, sign, addr + " + (i - 1) * " + l3::string(std::to_string(elsz).c_str()), "_vmwritetmp[i]");
+		if (LLVMGetTypeKind(elty) == LLVMIntegerTypeKind && LLVMGetIntTypeWidth(elty) == 64) {
+			vmwrite(LLVMInt32TypeInContext(LLVMGetTypeContext(elty)), sign, addr + " + (i - 1) * " + l3::string(std::to_string(elsz).c_str()), "_vmwritetmp[i * 2 - 1]");
+			vmwrite(LLVMInt32TypeInContext(LLVMGetTypeContext(elty)), sign, addr + " + (i - 1) * " + l3::string(std::to_string(elsz).c_str()) + " + 4", "_vmwritetmp[i * 2]");
+		} else {
+			vmwrite(elty, sign, addr + " + (i - 1) * " + l3::string(std::to_string(elsz).c_str()), "_vmwritetmp[i]");
+		}
 		fprintf(out, " end");
 		return;
 	}

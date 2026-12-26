@@ -169,11 +169,11 @@ return function(env: {[string]: any}, help: any)
 		return shl64(lo, hi, shift)
 	end
 
-	function env._i64_shr(lo: number, hi: number, shift: number): (number, number)
+	function env._i64_lshr(lo: number, hi: number, shift: number): (number, number)
 		return shr64(lo, hi, shift)
 	end
 
-	function env._i64_sar(lo: number, hi: number, shift: number): (number, number)
+	function env._i64_ashr(lo: number, hi: number, shift: number): (number, number)
 		return sar64(lo, hi, shift)
 	end
 

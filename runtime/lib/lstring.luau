@@ -74,7 +74,7 @@ return function(env: {[string]: any}, help: any)
 		local str: string = help.readcstr(s)
 		local copy: ptr = env.malloc(#str + 1)
 		if copy ~= 0 then
-			help.writeraw(copy, str .. "\0")
+			env.mwrite("raw", copy, str .. "\0")
 		end
 
 		return copy
@@ -84,7 +84,7 @@ return function(env: {[string]: any}, help: any)
 		local str = help.readcstr(s, len)
 		local copy: ptr = env.malloc(#str + 1)
 		if copy ~= 0 then
-			help.writeraw(copy, str .. "\0")
+			env.mwrite("raw", copy, str .. "\0")
 		end
 
 		return copy
@@ -97,7 +97,7 @@ return function(env: {[string]: any}, help: any)
 	function env.strxfrm(dest: ptr, src: ptr, len: number): number
 		local str: string = help.readcstr(src)
 		if len > 0 then
-			help.writeraw(dest, str:sub(1, len - 1) .. "\0")
+			env.mwrite("raw", dest, str:sub(1, len - 1) .. "\0")
 		end
 
 		return #str

@@ -416,7 +416,7 @@ return function(env: any, help: any)
 						eof = true
 					else
 						if not suppress then
-							help.writeraw(args[ai], chunk)
+							env.mwrite("raw", args[ai], chunk)
 							ai += 1
 							count += 1
 						end
@@ -436,7 +436,7 @@ return function(env: any, help: any)
 						end
 
 						if not suppress then
-							help.writeraw(args[ai], token .. "\0")
+							env.mwrite("raw", args[ai], token .. "\0")
 							ai += 1
 							count += 1
 						end
@@ -495,7 +495,7 @@ return function(env: any, help: any)
 						eof = data:byte(pos + 1) == nil
 					else
 						if not suppress then
-							help.writeraw(args[ai], data:sub(pos + 1, q) .. "\0")
+							env.mwrite("raw", args[ai], data:sub(pos + 1, q) .. "\0")
 							ai += 1
 							count += 1
 						end

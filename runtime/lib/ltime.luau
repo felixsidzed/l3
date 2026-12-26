@@ -215,7 +215,7 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		help.writeraw(s, result .. "\0")
+		env.mwrite("raw", s, result .. "\0")
 		return #result
 	end
 end

@@ -40,6 +40,8 @@ static inline l3::string mask(uint32_t bits) {
 }
 
 static inline l3::string wrap(uint32_t bits, const l3::string& e) {
+	if (bits == 64)
+		return e;
 	return "bit32.band(" + e + ", " + mask(bits) + ")";
 }
 
@@ -323,14 +325,13 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 }
 
 #define operand(i) (liftValue(LLVMGetOperand(insn, i)))
-#define resultingInsn(fmt, ...) fprintf(out, "local v%u: %s = " fmt, ssavar(insn), liftType(LLVMTypeOf(insn)).c(), __VA_ARGS__)
-#define resultingInsn64(fmt, ...) do { uint32_t id_ = ssavar(insn); fprintf(out, "local v%ulo: number, v%uhi: number = " fmt, id_, id_, __VA_ARGS__); } while (false)
+#define resultingInsn(fmt, ...) fprintf(out, "v%u = " fmt, ssavar(insn), __VA_ARGS__)
+#define resultingInsn64(fmt, ...) do { uint32_t id_ = ssavar(insn); fprintf(out, "v%ulo, v%uhi = " fmt, id_, id_, __VA_ARGS__); } while (false)
 void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 	LLVMOpcode op = LLVMGetInstructionOpcode(insn);
 	LLVMTypeRef ty = LLVMTypeOf(insn);
 
 	l3::string expr;
-
 	switch (op) {
 	case LLVMRet: {
 		if (LLVMGetNumOperands(insn)) {

@@ -5,8 +5,6 @@
 	authors = ["felixsidzed"]
 	license = "MIT"
 	repository = "https://github.com/felixsidzed/l3"
-	lang = "c++"
-	std = "c++20"
 
 [bsquet]
 	jobs = 8
@@ -16,48 +14,35 @@
 	depsDir = "deps"
 	outDir = "build/${profile.name}"
 	langs = []
-	plugins = []
 	verbose = false
 	quiet = false
 	default = "build"
 
 [profile.debug]
-	flags = ["-O2", "-g", "-Wall", "-Wextra"]
-	defines = ["DEBUG"]
+	flags = ["-O2", "-g", "-Wall", "-Wextra", "-fcolor-diagnostics"]
+	defines = ["_DEBUG", "L3_VERSION=${package.version}"]
 
 [profile.release]
-	flags = ["-O2", "-Wall", "-Wextra"]
-	defines = ["NDEBUG"]
-
-[hooks]
-	prebuild = []
-	prelink = []
-	postbuild = []
+	flags = ["-O2", "-Wall", "-Wextra", "-fcolor-diagnostics"]
+	defines = ["NDEBUG", "L3_VERSION=${package.version}"]
 
 [target.l3]
-	type = "exe"
 	lang = "c++"
-	src = ["src/**/*.cpp", "deps/luau/**/*.cpp"]
+	type = "exe"
+	src = ["src/**/*.cpp"]
 	exclude = []
 	include = ["include", "deps/luau"]
 	defines = []
-	flags = []
 	libs = ["/usr/lib64/libLLVM.so"]
-	libdirs = []
-	ldflags = []
-	compiler = ""
-	out = ""
-	deps = ["luau"] # cant add llvm as a dep because they are retards who cant ship llvm-c
 	needs = []
-	build = []
-	run = ["sh", "./run.sh", "${bsquet.outDir}/l3"]
-
-[target.l3.hooks]
-	prebuild = []
-	prelink = []
-	postbuild = []
-
-[prebuild]
+	build = { luau = "merry check ${file}" }
+	run = [
+		"clang -emit-llvm -S playground/sources/sha384.c -o playground/test.ll -O2",
+		"${out} playground/out playground/test.ll",
+		"cat playground/out/test.luau",
+		"merry run runtime/bootstrap.luau"
+	]
+	options = { std = "c++20" }
 
 [deps.luau]
 	github = "luau-lang/luau"

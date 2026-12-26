@@ -292,7 +292,7 @@ return function(env: {[string]: any}, help: any)
 
 	function env.vsprintf(buffer: ptr, fmt: ptr, args: va_list): number
 		local value = help.format(fmt, args)
-		help.writeraw(buffer, value .. "\0")
+		env.mwrite("raw", buffer, value .. "\0")
 		return #value
 	end
 
@@ -305,7 +305,7 @@ return function(env: {[string]: any}, help: any)
 		local written = value:sub(1, math.max(0, size - 1))
 
 		if size > 0 then
-			help.writeraw(buffer, written .. "\0")
+			env.mwrite("raw", buffer, written .. "\0")
 		end
 
 		return #value
@@ -434,7 +434,7 @@ return function(env: {[string]: any}, help: any)
 		file.position += #chunk
 
 		if #chunk > 0 then
-			help.writeraw(buffer, chunk)
+			env.mwrite("raw", buffer, chunk)
 		end
 
 		if #chunk < length then
@@ -461,7 +461,7 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		writeStream(file, help.readraw(buffer, size * count))
+		writeStream(file, env.mread("raw", buffer, size * count))
 		return count
 	end
 
@@ -598,7 +598,7 @@ return function(env: {[string]: any}, help: any)
 
 		local data = contentString(file)
 		if size == 1 then
-			help.writeraw(buffer, "\0")
+			env.mwrite("raw", buffer, "\0")
 			return buffer
 		end
 
@@ -617,7 +617,7 @@ return function(env: {[string]: any}, help: any)
 			file.eof = true
 		end
 
-		help.writeraw(buffer, chunk .. "\0")
+		env.mwrite("raw", buffer, chunk .. "\0")
 		return buffer
 	end
 

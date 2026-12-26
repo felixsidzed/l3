@@ -3,8 +3,8 @@
 #include <format>
 #include <cstdint>
 #include <cstring>
-#include <string_view>
 #include <utility>
+#include <string_view>
 
 #ifndef L3_SSO_BUFFER_SIZE
 	#define L3_SSO_BUFFER_SIZE 15
@@ -82,7 +82,7 @@ namespace l3 {
 		}
 
 		string(const std::string& str) {
-			if (str.size() > L3_SSO_BUFFER_SIZE) _setlong(str.data(), str.size(), str.capacity());
+			if (str.size() > L3_SSO_BUFFER_SIZE) _setlong(str.data(), str.size(), str.size());
 			else _setsso(str.data(), str.size());
 		}
 
@@ -114,8 +114,9 @@ namespace l3 {
 		operator const char* () const { return data(); }
 		char* data() { return len > L3_SSO_BUFFER_SIZE ? heap.ptr : sso; }
 		const char* data() const { return len > L3_SSO_BUFFER_SIZE ? heap.ptr : sso; }
-		char* c() { return len > L3_SSO_BUFFER_SIZE ? heap.ptr : sso; }
-		const char* c() const { return len > L3_SSO_BUFFER_SIZE ? heap.ptr : sso; }
+
+		char* c() { return data(); };
+		const char* c() const { return data(); };
 
 		char& operator[](size_t i) { return data()[i]; }
 		const char& operator[](size_t i) const { return data()[i]; }
@@ -165,14 +166,14 @@ namespace l3 {
 			return *this;
 		}
 
-		string& operator+=(const string& rhs) { return append(rhs.data(), rhs.len); }
+		string& operator+=(const string& rhs) { return append(rhs.c(), rhs.len); }
 		string& operator+=(char c) { return append(&c, 1); }
 
 		string operator+(const string& rhs) const {
 			string result;
 			result.reserve(len + rhs.len);
 			result.append(data(), len);
-			result.append(rhs.data(), rhs.len);
+			result.append(rhs.c(), rhs.len);
 			return result;
 		}
 
@@ -183,13 +184,13 @@ namespace l3 {
 			string result;
 			result.reserve(llen + rhs.len);
 			result.append(lhs, llen);
-			result.append(rhs.data(), rhs.len);
+			result.append(rhs.c(), rhs.len);
 			return result;
 		}
 
 		bool operator==(const string& other) const {
 			if (len != other.len) return false;
-			return memcmp(data(), other.data(), len) == 0;
+			return memcmp(data(), other.c(), len) == 0;
 		}
 		bool operator==(const char* other) const {
 			if (!other) return len == 0;
@@ -204,17 +205,17 @@ namespace std {
 	template<>
 	struct formatter<l3::string> : formatter<std::string_view> {
 		auto format(const l3::string& s, std::format_context& ctx) const {
-			return std::formatter<std::string_view>::format(std::string_view(s.data(), s.length()), ctx);
+			return std::formatter<std::string_view>::format(std::string_view(s.c(), s.length()), ctx);
 		}
 	};
 
 	template<>
 	struct hash<l3::string> {
 		size_t operator()(const l3::string& s) const noexcept {
-			const char* d = s.data();
-			size_t h = 1469598103934665603ull;
+			const char* d = s.c();
+			size_t h = 1469598103934665603uLL;
 			for (size_t i = 0; i < s.length(); i++)
-				h = (h ^ (uint8_t)d[i]) * 1099511628211ull;
+				h = (h ^ (uint8_t)d[i]) * 1099511628211uLL;
 			return h;
 		}
 	};

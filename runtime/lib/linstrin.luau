@@ -50,6 +50,45 @@ return function(env: any, help: any)
 	function env.llvm_bswap_i64(lo: number, hi: number): (number, number)
 		return env.llvm_bswap_i32(hi), env.llvm_bswap_i32(lo)
 	end
+	function env.llvm_fshl_i64(a_lo: number, ah: number, bl: number, bh: number, shiftl: number, shifth: number): (number, number)
+		local shift = shiftl % 64
+
+		if shift == 0 then
+			return a_lo, ah
+		elseif shift < 32 then
+			return bit32.bor(bit32.lshift(a_lo, shift), bit32.rshift(ah, 32 - shift)), bit32.bor(bit32.lshift(ah, shift), bit32.rshift(bl, 32 - shift))
+		elseif shift == 32 then
+			return ah, bl
+		else
+			shift -= 32
+			return bit32.bor(bit32.lshift(ah, shift), bit32.rshift(bl, 32 - shift)), bit32.bor(bit32.lshift(bl, shift), bit32.rshift(bh, 32 - shift))
+		end
+	end
+	function env.llvm_fshr_i64(a_lo: number, ah: number, bl: number, bh: number, shiftl: number, shifth: number): (number, number)
+		local shift = shiftl % 64
+
+		if shift == 0 then
+			return a_lo, ah
+		elseif shift < 32 then
+			return bit32.bor(bit32.rshift(a_lo, shift), bit32.lshift(ah, 32 - shift)), bit32.bor(bit32.rshift(ah, shift), bit32.lshift(bl, 32 - shift))
+		elseif shift == 32 then
+			return ah, bl
+		else
+			shift -= 32
+			return bit32.bor(bit32.rshift(ah, shift), bit32.lshift(bl, 32 - shift)), bit32.bor(bit32.rshift(bl, shift), bit32.lshift(bh, 32 - shift))
+		end
+	end
+	function env.llvm_fshl_i32(a: number, b: number, shift: number): number
+		shift %= 32
+		if shift == 0 then return a end
+		return bit32.bor(bit32.lshift(a, shift), bit32.rshift(b, 32 - shift))
+	end
+	function env.llvm_fshr_i32(a: number, b: number, shift: number): number
+		shift %= 32
+		if shift == 0 then return a end
+		return bit32.bor(bit32.rshift(a, shift), bit32.lshift(b, 32 - shift))
+	end
+
 
 	function env.llvm_ctlz_i32(x: number, is_zero_undef: boolean): number
 		return bit32.countlz(x)

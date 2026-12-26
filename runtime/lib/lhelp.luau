@@ -76,34 +76,6 @@ return function(env: {[string]: any}, help: any)
 	help.tostr64 = tostr64
 	help.parse64 = parse64
 
-	function help.readraw(va: ptr, len: number): string
-		if len <= 0 then
-			return ""
-		end
-
-		local parts: {string} = {}
-		while len > 0 do
-			local n = math.min(len, PAGESIZE - va % PAGESIZE)
-			local chunk: string = env.mread("string", va, n)
-			table.insert(parts, chunk)
-			va += n
-			len -= n
-		end
-
-		return table.concat(parts)
-	end
-
-	function help.writeraw(va: ptr, data: string)
-		local i = 1
-		local len = #data
-		while i <= len do
-			local n = math.min(len - i + 1, PAGESIZE - va % PAGESIZE)
-			env.mwrite("string", va, data:sub(i, i + n - 1))
-			va += n
-			i += n
-		end
-	end
-
 	function help.fill(va: ptr, value: number, len: number)
 		local chunk = string.char(value % 256)
 		while len > 0 do

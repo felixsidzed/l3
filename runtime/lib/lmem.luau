@@ -170,7 +170,7 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		help.writeraw(new, help.readraw(addr, old))
+		env.mwrite("raw", new, env.mread("raw", addr, old))
 		env.free(addr)
 		return new
 	end
@@ -200,7 +200,7 @@ return function(env: {[string]: any}, help: any)
 
 	function env.memcpy(dest: ptr, src: ptr, len: number): ptr
 		if len > 0 and dest ~= src then
-			help.writeraw(dest, help.readraw(src, len))
+			env.mwrite("raw", dest, env.mread("raw", src, len))
 		end
 
 		return dest
@@ -221,8 +221,8 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		local sa: string = help.readraw(a, len)
-		local sb: string = help.readraw(b, len)
+		local sa: string = env.mread("raw", a, len)
+		local sb: string = env.mread("raw", b, len)
 		if sa == sb then
 			return 0
 		end
@@ -243,7 +243,7 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		local data: string = help.readraw(s, len)
+		local data: string = env.mread("raw", s, len)
 		local index = data:find(string.char(char % 256), 1, true)
 		return if index then s + index - 1 else 0
 	end

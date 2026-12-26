@@ -404,7 +404,7 @@ return function(env: {[string]: any}, help: any)
 
 		local addr: ptr = env.malloc(#value + 1)
 		if addr ~= 0 then
-			help.writeraw(addr, value .. "\0")
+			env.mwrite("raw", addr, value .. "\0")
 			envCache[key] = {value = value, addr = addr}
 		end
 
@@ -479,7 +479,7 @@ return function(env: {[string]: any}, help: any)
 		local cmp = help.pfunc(compar)
 		local items: {string} = {}
 		for i = 0, count - 1 do
-			local item: string = help.readraw(base + i * size, size)
+			local item: string = env.mread("raw", base + i * size, size)
 			items[i + 1] = item
 		end
 
@@ -498,8 +498,8 @@ return function(env: {[string]: any}, help: any)
 		end
 
 		local function lessEqual(x: string, y: string): boolean
-			help.writeraw(a, x)
-			help.writeraw(b, y)
+			env.mwrite("raw", a, x)
+			env.mwrite("raw", b, y)
 			return toInt32(cmp(a, b)) <= 0
 		end
 
@@ -546,7 +546,7 @@ return function(env: {[string]: any}, help: any)
 
 		env.free(a)
 		env.free(b)
-		help.writeraw(base, table.concat(src))
+		env.mwrite("raw", base, table.concat(src))
 	end
 
 	function env.bsearch(key: ptr, base: ptr, count: number, size: number, compar: ptr): ptr

@@ -2,7 +2,8 @@
 --!optimize 2
 
 const PAGESIZE = 4096
-const HIDE_RUNTIME_IN_STACK = false
+const DEBUGENV = true
+const RTSTACKHIDDEN = false
 
 const fs = (require)("@merry/fs")
 const process = (require)("@merry/process")
@@ -75,12 +76,9 @@ local function mwrite(ty: string, va: number, value: any, count: number?)
 			va += n
 			i += n
 		end
-
-		return
 	elseif ty == "ptr" then
 		mwrite("u32", va, bit32.band(value, 0xFFFFFFFF))
 		mwrite("u32", va + 4, bit32.rshift(value, 32))
-		return
 	else
 		local size = sz4ty[ty]
 		assert(size, `unsupported write type: {ty}`)
@@ -203,16 +201,29 @@ end
 
 for _, f in stdlib do f(env, help) end
 
-env = setmetatable({}, { __index = env })
+if DEBUGENV then
+	local oenv = env
+	env = setmetatable({}, { __index = function(t,k)
+		local v = oenv[k]
+		if not v then
+			--							BOTSWANNA ANTI DEBUG.INFO WAFFEN
+			print(`!! env['{k}'] is nil @ {debug.traceback():split("\n")[2]}`)
+		end
+		return v
+	end })
+else
+	env = setmetatable({}, { __index = env })
+end
+
 for _, f in fs.listDir("playground/out") do
-	assert(setfenv(assert(loadstring(fs.readFile(`playground/out/{f}`), `@{f}`)), env))()
+	assert(setfenv(assert(getfenv().loadstring(fs.readFile(`playground/out/{f}`), `@{f}`)), env))()
 end
 
 local succ, result = xpcall(env.main, function(err)
 	for _, f in help.atexit do f() end
 	local lines = {}
 	for i, v in debug.traceback(nil, 2):split("\n") do
-		if (not HIDE_RUNTIME_IN_STACK or not v:find("runtime")) and #v > 0 then
+		if (not RTSTACKHIDDEN or not v:find("runtime")) and #v > 0 then
 			table.insert(lines, `    {v}`)
 		end
 	end
@@ -220,6 +231,6 @@ local succ, result = xpcall(env.main, function(err)
 	print(`\27[31m{err}\n\27[90m[\27[34mStack Begin\27[90m]\n\27[0m{table.concat(lines, "\n")}\n\27[90m[\27[34mStack End\27[90m]`)
 end, argc, argv)
 for _, f in help.atexit do f() end
-if succ then
-	print(`\nmain() returned {result}`)
+if succ	then
+	process.exit(result)
 end
