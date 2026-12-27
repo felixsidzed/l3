@@ -18,7 +18,7 @@ for file in "$INDIR"/**/*.{c,cpp}; do
 	filename="${filename%.*}"
 	llfile="$OUTDIR/$filename.ll"
 
-	echo "[] $filename..."
+	echo "$OUTDIR/$filename.ll"
 
 	case "$file" in
 		*.c)   cc=clang ;;

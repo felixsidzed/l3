@@ -12,7 +12,7 @@
 #include "core/vector.h"
 #include "llutil.h"
 
-class Lifter { // technically raiser/lifter (instead of transpiler/translator) since luau is higher than llvm ir
+class Lifter {
 public:
 	struct Loop {
 		bool repeat;
@@ -22,11 +22,12 @@ public:
 	FILE* out; // this has to be a dogwhistle
 	LLVMTargetDataRef dl;
 
-	l3::map<LLVMValueRef, uint32_t> funcIds;
+	l3::map<l3::string, uint32_t> funcIds;
 	l3::map<LLVMValueRef, uint32_t> insnResult;
 	
 	uint32_t ssaBump = 0;
 	uint32_t tmpBump = 0;
+	uint32_t eresumeBump = 0;
 	uint32_t functabBump = 1;
 	uint64_t mglobalsBump = 0;
 	uint64_t mfunctabBump = 0;
@@ -42,6 +43,7 @@ public:
 	void liftModule(LLVMModuleRef M);
 	void liftInsn(LLVMBasicBlockRef bb, LLVMValueRef insn);
 
+	l3::string fname(LLVMValueRef f);
 	l3::string lname(l3::string name);
 	l3::string liftType(LLVMTypeRef ty);
 	l3::string liftValue(LLVMValueRef val);

@@ -29,7 +29,7 @@
 [target.l3]
 	lang = "c++"
 	type = "exe"
-	src = ["src/**/*.cpp"]
+	src = ["src/**/*.cpp", "deps/**/*.cpp"]
 	exclude = []
 	include = ["include", "deps/luau"]
 	defines = []
@@ -43,7 +43,7 @@
 	github = "luau-lang/luau"
 	flatten = true
 	noflatten = ["Luau/*"]
-	include = [
+	keep = [
 		"Ast/**/*.cpp",			"Ast/**/*.h",
 		"Bytecode/**/*.cpp",	"Bytecode/**/*.h",
 		"Compiler/**/*.cpp",	"Compiler/**/*.h",

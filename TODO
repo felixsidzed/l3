@@ -10,6 +10,7 @@ libc:
 	memset x
 	memcmp x
 	memchr x
+	bcmp x
 
 	strdup x
 	strndup x
@@ -26,7 +27,6 @@ libc:
 	strstr x
 	strchr x
 	strrchr x
-
 	strtol x
 	strtoll x
 	strtoul x
@@ -125,7 +125,86 @@ libc:
 	signal x
 	raise x
 	longjmp x
-	setjmp
+	setjmp x
+
+	__ctype_b_loc x
+	__ctype_tolower_loc
+	__ctype_toupper_loc
+	__errno_location x
+
+	strlen x
+	strnlen
+	strcpy
+	strncpy
+	stpcpy
+	stpncpy
+	strcat
+	strncat
+	strlcpy
+	strlcat
+	strcmp
+	strncmp
+	strcasecmp
+	strncasecmp
+	strsep
+	strchrnul
+	memrchr
+	memmem
+	memccpy
+
+	atoi
+	atol
+	atoll
+	atof
+	abs
+	labs
+	llabs
+	div
+	ldiv
+	lldiv
+	rand
+	srand
+	setenv
+	unsetenv
+	at_quick_exit
+	__assert_fail
+
+	cbrt
+	expm1
+	log1p
+	asinh
+	acosh
+	atanh
+	fabs
+	fmin
+	fmax
+	fdim
+	fma
+	rint
+	lround
+	copysign
+	erf
+	erfc
+	tgamma
+	lgamma
+
+	getc x
+	putc x
+	getchar x
+	putchar x
+	puts x
+	ungetc x
+	feof x
+	ferror x
+	clearerr x
+	rewind x
+	fileno x
+
+	asctime
+	ctime
+	gmtime_r x
+	localtime_r
+	nanosleep
 
 # NEVERCOMING TM
 libstdc++:

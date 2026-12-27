@@ -12,9 +12,11 @@ void Lifter::liftModule(LLVMModuleRef M) {
 	dl = LLVMGetModuleDataLayout(M);
 
 	for (LLVMValueRef f = LLVMGetFirstFunction(M); f; f = LLVMGetNextFunction(f)) {
+		if (funcIds.find(fname(f)))
+			continue;
 		size_t len;
-		if (strncmp(LLVMGetValueName2(f, &len), "llvm.", 5) && LLVMGetFirstBasicBlock(f))
-			funcIds[f] = functabBump++;
+		if (strncmp(LLVMGetValueName2(f, &len), "llvm.", 5))
+			funcIds[fname(f)] = functabBump++;
 	}
 
 	for (LLVMValueRef g = LLVMGetFirstGlobal(M); g; g = LLVMGetNextGlobal(g)) {
@@ -57,6 +59,11 @@ void Lifter::liftModule(LLVMModuleRef M) {
 				fprintf(out, "lo%s: number, hi%s: number", pname.c(), pname.c());
 			else
 				fprintf(out, "%s: %s", pname.c(), liftType(paramTy).c());
+		}
+		if (LLVMIsFunctionVarArg(functy)) {
+			if (count)
+				fputs(", ", out);
+			fputs("...", out);
 		}
 		fprintf(out, "): %s\n", liftType(LLVMGetReturnType(functy)).c());
 
@@ -131,17 +138,13 @@ void Lifter::liftModule(LLVMModuleRef M) {
 			emitCfg(blocks[0]);
 		} depth--;
 
-		uint32_t id = *funcIds.find(func);
-		fprintf(out, "end\n_functab[%u] = %s\nmwrite(\"u32\", _mfunctab + %lu, %u)\n\n", id, name.c(), mfunctabBump, id);
+		// uint32_t fid = functabBump++;
+		// funcIds[fname(func)] = fid;
+		uint32_t fid = *funcIds.find(fname(func));
+		fprintf(out, "end\n_functab[%u] = %s\nmwrite(\"u32\", _mfunctab + %lu, %u)\n\n", fid, name.c(), mfunctabBump, fid);
 		mfunctabBump += 4;
 
 		func = LLVMGetNextFunction(func);
-	}
-
-		for (LLVMValueRef f = LLVMGetFirstFunction(M); f; f = LLVMGetNextFunction(f)) {
-		auto id = funcIds.find(f);
-		if (id && !LLVMGetFirstBasicBlock(f))
-			fprintf(out, "_functab[%u] = %s\n", *id, lname(LLVMGetValueName(f)).c());
 	}
 
 	for (LLVMValueRef g = LLVMGetFirstGlobal(M); g; g = LLVMGetNextGlobal(g)) {
@@ -270,4 +273,9 @@ void Lifter::vmwrite(LLVMTypeRef ty, bool sign, const l3::string& addr, const l3
 	}
 
 	fputs(s, out);
+}
+
+// Reacted 🎻 to your message
+l3::string Lifter::fname(LLVMValueRef f) {
+	return l3::string(LLVMGetValueName(f));// + "\x01" + std::to_string((uintptr_t)f);
 }

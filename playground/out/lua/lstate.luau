@@ -93,8 +93,8 @@ function luaE_newthread(a0: ptr): ptr
 	mwrite("u32", v11, v41)
 	return v0
 end
-_functab[408] = luaE_newthread
-mwrite("u32", _mfunctab + 1628, 408)
+_functab[9] = luaE_newthread
+mwrite("u32", _mfunctab + 1628, 9)
 
 -- void (ptr, ptr)
 function luaE_freethread(a0: ptr, a1: ptr): unknown
@@ -106,20 +106,20 @@ function luaE_freethread(a0: ptr, a1: ptr): unknown
 	v3 = mread("ptr", v2)
 	v4 = (a1 + 92)
 	v5 = mread("u32", v4)
-	v6lo, v6hi = bit32.arshift(bit32.lshift(v5, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v5, 32 - 32), 32 - 32), 31)
+	v6lo, v6hi = v5, bit32.arshift(v5, 31)
 	v7lo, v7hi = _i64_mul(v6lo, v6hi, 40, 0)
 	v8 = luaM_realloc_(a0, v3, v7lo, v7hi, 0, 0)
 	v9 = mread("ptr", v0)
 	v10 = (a1 + 88)
 	v11 = mread("u32", v10)
-	v12lo, v12hi = bit32.arshift(bit32.lshift(v11, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v11, 32 - 32), 32 - 32), 31)
+	v12lo, v12hi = v11, bit32.arshift(v11, 31)
 	v13lo, v13hi = _i64_shl(v12lo, v12hi, 4)
 	v14 = luaM_realloc_(a0, v9, v13lo, v13hi, 0, 0)
 	v15 = luaM_realloc_(a0, a1, 184, 0, 0, 0)
 	return
 end
-_functab[409] = luaE_freethread
-mwrite("u32", _mfunctab + 1632, 409)
+_functab[328] = luaE_freethread
+mwrite("u32", _mfunctab + 1632, 328)
 
 -- ptr (ptr, ptr)
 function lua_newstate(a0: ptr, a1: ptr): ptr
@@ -213,7 +213,7 @@ function lua_newstate(a0: ptr, a1: ptr): ptr
 		mwrite("u32", (v40 + 4), 0)
 		v41 = (v0 + 408)
 		llvm_memset_p0_i64(v41, 0, 72, 0, false)
-		v42 = luaD_rawrunprotected(v0, 411, 0)
+		v42 = luaD_rawrunprotected(v0, 503, 0)
 		v43 = (v42 == 0)
 		if v43 then
 			v44 = v0
@@ -224,8 +224,8 @@ function lua_newstate(a0: ptr, a1: ptr): ptr
 	end
 	return v44
 end
-_functab[410] = lua_newstate
-mwrite("u32", _mfunctab + 1636, 410)
+_functab[152] = lua_newstate
+mwrite("u32", _mfunctab + 1636, 152)
 
 -- void (ptr, ptr)
 function f_luaopen(a0: ptr, a1: ptr): unknown
@@ -291,8 +291,8 @@ function f_luaopen(a0: ptr, a1: ptr): unknown
 	mwrite("u32", (v35 + 4), v34hi)
 	return
 end
-_functab[411] = f_luaopen
-mwrite("u32", _mfunctab + 1640, 411)
+_functab[503] = f_luaopen
+mwrite("u32", _mfunctab + 1640, 503)
 
 -- void (ptr)
 function close_state(a0: ptr): unknown
@@ -307,7 +307,7 @@ function close_state(a0: ptr): unknown
 	v5 = mread("ptr", v4)
 	v6 = (v4 + 12)
 	v7 = mread("u32", v6)
-	v8lo, v8hi = bit32.arshift(bit32.lshift(v7, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v7, 32 - 32), 32 - 32), 31)
+	v8lo, v8hi = v7, bit32.arshift(v7, 31)
 	v9lo, v9hi = _i64_shl(v8lo, v8hi, 3)
 	v10 = luaM_realloc_(a0, v5, v9lo, v9hi, 0, 0)
 	v11 = (v1 + 88)
@@ -322,13 +322,13 @@ function close_state(a0: ptr): unknown
 	v17 = mread("ptr", v16)
 	v18 = (a0 + 92)
 	v19 = mread("u32", v18)
-	v20lo, v20hi = bit32.arshift(bit32.lshift(v19, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v19, 32 - 32), 32 - 32), 31)
+	v20lo, v20hi = v19, bit32.arshift(v19, 31)
 	v21lo, v21hi = _i64_mul(v20lo, v20hi, 40, 0)
 	v22 = luaM_realloc_(a0, v17, v21lo, v21hi, 0, 0)
 	v23 = mread("ptr", v2)
 	v24 = (a0 + 88)
 	v25 = mread("u32", v24)
-	v26lo, v26hi = bit32.arshift(bit32.lshift(v25, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v25, 32 - 32), 32 - 32), 31)
+	v26lo, v26hi = v25, bit32.arshift(v25, 31)
 	v27lo, v27hi = _i64_shl(v26lo, v26hi, 4)
 	v28 = luaM_realloc_(a0, v23, v27lo, v27hi, 0, 0)
 	v29 = (v1 + 16)
@@ -338,8 +338,8 @@ function close_state(a0: ptr): unknown
 	v33 = _functab[v30](v32, a0, 616, 0, 0, 0)
 	return
 end
-_functab[412] = close_state
-mwrite("u32", _mfunctab + 1644, 412)
+_functab[504] = close_state
+mwrite("u32", _mfunctab + 1644, 504)
 
 -- void (ptr)
 function lua_close(a0: ptr): unknown
@@ -369,7 +369,7 @@ function lua_close(a0: ptr): unknown
 		mwrite("ptr", v11, v15)
 		mwrite("u16", v12, 0)
 		mwrite("u16", v13, 0)
-		v16 = luaD_rawrunprotected(v3, 414, 0)
+		v16 = luaD_rawrunprotected(v3, 506, 0)
 		v17 = (v16 == 0)
 		if v17 then
 			break
@@ -378,16 +378,16 @@ function lua_close(a0: ptr): unknown
 	close_state(v3)
 	return
 end
-_functab[413] = lua_close
-mwrite("u32", _mfunctab + 1648, 413)
+_functab[505] = lua_close
+mwrite("u32", _mfunctab + 1648, 505)
 
 -- void (ptr, ptr)
 function callallgcTM(a0: ptr, a1: ptr): unknown
 	luaC_callGCTM(a0)
 	return
 end
-_functab[414] = callallgcTM
-mwrite("u32", _mfunctab + 1652, 414)
+_functab[506] = callallgcTM
+mwrite("u32", _mfunctab + 1652, 506)
 
 mwrite("u8", _str + 0, 110)
 mwrite("u8", _str + 1, 111)

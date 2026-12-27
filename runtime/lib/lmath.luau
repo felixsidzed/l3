@@ -49,7 +49,7 @@ return function(env: {[string]: any}, help: any)
 		local ar = abs(r)
 		local half = ay / 2
 
-		if ar > half or (ar == half and math.fmod(floor(abs(x) / ay), 2) == 1) then
+		if ar > half or (ar == half and math.fmod(abs(x), 2 * ay) >= ay) then
 			r = if r < 0 then r + ay else r - ay
 		end
 
@@ -123,7 +123,6 @@ return function(env: {[string]: any}, help: any)
 	function env.ldexp(x: number, exp: number): number
 		return math.ldexp(x, exp)
 	end
-
 	env.scalbn = env.ldexp
 
 	function env.modf(x: number, piptr: ptr): number

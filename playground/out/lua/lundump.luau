@@ -3,15 +3,15 @@
 
 type ptr = number
 
-local _str_1 = _mglobals + 12735
-local _str_2 = _mglobals + 12749
-local _str_3 = _mglobals + 12752
-local _str_4 = _mglobals + 12763
-local _str_5 = _mglobals + 12778
-local _str_6 = _mglobals + 12806
-local _str_7 = _mglobals + 12820
-local _str_8 = _mglobals + 12829
-local _str_9 = _mglobals + 12841
+local _str_1 = _mglobals + 12183
+local _str_2 = _mglobals + 12197
+local _str_3 = _mglobals + 12200
+local _str_4 = _mglobals + 12211
+local _str_5 = _mglobals + 12226
+local _str_6 = _mglobals + 12254
+local _str_7 = _mglobals + 12268
+local _str_8 = _mglobals + 12277
+local _str_9 = _mglobals + 12289
 
 -- ptr (ptr, ptr, ptr, ptr)
 function luaU_undump(a0: ptr, a1: ptr, a2: ptr, a3: ptr): ptr
@@ -80,16 +80,16 @@ function luaU_undump(a0: ptr, a1: ptr, a2: ptr, a3: ptr): ptr
 	llvm_lifetime_end_p0(v2)
 	return v29
 end
-_functab[486] = luaU_undump
-mwrite("u32", _mfunctab + 1940, 486)
+_functab[305] = luaU_undump
+mwrite("u32", _mfunctab + 1916, 305)
 
 -- ptr (ptr, ptr)
 function LoadFunction(a0: ptr, a1: ptr): ptr
 	local v0: ptr, v1: ptr, v2: ptr, v3: ptr, v4: ptr, v5: ptr, v6: ptr, v7: ptr, v8: ptr, v9: number, v10: number, v11: boolean, v12: ptr, v13: ptr, v14: ptr, v15: ptr, v16: ptr, v17: ptr, v18: ptr, v19: ptr, v20: ptr, v21: ptr, v22: ptr, v23: ptr, v24: ptr, v25: ptr, v26: ptr, v27: ptr, v28lo: number, v28hi: number, v29lo: number, v29hi: number, v30lo: number, v30hi: number, v31: boolean, v32: ptr, v33: ptr, v34: ptr, v35: ptr, v36: ptr, v37: ptr, v38: ptr, v39: ptr, v40: ptr, v41: boolean, v42: ptr, v43: number, v44: ptr, v45: number, v46: ptr, v47: ptr, v48: ptr, v49lo: number, v49hi: number, v50: boolean, v51: ptr, v52: ptr, v53: ptr, v54: ptr, v55: ptr, v56: number, v57: ptr, v58: ptr, v59lo: number, v59hi: number, v60: boolean, v61: ptr, v62: ptr, v63: ptr, v64: ptr, v65: ptr, v66: number, v67: ptr, v68: ptr, v69lo: number, v69hi: number, v70: boolean, v71: ptr, v72: ptr, v73: ptr, v74: ptr, v75: ptr, v76: number, v77: ptr, v78: ptr, v79lo: number, v79hi: number, v80: boolean, v81: ptr, v82: ptr, v83: ptr, v84: ptr, v85: ptr, v86: number, v87: ptr, v88: number, v89: boolean, v90: ptr, v91lo: number, v91hi: number, v92lo: number, v92hi: number, v93: ptr, v94: ptr, v95lo: number, v95hi: number, v96lo: number, v96hi: number, v97lo: number, v97hi: number, v98: ptr, v99: ptr
 	local __v = {}
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			_msp += (-_msp) % 1
 			v0 = _msp
 			_msp += 1
@@ -118,12 +118,12 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			mwrite("u16", v8, v10)
 			v11 = (v10 > 200)
 			if v11 then
-				__PC = 1
+				_dispatchPc = 1
 			else
 				v17 = v7
-				__PC = 2
+				_dispatchPc = 2
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			v12 = (a0 + 24)
 			v13 = mread("ptr", v12)
 			v14 = luaO_pushfstring(v7, _str_5, v13, _str_6)
@@ -131,8 +131,8 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			luaD_throw(v15, 3)
 			v16 = mread("ptr", a0)
 			v17 = v16
-			__PC = 2
-		elseif __PC == 2 then
+			_dispatchPc = 2
+		elseif _dispatchPc == 2 then
 			v18 = luaF_newproto(v17)
 			v19 = mread("ptr", a0)
 			v20 = (v19 + 16)
@@ -150,19 +150,19 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			v30lo, v30hi = bit32.band(v28lo - v29lo, 0xFFFFFFFF), bit32.band(v28hi - v29hi - (v28lo < v29lo and 1 or 0), 0xFFFFFFFF)
 			v31 = (bit32.bxor(v30hi, 0x80000000) < bit32.bxor(0, 0x80000000) or (bit32.bxor(v30hi, 0x80000000) == bit32.bxor(0, 0x80000000) and v30lo < 17))
 			if v31 then
-				__PC = 3
+				_dispatchPc = 3
 			else
 				v35, v36 = v27, v23
-				__PC = 4
+				_dispatchPc = 4
 			end
-		elseif __PC == 3 then
+		elseif _dispatchPc == 3 then
 			luaD_growstack(v23, 1)
 			v32 = mread("ptr", a0)
 			v33 = (v32 + 16)
 			v34 = mread("ptr", v33)
 			v35, v36 = v34, v32
-			__PC = 4
-		elseif __PC == 4 then
+			_dispatchPc = 4
+		elseif _dispatchPc == 4 then
 			v37 = (v36 + 16)
 			v38 = (v35 + 16)
 			mwrite("ptr", v37, v38)
@@ -183,19 +183,19 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			v49lo, v49hi = luaZ_read(v48, v6, 1, 0)
 			v50 = (v49lo == 0 and v49hi == 0)
 			if v50 then
-				__PC = 6
+				_dispatchPc = 6
 			else
-				__PC = 5
+				_dispatchPc = 5
 			end
-		elseif __PC == 5 then
+		elseif _dispatchPc == 5 then
 			v51 = mread("ptr", a0)
 			v52 = (a0 + 24)
 			v53 = mread("ptr", v52)
 			v54 = luaO_pushfstring(v51, _str_5, v53, _str_4)
 			v55 = mread("ptr", a0)
 			luaD_throw(v55, 3)
-			__PC = 6
-		elseif __PC == 6 then
+			_dispatchPc = 6
+		elseif _dispatchPc == 6 then
 			v56 = mread("u8", v6)
 			llvm_lifetime_end_p0(v6)
 			v57 = (v18 + 112)
@@ -205,19 +205,19 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			v59lo, v59hi = luaZ_read(v58, v5, 1, 0)
 			v60 = (v59lo == 0 and v59hi == 0)
 			if v60 then
-				__PC = 8
+				_dispatchPc = 8
 			else
-				__PC = 7
+				_dispatchPc = 7
 			end
-		elseif __PC == 7 then
+		elseif _dispatchPc == 7 then
 			v61 = mread("ptr", a0)
 			v62 = (a0 + 24)
 			v63 = mread("ptr", v62)
 			v64 = luaO_pushfstring(v61, _str_5, v63, _str_4)
 			v65 = mread("ptr", a0)
 			luaD_throw(v65, 3)
-			__PC = 8
-		elseif __PC == 8 then
+			_dispatchPc = 8
+		elseif _dispatchPc == 8 then
 			v66 = mread("u8", v5)
 			llvm_lifetime_end_p0(v5)
 			v67 = (v18 + 113)
@@ -227,19 +227,19 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			v69lo, v69hi = luaZ_read(v68, v4, 1, 0)
 			v70 = (v69lo == 0 and v69hi == 0)
 			if v70 then
-				__PC = 10
+				_dispatchPc = 10
 			else
-				__PC = 9
+				_dispatchPc = 9
 			end
-		elseif __PC == 9 then
+		elseif _dispatchPc == 9 then
 			v71 = mread("ptr", a0)
 			v72 = (a0 + 24)
 			v73 = mread("ptr", v72)
 			v74 = luaO_pushfstring(v71, _str_5, v73, _str_4)
 			v75 = mread("ptr", a0)
 			luaD_throw(v75, 3)
-			__PC = 10
-		elseif __PC == 10 then
+			_dispatchPc = 10
+		elseif _dispatchPc == 10 then
 			v76 = mread("u8", v4)
 			llvm_lifetime_end_p0(v4)
 			v77 = (v18 + 114)
@@ -249,44 +249,44 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			v79lo, v79hi = luaZ_read(v78, v3, 1, 0)
 			v80 = (v79lo == 0 and v79hi == 0)
 			if v80 then
-				__PC = 12
+				_dispatchPc = 12
 			else
-				__PC = 11
+				_dispatchPc = 11
 			end
-		elseif __PC == 11 then
+		elseif _dispatchPc == 11 then
 			v81 = mread("ptr", a0)
 			v82 = (a0 + 24)
 			v83 = mread("ptr", v82)
 			v84 = luaO_pushfstring(v81, _str_5, v83, _str_4)
 			v85 = mread("ptr", a0)
 			luaD_throw(v85, 3)
-			__PC = 12
-		elseif __PC == 12 then
+			_dispatchPc = 12
+		elseif _dispatchPc == 12 then
 			v86 = mread("u8", v3)
 			llvm_lifetime_end_p0(v3)
 			v87 = (v18 + 115)
 			mwrite("u8", v87, v86)
 			v88 = LoadInt(a0)
-			v89 = (bit32.arshift(bit32.lshift(v88, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(4294967294, 32 - 32), 32 - 32))
+			v89 = ((bit32.bxor(v88, 2147483648) - 2147483648) > (bit32.bxor(4294967294, 2147483648) - 2147483648))
 			v90 = mread("ptr", a0)
 			if v89 then
-				__PC = 14
+				_dispatchPc = 14
 			else
-				__PC = 13
+				_dispatchPc = 13
 			end
-		elseif __PC == 13 then
+		elseif _dispatchPc == 13 then
 			v94 = luaM_toobig(v90)
-			v95lo, v95hi = bit32.arshift(bit32.lshift(v88, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v88, 32 - 32), 32 - 32), 31)
+			v95lo, v95hi = v88, bit32.arshift(v88, 31)
 			v96lo, v96hi = _i64_shl(v95lo, v95hi, 2)
 			v97lo, v97hi, v98 = v96lo, v96hi, v94
-			__PC = 15
-		elseif __PC == 14 then
-			v91lo, v91hi = bit32.arshift(bit32.lshift(v88, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v88, 32 - 32), 32 - 32), 31)
+			_dispatchPc = 15
+		elseif _dispatchPc == 14 then
+			v91lo, v91hi = v88, bit32.arshift(v88, 31)
 			v92lo, v92hi = _i64_shl(v91lo, v91hi, 2)
 			v93 = luaM_realloc_(v90, 0, 0, 0, v92lo, v92hi)
 			v97lo, v97hi, v98 = v92lo, v92hi, v93
-			__PC = 15
-		elseif __PC == 15 then
+			_dispatchPc = 15
+		elseif _dispatchPc == 15 then
 			v99 = (v18 + 24)
 			mwrite("ptr", v99, v98)
 			__v[200] = (v18 + 80)
@@ -295,208 +295,208 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			__v[204], __v[205] = luaZ_read(__v[202], v98, v97lo, v97hi)
 			__v[206] = (__v[204] == 0 and __v[205] == 0)
 			if __v[206] then
-				__PC = 17
+				_dispatchPc = 17
 			else
-				__PC = 16
+				_dispatchPc = 16
 			end
-		elseif __PC == 16 then
+		elseif _dispatchPc == 16 then
 			__v[208] = mread("ptr", a0)
 			__v[210] = (a0 + 24)
 			__v[212] = mread("ptr", __v[210])
 			__v[214] = luaO_pushfstring(__v[208], _str_5, __v[212], _str_4)
 			__v[216] = mread("ptr", a0)
 			luaD_throw(__v[216], 3)
-			__PC = 17
-		elseif __PC == 17 then
+			_dispatchPc = 17
+		elseif _dispatchPc == 17 then
 			__v[218] = LoadInt(a0)
-			__v[220] = (bit32.arshift(bit32.lshift(__v[218], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(4294967294, 32 - 32), 32 - 32))
+			__v[220] = ((bit32.bxor(__v[218], 2147483648) - 2147483648) > (bit32.bxor(4294967294, 2147483648) - 2147483648))
 			__v[222] = mread("ptr", a0)
 			if __v[220] then
-				__PC = 19
+				_dispatchPc = 19
 			else
-				__PC = 18
+				_dispatchPc = 18
 			end
-		elseif __PC == 18 then
+		elseif _dispatchPc == 18 then
 			__v[244] = luaM_toobig(__v[222])
 			__v[246] = (v18 + 16)
 			mwrite("ptr", __v[246], __v[244])
 			__v[248] = (v18 + 76)
 			mwrite("u32", __v[248], __v[218])
-			__PC = 40
-		elseif __PC == 19 then
-			__v[224], __v[225] = bit32.arshift(bit32.lshift(__v[218], 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(__v[218], 32 - 32), 32 - 32), 31)
+			_dispatchPc = 40
+		elseif _dispatchPc == 19 then
+			__v[224], __v[225] = __v[218], bit32.arshift(__v[218], 31)
 			__v[226], __v[227] = _i64_shl(__v[224], __v[225], 4)
 			__v[228] = luaM_realloc_(__v[222], 0, 0, 0, __v[226], __v[227])
 			__v[230] = (v18 + 16)
 			mwrite("ptr", __v[230], __v[228])
 			__v[232] = (v18 + 76)
 			mwrite("u32", __v[232], __v[218])
-			__v[234] = (bit32.arshift(bit32.lshift(__v[218], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			__v[234] = ((bit32.bxor(__v[218], 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if __v[234] then
-				__PC = 20
+				_dispatchPc = 20
 			else
-				__PC = 40
+				_dispatchPc = 40
 			end
-		elseif __PC == 20 then
+		elseif _dispatchPc == 20 then
 			__v[236], __v[237] = __v[218], 0
 			__v[238], __v[239] = bit32.band(__v[236], 7), bit32.band(__v[237], 0)
 			__v[240] = (__v[218] < 8)
 			if __v[240] then
 				__v[252], __v[253] = 0, 0
-				__PC = 24
+				_dispatchPc = 24
 			else
-				__PC = 21
+				_dispatchPc = 21
 			end
-		elseif __PC == 21 then
+		elseif _dispatchPc == 21 then
 			__v[242], __v[243] = bit32.band(__v[236], 2147483640), bit32.band(__v[237], 0)
 			__v[274], __v[275], __v[276], __v[277] = 0, 0, 0, 0
-			__PC = 22
-		elseif __PC == 22 then
-			__v[278] = (__v[228] + bit32.arshift(bit32.lshift(__v[274], 32 - 32), 32 - 32) * 16)
+			_dispatchPc = 22
+		elseif _dispatchPc == 22 then
+			__v[278] = (__v[228] + (bit32.bxor(__v[274], 2147483648) - 2147483648) * 16)
 			__v[280] = (__v[278] + 8)
 			mwrite("u32", __v[280], 0)
-			__v[282] = (__v[228] + bit32.arshift(bit32.lshift(__v[274], 32 - 32), 32 - 32) * 16)
+			__v[282] = (__v[228] + (bit32.bxor(__v[274], 2147483648) - 2147483648) * 16)
 			__v[284] = (__v[282] + 24)
 			mwrite("u32", __v[284], 0)
-			__v[286] = (__v[228] + bit32.arshift(bit32.lshift(__v[274], 32 - 32), 32 - 32) * 16)
+			__v[286] = (__v[228] + (bit32.bxor(__v[274], 2147483648) - 2147483648) * 16)
 			__v[288] = (__v[286] + 40)
 			mwrite("u32", __v[288], 0)
-			__v[290] = (__v[228] + bit32.arshift(bit32.lshift(__v[274], 32 - 32), 32 - 32) * 16)
+			__v[290] = (__v[228] + (bit32.bxor(__v[274], 2147483648) - 2147483648) * 16)
 			__v[292] = (__v[290] + 56)
 			mwrite("u32", __v[292], 0)
-			__v[294] = (__v[228] + bit32.arshift(bit32.lshift(__v[274], 32 - 32), 32 - 32) * 16)
+			__v[294] = (__v[228] + (bit32.bxor(__v[274], 2147483648) - 2147483648) * 16)
 			__v[296] = (__v[294] + 72)
 			mwrite("u32", __v[296], 0)
-			__v[298] = (__v[228] + bit32.arshift(bit32.lshift(__v[274], 32 - 32), 32 - 32) * 16)
+			__v[298] = (__v[228] + (bit32.bxor(__v[274], 2147483648) - 2147483648) * 16)
 			__v[300] = (__v[298] + 88)
 			mwrite("u32", __v[300], 0)
-			__v[302] = (__v[228] + bit32.arshift(bit32.lshift(__v[274], 32 - 32), 32 - 32) * 16)
+			__v[302] = (__v[228] + (bit32.bxor(__v[274], 2147483648) - 2147483648) * 16)
 			__v[304] = (__v[302] + 104)
 			mwrite("u32", __v[304], 0)
-			__v[306] = (__v[228] + bit32.arshift(bit32.lshift(__v[274], 32 - 32), 32 - 32) * 16)
+			__v[306] = (__v[228] + (bit32.bxor(__v[274], 2147483648) - 2147483648) * 16)
 			__v[308] = (__v[306] + 120)
 			mwrite("u32", __v[308], 0)
-			__v[310], __v[311] = bit32.band(__v[274] + 8, 0xFFFFFFFF), bit32.band(__v[275] + 0 + (__v[274] + 8 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
-			__v[312], __v[313] = bit32.band(__v[276] + 8, 0xFFFFFFFF), bit32.band(__v[277] + 0 + (__v[276] + 8 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[310], __v[311] = bit32.band(__v[274] + 8, 0xFFFFFFFF), bit32.band(__v[275] + 0 + (__v[274] + 8 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
+			__v[312], __v[313] = bit32.band(__v[276] + 8, 0xFFFFFFFF), bit32.band(__v[277] + 0 + (__v[276] + 8 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[314] = (__v[312] == __v[242] and __v[313] == __v[243])
 			if __v[314] then
-				__PC = 23
+				_dispatchPc = 23
 			else
 				__v[274], __v[275], __v[276], __v[277] = __v[310], __v[311], __v[312], __v[313]
-				__PC = 22
+				_dispatchPc = 22
 			end
-		elseif __PC == 23 then
+		elseif _dispatchPc == 23 then
 			__v[250] = (__v[238] == 0 and __v[239] == 0)
 			if __v[250] then
-				__PC = 26
+				_dispatchPc = 26
 			else
 				__v[252], __v[253] = __v[310], __v[311]
-				__PC = 24
+				_dispatchPc = 24
 			end
-		elseif __PC == 24 then
+		elseif _dispatchPc == 24 then
 			__v[254] = (__v[238] ~= 0 or __v[239] ~= 0)
 			llvm_assume(__v[254])
 			__v[256], __v[257], __v[258], __v[259] = __v[252], __v[253], 0, 0
-			__PC = 25
-		elseif __PC == 25 then
-			__v[260] = (__v[228] + bit32.arshift(bit32.lshift(__v[256], 32 - 32), 32 - 32) * 16)
+			_dispatchPc = 25
+		elseif _dispatchPc == 25 then
+			__v[260] = (__v[228] + (bit32.bxor(__v[256], 2147483648) - 2147483648) * 16)
 			__v[262] = (__v[260] + 8)
 			mwrite("u32", __v[262], 0)
-			__v[264], __v[265] = bit32.band(__v[256] + 1, 0xFFFFFFFF), bit32.band(__v[257] + 0 + (__v[256] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
-			__v[266], __v[267] = bit32.band(__v[258] + 1, 0xFFFFFFFF), bit32.band(__v[259] + 0 + (__v[258] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[264], __v[265] = bit32.band(__v[256] + 1, 0xFFFFFFFF), bit32.band(__v[257] + 0 + (__v[256] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
+			__v[266], __v[267] = bit32.band(__v[258] + 1, 0xFFFFFFFF), bit32.band(__v[259] + 0 + (__v[258] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[268] = (__v[266] == __v[238] and __v[267] == __v[239])
 			if __v[268] then
-				__PC = 26
+				_dispatchPc = 26
 			else
 				__v[256], __v[257], __v[258], __v[259] = __v[264], __v[265], __v[266], __v[267]
-				__PC = 25
+				_dispatchPc = 25
 			end
-		elseif __PC == 26 then
+		elseif _dispatchPc == 26 then
 			__v[270] = (a0 + 24)
 			__v[272], __v[273] = __v[218], 0
 			__v[316], __v[317] = 0, 0
-			__PC = 27
-		elseif __PC == 27 then
+			_dispatchPc = 27
+		elseif _dispatchPc == 27 then
 			__v[318] = mread("ptr", __v[230])
-			__v[320] = (__v[318] + bit32.arshift(bit32.lshift(__v[316], 32 - 32), 32 - 32) * 16)
+			__v[320] = (__v[318] + (bit32.bxor(__v[316], 2147483648) - 2147483648) * 16)
 			llvm_lifetime_start_p0(v0)
 			__v[322] = mread("ptr", v47)
 			__v[324], __v[325] = luaZ_read(__v[322], v0, 1, 0)
 			__v[326] = (__v[324] == 0 and __v[325] == 0)
 			if __v[326] then
-				__PC = 29
+				_dispatchPc = 29
 			else
-				__PC = 28
+				_dispatchPc = 28
 			end
-		elseif __PC == 28 then
+		elseif _dispatchPc == 28 then
 			__v[328] = mread("ptr", a0)
 			__v[330] = mread("ptr", __v[270])
 			__v[332] = luaO_pushfstring(__v[328], _str_5, __v[330], _str_4)
 			__v[334] = mread("ptr", a0)
 			luaD_throw(__v[334], 3)
-			__PC = 29
-		elseif __PC == 29 then
+			_dispatchPc = 29
+		elseif _dispatchPc == 29 then
 			__v[336] = mread("u8", v0)
 			llvm_lifetime_end_p0(v0)
 			if __v[336] == 0 then
-				__PC = 37
+				_dispatchPc = 37
 			elseif __v[336] == 1 then
-				__PC = 34
+				_dispatchPc = 34
 			elseif __v[336] == 3 then
-				__PC = 31
+				_dispatchPc = 31
 			elseif __v[336] == 4 then
-				__PC = 30
+				_dispatchPc = 30
 			else
-				__PC = 38
+				_dispatchPc = 38
 			end
-		elseif __PC == 30 then
+		elseif _dispatchPc == 30 then
 			__v[380] = LoadString(a0)
 			mwrite("ptr", __v[320], __v[380])
 			__v[382] = (__v[320] + 8)
 			mwrite("u32", __v[382], 4)
-			__PC = 39
-		elseif __PC == 31 then
+			_dispatchPc = 39
+		elseif _dispatchPc == 31 then
 			llvm_lifetime_start_p0(v2)
 			__v[362] = mread("ptr", v47)
 			__v[364], __v[365] = luaZ_read(__v[362], v2, 8, 0)
 			__v[366] = (__v[364] == 0 and __v[365] == 0)
 			if __v[366] then
-				__PC = 33
+				_dispatchPc = 33
 			else
-				__PC = 32
+				_dispatchPc = 32
 			end
-		elseif __PC == 32 then
+		elseif _dispatchPc == 32 then
 			__v[368] = mread("ptr", a0)
 			__v[370] = mread("ptr", __v[270])
 			__v[372] = luaO_pushfstring(__v[368], _str_5, __v[370], _str_4)
 			__v[374] = mread("ptr", a0)
 			luaD_throw(__v[374], 3)
-			__PC = 33
-		elseif __PC == 33 then
+			_dispatchPc = 33
+		elseif _dispatchPc == 33 then
 			__v[376] = mread("f64", v2)
 			llvm_lifetime_end_p0(v2)
 			mwrite("f64", __v[320], __v[376])
 			__v[378] = (__v[320] + 8)
 			mwrite("u32", __v[378], 3)
-			__PC = 39
-		elseif __PC == 34 then
+			_dispatchPc = 39
+		elseif _dispatchPc == 34 then
 			llvm_lifetime_start_p0(v1)
 			__v[340] = mread("ptr", v47)
 			__v[342], __v[343] = luaZ_read(__v[340], v1, 1, 0)
 			__v[344] = (__v[342] == 0 and __v[343] == 0)
 			if __v[344] then
-				__PC = 36
+				_dispatchPc = 36
 			else
-				__PC = 35
+				_dispatchPc = 35
 			end
-		elseif __PC == 35 then
+		elseif _dispatchPc == 35 then
 			__v[346] = mread("ptr", a0)
 			__v[348] = mread("ptr", __v[270])
 			__v[350] = luaO_pushfstring(__v[346], _str_5, __v[348], _str_4)
 			__v[352] = mread("ptr", a0)
 			luaD_throw(__v[352], 3)
-			__PC = 36
-		elseif __PC == 36 then
+			_dispatchPc = 36
+		elseif _dispatchPc == 36 then
 			__v[354] = mread("u8", v1)
 			llvm_lifetime_end_p0(v1)
 			__v[356] = (__v[354] ~= 0)
@@ -504,100 +504,100 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			mwrite("u32", __v[320], __v[358])
 			__v[360] = (__v[320] + 8)
 			mwrite("u32", __v[360], 1)
-			__PC = 39
-		elseif __PC == 37 then
+			_dispatchPc = 39
+		elseif _dispatchPc == 37 then
 			__v[338] = (__v[320] + 8)
 			mwrite("u32", __v[338], 0)
-			__PC = 39
-		elseif __PC == 38 then
+			_dispatchPc = 39
+		elseif _dispatchPc == 38 then
 			__v[384] = mread("ptr", a0)
 			__v[386] = mread("ptr", __v[270])
 			__v[388] = luaO_pushfstring(__v[384], _str_5, __v[386], _str_9)
 			__v[390] = mread("ptr", a0)
 			luaD_throw(__v[390], 3)
-			__PC = 39
-		elseif __PC == 39 then
-			__v[392], __v[393] = bit32.band(__v[316] + 1, 0xFFFFFFFF), bit32.band(__v[317] + 0 + (__v[316] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			_dispatchPc = 39
+		elseif _dispatchPc == 39 then
+			__v[392], __v[393] = bit32.band(__v[316] + 1, 0xFFFFFFFF), bit32.band(__v[317] + 0 + (__v[316] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[394] = (__v[392] == __v[272] and __v[393] == __v[273])
 			if __v[394] then
-				__PC = 40
+				_dispatchPc = 40
 			else
 				__v[316], __v[317] = __v[392], __v[393]
-				__PC = 27
+				_dispatchPc = 27
 			end
-		elseif __PC == 40 then
+		elseif _dispatchPc == 40 then
 			__v[396] = LoadInt(a0)
-			__v[398] = (bit32.arshift(bit32.lshift(__v[396], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(4294967294, 32 - 32), 32 - 32))
+			__v[398] = ((bit32.bxor(__v[396], 2147483648) - 2147483648) > (bit32.bxor(4294967294, 2147483648) - 2147483648))
 			__v[400] = mread("ptr", a0)
 			if __v[398] then
-				__PC = 42
+				_dispatchPc = 42
 			else
-				__PC = 41
+				_dispatchPc = 41
 			end
-		elseif __PC == 41 then
+		elseif _dispatchPc == 41 then
 			__v[414] = luaM_toobig(__v[400])
 			__v[416] = (v18 + 32)
 			mwrite("ptr", __v[416], __v[414])
 			__v[418] = (v18 + 88)
 			mwrite("u32", __v[418], __v[396])
-			__PC = 45
-		elseif __PC == 42 then
-			__v[402], __v[403] = bit32.arshift(bit32.lshift(__v[396], 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(__v[396], 32 - 32), 32 - 32), 31)
+			_dispatchPc = 45
+		elseif _dispatchPc == 42 then
+			__v[402], __v[403] = __v[396], bit32.arshift(__v[396], 31)
 			__v[404], __v[405] = _i64_shl(__v[402], __v[403], 3)
 			__v[406] = luaM_realloc_(__v[400], 0, 0, 0, __v[404], __v[405])
 			__v[408] = (v18 + 32)
 			mwrite("ptr", __v[408], __v[406])
 			__v[410] = (v18 + 88)
 			mwrite("u32", __v[410], __v[396])
-			__v[412] = (bit32.arshift(bit32.lshift(__v[396], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			__v[412] = ((bit32.bxor(__v[396], 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if __v[412] then
-				__PC = 43
+				_dispatchPc = 43
 			else
-				__PC = 45
+				_dispatchPc = 45
 			end
-		elseif __PC == 43 then
+		elseif _dispatchPc == 43 then
 			__v[420], __v[421] = __v[396], 0
 			__v[422], __v[423] = _i64_shl(__v[420], __v[421], 3)
 			llvm_memset_p0_i64(__v[406], 0, __v[422], __v[423], false)
 			__v[424], __v[425] = __v[396], 0
 			__v[426], __v[427] = 0, 0
-			__PC = 44
-		elseif __PC == 44 then
+			_dispatchPc = 44
+		elseif _dispatchPc == 44 then
 			__v[428] = mread("ptr", v40)
 			__v[430] = LoadFunction(a0, __v[428])
 			__v[432] = mread("ptr", __v[408])
-			__v[434] = (__v[432] + bit32.arshift(bit32.lshift(__v[426], 32 - 32), 32 - 32) * 8)
+			__v[434] = (__v[432] + (bit32.bxor(__v[426], 2147483648) - 2147483648) * 8)
 			mwrite("ptr", __v[434], __v[430])
-			__v[436], __v[437] = bit32.band(__v[426] + 1, 0xFFFFFFFF), bit32.band(__v[427] + 0 + (__v[426] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[436], __v[437] = bit32.band(__v[426] + 1, 0xFFFFFFFF), bit32.band(__v[427] + 0 + (__v[426] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[438] = (__v[436] == __v[424] and __v[437] == __v[425])
 			if __v[438] then
-				__PC = 45
+				_dispatchPc = 45
 			else
 				__v[426], __v[427] = __v[436], __v[437]
-				__PC = 44
+				_dispatchPc = 44
 			end
-		elseif __PC == 45 then
+		elseif _dispatchPc == 45 then
 			__v[440] = LoadInt(a0)
-			__v[442] = (bit32.arshift(bit32.lshift(__v[440], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(4294967294, 32 - 32), 32 - 32))
+			__v[442] = ((bit32.bxor(__v[440], 2147483648) - 2147483648) > (bit32.bxor(4294967294, 2147483648) - 2147483648))
 			__v[444] = mread("ptr", a0)
 			if __v[442] then
-				__PC = 47
+				_dispatchPc = 47
 			else
-				__PC = 46
+				_dispatchPc = 46
 			end
-		elseif __PC == 46 then
+		elseif _dispatchPc == 46 then
 			__v[452] = luaM_toobig(__v[444])
-			__v[454], __v[455] = bit32.arshift(bit32.lshift(__v[440], 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(__v[440], 32 - 32), 32 - 32), 31)
+			__v[454], __v[455] = __v[440], bit32.arshift(__v[440], 31)
 			__v[456], __v[457] = _i64_shl(__v[454], __v[455], 2)
 			__v[458], __v[459], __v[460] = __v[456], __v[457], __v[452]
-			__PC = 48
-		elseif __PC == 47 then
-			__v[446], __v[447] = bit32.arshift(bit32.lshift(__v[440], 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(__v[440], 32 - 32), 32 - 32), 31)
+			_dispatchPc = 48
+		elseif _dispatchPc == 47 then
+			__v[446], __v[447] = __v[440], bit32.arshift(__v[440], 31)
 			__v[448], __v[449] = _i64_shl(__v[446], __v[447], 2)
 			__v[450] = luaM_realloc_(__v[444], 0, 0, 0, __v[448], __v[449])
 			__v[458], __v[459], __v[460] = __v[448], __v[449], __v[450]
-			__PC = 48
-		elseif __PC == 48 then
+			_dispatchPc = 48
+		elseif _dispatchPc == 48 then
 			__v[462] = (v18 + 40)
 			mwrite("ptr", __v[462], __v[460])
 			__v[464] = (v18 + 84)
@@ -606,200 +606,200 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 			__v[468], __v[469] = luaZ_read(__v[466], __v[460], __v[458], __v[459])
 			__v[470] = (__v[468] == 0 and __v[469] == 0)
 			if __v[470] then
-				__PC = 50
+				_dispatchPc = 50
 			else
-				__PC = 49
+				_dispatchPc = 49
 			end
-		elseif __PC == 49 then
+		elseif _dispatchPc == 49 then
 			__v[472] = mread("ptr", a0)
 			__v[474] = (a0 + 24)
 			__v[476] = mread("ptr", __v[474])
 			__v[478] = luaO_pushfstring(__v[472], _str_5, __v[476], _str_4)
 			__v[480] = mread("ptr", a0)
 			luaD_throw(__v[480], 3)
-			__PC = 50
-		elseif __PC == 50 then
+			_dispatchPc = 50
+		elseif _dispatchPc == 50 then
 			__v[482] = LoadInt(a0)
-			__v[484] = (bit32.arshift(bit32.lshift(__v[482], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(4294967294, 32 - 32), 32 - 32))
+			__v[484] = ((bit32.bxor(__v[482], 2147483648) - 2147483648) > (bit32.bxor(4294967294, 2147483648) - 2147483648))
 			__v[486] = mread("ptr", a0)
 			if __v[484] then
-				__PC = 52
+				_dispatchPc = 52
 			else
-				__PC = 51
+				_dispatchPc = 51
 			end
-		elseif __PC == 51 then
+		elseif _dispatchPc == 51 then
 			__v[508] = luaM_toobig(__v[486])
 			__v[510] = (v18 + 48)
 			mwrite("ptr", __v[510], __v[508])
 			__v[512] = (v18 + 92)
 			mwrite("u32", __v[512], __v[482])
-			__PC = 61
-		elseif __PC == 52 then
-			__v[488], __v[489] = bit32.arshift(bit32.lshift(__v[482], 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(__v[482], 32 - 32), 32 - 32), 31)
+			_dispatchPc = 61
+		elseif _dispatchPc == 52 then
+			__v[488], __v[489] = __v[482], bit32.arshift(__v[482], 31)
 			__v[490], __v[491] = _i64_shl(__v[488], __v[489], 4)
 			__v[492] = luaM_realloc_(__v[486], 0, 0, 0, __v[490], __v[491])
 			__v[494] = (v18 + 48)
 			mwrite("ptr", __v[494], __v[492])
 			__v[496] = (v18 + 92)
 			mwrite("u32", __v[496], __v[482])
-			__v[498] = (bit32.arshift(bit32.lshift(__v[482], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			__v[498] = ((bit32.bxor(__v[482], 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if __v[498] then
-				__PC = 53
+				_dispatchPc = 53
 			else
-				__PC = 61
+				_dispatchPc = 61
 			end
-		elseif __PC == 53 then
+		elseif _dispatchPc == 53 then
 			__v[500], __v[501] = __v[482], 0
 			__v[502], __v[503] = bit32.band(__v[500], 3), bit32.band(__v[501], 0)
 			__v[504] = (__v[482] < 4)
 			if __v[504] then
 				__v[540], __v[541] = 0, 0
-				__PC = 57
+				_dispatchPc = 57
 			else
-				__PC = 54
+				_dispatchPc = 54
 			end
-		elseif __PC == 54 then
+		elseif _dispatchPc == 54 then
 			__v[506], __v[507] = bit32.band(__v[500], 2147483644), bit32.band(__v[501], 0)
 			__v[514], __v[515], __v[516], __v[517] = 0, 0, 0, 0
-			__PC = 55
-		elseif __PC == 55 then
-			__v[518] = (__v[492] + bit32.arshift(bit32.lshift(__v[514], 32 - 32), 32 - 32) * 16)
+			_dispatchPc = 55
+		elseif _dispatchPc == 55 then
+			__v[518] = (__v[492] + (bit32.bxor(__v[514], 2147483648) - 2147483648) * 16)
 			mwrite("ptr", __v[518], 0)
-			__v[520] = (__v[492] + bit32.arshift(bit32.lshift(__v[514], 32 - 32), 32 - 32) * 16)
+			__v[520] = (__v[492] + (bit32.bxor(__v[514], 2147483648) - 2147483648) * 16)
 			__v[522] = (__v[520] + 16)
 			mwrite("ptr", __v[522], 0)
-			__v[524] = (__v[492] + bit32.arshift(bit32.lshift(__v[514], 32 - 32), 32 - 32) * 16)
+			__v[524] = (__v[492] + (bit32.bxor(__v[514], 2147483648) - 2147483648) * 16)
 			__v[526] = (__v[524] + 32)
 			mwrite("ptr", __v[526], 0)
-			__v[528] = (__v[492] + bit32.arshift(bit32.lshift(__v[514], 32 - 32), 32 - 32) * 16)
+			__v[528] = (__v[492] + (bit32.bxor(__v[514], 2147483648) - 2147483648) * 16)
 			__v[530] = (__v[528] + 48)
 			mwrite("ptr", __v[530], 0)
-			__v[532], __v[533] = bit32.band(__v[514] + 4, 0xFFFFFFFF), bit32.band(__v[515] + 0 + (__v[514] + 4 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
-			__v[534], __v[535] = bit32.band(__v[516] + 4, 0xFFFFFFFF), bit32.band(__v[517] + 0 + (__v[516] + 4 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[532], __v[533] = bit32.band(__v[514] + 4, 0xFFFFFFFF), bit32.band(__v[515] + 0 + (__v[514] + 4 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
+			__v[534], __v[535] = bit32.band(__v[516] + 4, 0xFFFFFFFF), bit32.band(__v[517] + 0 + (__v[516] + 4 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[536] = (__v[534] == __v[506] and __v[535] == __v[507])
 			if __v[536] then
-				__PC = 56
+				_dispatchPc = 56
 			else
 				__v[514], __v[515], __v[516], __v[517] = __v[532], __v[533], __v[534], __v[535]
-				__PC = 55
+				_dispatchPc = 55
 			end
-		elseif __PC == 56 then
+		elseif _dispatchPc == 56 then
 			__v[538] = (__v[502] == 0 and __v[503] == 0)
 			if __v[538] then
-				__PC = 59
+				_dispatchPc = 59
 			else
 				__v[540], __v[541] = __v[532], __v[533]
-				__PC = 57
+				_dispatchPc = 57
 			end
-		elseif __PC == 57 then
+		elseif _dispatchPc == 57 then
 			__v[542] = (__v[502] ~= 0 or __v[503] ~= 0)
 			llvm_assume(__v[542])
 			__v[544], __v[545], __v[546], __v[547] = __v[540], __v[541], 0, 0
-			__PC = 58
-		elseif __PC == 58 then
-			__v[548] = (__v[492] + bit32.arshift(bit32.lshift(__v[544], 32 - 32), 32 - 32) * 16)
+			_dispatchPc = 58
+		elseif _dispatchPc == 58 then
+			__v[548] = (__v[492] + (bit32.bxor(__v[544], 2147483648) - 2147483648) * 16)
 			mwrite("ptr", __v[548], 0)
-			__v[550], __v[551] = bit32.band(__v[544] + 1, 0xFFFFFFFF), bit32.band(__v[545] + 0 + (__v[544] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
-			__v[552], __v[553] = bit32.band(__v[546] + 1, 0xFFFFFFFF), bit32.band(__v[547] + 0 + (__v[546] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[550], __v[551] = bit32.band(__v[544] + 1, 0xFFFFFFFF), bit32.band(__v[545] + 0 + (__v[544] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
+			__v[552], __v[553] = bit32.band(__v[546] + 1, 0xFFFFFFFF), bit32.band(__v[547] + 0 + (__v[546] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[554] = (__v[552] == __v[502] and __v[553] == __v[503])
 			if __v[554] then
-				__PC = 59
+				_dispatchPc = 59
 			else
 				__v[544], __v[545], __v[546], __v[547] = __v[550], __v[551], __v[552], __v[553]
-				__PC = 58
+				_dispatchPc = 58
 			end
-		elseif __PC == 59 then
+		elseif _dispatchPc == 59 then
 			__v[556], __v[557] = 0, 0
-			__PC = 60
-		elseif __PC == 60 then
+			_dispatchPc = 60
+		elseif _dispatchPc == 60 then
 			__v[558] = LoadString(a0)
 			__v[560] = mread("ptr", __v[494])
-			__v[562] = (__v[560] + bit32.arshift(bit32.lshift(__v[556], 32 - 32), 32 - 32) * 16)
+			__v[562] = (__v[560] + (bit32.bxor(__v[556], 2147483648) - 2147483648) * 16)
 			mwrite("ptr", __v[562], __v[558])
 			__v[564] = LoadInt(a0)
 			__v[566] = mread("ptr", __v[494])
-			__v[568] = (__v[566] + bit32.arshift(bit32.lshift(__v[556], 32 - 32), 32 - 32) * 16)
+			__v[568] = (__v[566] + (bit32.bxor(__v[556], 2147483648) - 2147483648) * 16)
 			__v[570] = (__v[568] + 8)
 			mwrite("u32", __v[570], __v[564])
 			__v[572] = LoadInt(a0)
 			__v[574] = mread("ptr", __v[494])
-			__v[576] = (__v[574] + bit32.arshift(bit32.lshift(__v[556], 32 - 32), 32 - 32) * 16)
+			__v[576] = (__v[574] + (bit32.bxor(__v[556], 2147483648) - 2147483648) * 16)
 			__v[578] = (__v[576] + 12)
 			mwrite("u32", __v[578], __v[572])
-			__v[580], __v[581] = bit32.band(__v[556] + 1, 0xFFFFFFFF), bit32.band(__v[557] + 0 + (__v[556] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[580], __v[581] = bit32.band(__v[556] + 1, 0xFFFFFFFF), bit32.band(__v[557] + 0 + (__v[556] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[582] = (__v[580] == __v[500] and __v[581] == __v[501])
 			if __v[582] then
-				__PC = 61
+				_dispatchPc = 61
 			else
 				__v[556], __v[557] = __v[580], __v[581]
-				__PC = 60
+				_dispatchPc = 60
 			end
-		elseif __PC == 61 then
+		elseif _dispatchPc == 61 then
 			__v[584] = LoadInt(a0)
-			__v[586] = (bit32.arshift(bit32.lshift(__v[584], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(4294967294, 32 - 32), 32 - 32))
+			__v[586] = ((bit32.bxor(__v[584], 2147483648) - 2147483648) > (bit32.bxor(4294967294, 2147483648) - 2147483648))
 			__v[588] = mread("ptr", a0)
 			if __v[586] then
-				__PC = 63
+				_dispatchPc = 63
 			else
-				__PC = 62
+				_dispatchPc = 62
 			end
-		elseif __PC == 62 then
+		elseif _dispatchPc == 62 then
 			__v[602] = luaM_toobig(__v[588])
 			__v[604] = (v18 + 56)
 			mwrite("ptr", __v[604], __v[602])
 			__v[606] = (v18 + 72)
 			mwrite("u32", __v[606], __v[584])
-			__PC = 66
-		elseif __PC == 63 then
-			__v[590], __v[591] = bit32.arshift(bit32.lshift(__v[584], 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(__v[584], 32 - 32), 32 - 32), 31)
+			_dispatchPc = 66
+		elseif _dispatchPc == 63 then
+			__v[590], __v[591] = __v[584], bit32.arshift(__v[584], 31)
 			__v[592], __v[593] = _i64_shl(__v[590], __v[591], 3)
 			__v[594] = luaM_realloc_(__v[588], 0, 0, 0, __v[592], __v[593])
 			__v[596] = (v18 + 56)
 			mwrite("ptr", __v[596], __v[594])
 			__v[598] = (v18 + 72)
 			mwrite("u32", __v[598], __v[584])
-			__v[600] = (bit32.arshift(bit32.lshift(__v[584], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			__v[600] = ((bit32.bxor(__v[584], 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if __v[600] then
-				__PC = 64
+				_dispatchPc = 64
 			else
-				__PC = 66
+				_dispatchPc = 66
 			end
-		elseif __PC == 64 then
+		elseif _dispatchPc == 64 then
 			__v[608], __v[609] = __v[584], 0
 			__v[610], __v[611] = _i64_shl(__v[608], __v[609], 3)
 			llvm_memset_p0_i64(__v[594], 0, __v[610], __v[611], false)
 			__v[612], __v[613] = 0, 0
-			__PC = 65
-		elseif __PC == 65 then
+			_dispatchPc = 65
+		elseif _dispatchPc == 65 then
 			__v[614] = LoadString(a0)
 			__v[616] = mread("ptr", __v[596])
-			__v[618] = (__v[616] + bit32.arshift(bit32.lshift(__v[612], 32 - 32), 32 - 32) * 8)
+			__v[618] = (__v[616] + (bit32.bxor(__v[612], 2147483648) - 2147483648) * 8)
 			mwrite("ptr", __v[618], __v[614])
-			__v[620], __v[621] = bit32.band(__v[612] + 1, 0xFFFFFFFF), bit32.band(__v[613] + 0 + (__v[612] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[620], __v[621] = bit32.band(__v[612] + 1, 0xFFFFFFFF), bit32.band(__v[613] + 0 + (__v[612] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[622] = (__v[620] == __v[608] and __v[621] == __v[609])
 			if __v[622] then
-				__PC = 66
+				_dispatchPc = 66
 			else
 				__v[612], __v[613] = __v[620], __v[621]
-				__PC = 65
+				_dispatchPc = 65
 			end
-		elseif __PC == 66 then
+		elseif _dispatchPc == 66 then
 			__v[624] = luaG_checkcode(v18)
 			__v[626] = (__v[624] == 0)
 			if __v[626] then
-				__PC = 67
+				_dispatchPc = 67
 			else
-				__PC = 68
+				_dispatchPc = 68
 			end
-		elseif __PC == 67 then
+		elseif _dispatchPc == 67 then
 			__v[628] = mread("ptr", a0)
 			__v[630] = (a0 + 24)
 			__v[632] = mread("ptr", __v[630])
 			__v[634] = luaO_pushfstring(__v[628], _str_5, __v[632], _str_7)
 			__v[636] = mread("ptr", a0)
 			luaD_throw(__v[636], 3)
-			__PC = 68
-		elseif __PC == 68 then
+			_dispatchPc = 68
+		elseif _dispatchPc == 68 then
 			__v[638] = mread("ptr", a0)
 			__v[640] = (__v[638] + 16)
 			__v[642] = mread("ptr", __v[640])
@@ -813,8 +813,8 @@ function LoadFunction(a0: ptr, a1: ptr): ptr
 		end
 	end
 end
-_functab[487] = LoadFunction
-mwrite("u32", _mfunctab + 1944, 487)
+_functab[562] = LoadFunction
+mwrite("u32", _mfunctab + 1920, 562)
 
 -- void (ptr)
 function luaU_header(a0: ptr): unknown
@@ -824,8 +824,8 @@ function luaU_header(a0: ptr): unknown
 	do local t1, p1 = {81, 0, 1, 4, 8, 4, 8, 0}, v0 mwrite("u8", p1 + 0, t1[1]) mwrite("u8", p1 + 1, t1[2]) mwrite("u8", p1 + 2, t1[3]) mwrite("u8", p1 + 3, t1[4]) mwrite("u8", p1 + 4, t1[5]) mwrite("u8", p1 + 5, t1[6]) mwrite("u8", p1 + 6, t1[7]) mwrite("u8", p1 + 7, t1[8]) end
 	return
 end
-_functab[488] = luaU_header
-mwrite("u32", _mfunctab + 1948, 488)
+_functab[310] = luaU_header
+mwrite("u32", _mfunctab + 1924, 310)
 
 -- ptr (ptr)
 function LoadString(a0: ptr): ptr
@@ -871,15 +871,15 @@ function LoadString(a0: ptr): ptr
 		end
 		v25 = mread("ptr", a0)
 		v26lo, v26hi = mread("u32", v0), mread("u32", (v0 + 4))
-		v27lo, v27hi = bit32.band(v26lo + 4294967295, 0xFFFFFFFF), bit32.band(v26hi + 4294967295 + (v26lo + 4294967295 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+		v27lo, v27hi = bit32.band(v26lo + 4294967295, 0xFFFFFFFF), bit32.band(v26hi + 4294967295 + (v26lo + 4294967295 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 		v28 = luaS_newlstr(v25, v15, v27lo, v27hi)
 		v29 = v28
 	end
 	llvm_lifetime_end_p0(v0)
 	return v29
 end
-_functab[489] = LoadString
-mwrite("u32", _mfunctab + 1952, 489)
+_functab[564] = LoadString
+mwrite("u32", _mfunctab + 1928, 564)
 
 -- i32 (ptr)
 function LoadInt(a0: ptr): number
@@ -902,7 +902,7 @@ function LoadInt(a0: ptr): number
 		luaD_throw(v9, 3)
 	end
 	v10 = mread("u32", v0)
-	v11 = (bit32.arshift(bit32.lshift(v10, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+	v11 = ((bit32.bxor(v10, 2147483648) - 2147483648) < (bit32.bxor(0, 2147483648) - 2147483648))
 	if v11 then
 		v12 = mread("ptr", a0)
 		v13 = (a0 + 24)
@@ -918,8 +918,8 @@ function LoadInt(a0: ptr): number
 	llvm_lifetime_end_p0(v0)
 	return v18
 end
-_functab[490] = LoadInt
-mwrite("u32", _mfunctab + 1956, 490)
+_functab[565] = LoadInt
+mwrite("u32", _mfunctab + 1932, 565)
 
 mwrite("u8", _str_1 + 0, 98)
 mwrite("u8", _str_1 + 1, 105)

@@ -364,11 +364,16 @@ return function(env: {[string]: any}, help: any)
 		return parseDouble(token), token
 	end
 
+	local function nonzero(token: string): boolean
+		local s = token:lower()
+		return s:match(if s:find("0x", 1, true) then "^[^p]*" else "^[^e]*"):find("[1-9a-f]") ~= nil
+	end
+
 	function env.strtod(nptr: ptr, endptr: ptr): number
 		local value, token = strtod(nptr, endptr)
 		local isInf = token:lower():find("inf", 1, true) ~= nil
 
-		if (math.abs(value) == math.huge and not isInf) or (value == 0 and token:find("[1-9]")) then
+		if (math.abs(value) == math.huge and not isInf) or (value == 0 and nonzero(token)) then
 			env.set_errno(34) -- ERANGE
 		end
 
@@ -380,7 +385,7 @@ return function(env: {[string]: any}, help: any)
 		local isInf = token:lower():find("inf", 1, true) ~= nil
 		local result = tof32(value)
 
-		if (math.abs(result) == math.huge and not isInf) or (result == 0 and token:find("[1-9]")) then
+		if (math.abs(result) == math.huge and not isInf) or (result == 0 and nonzero(token)) then
 			env.set_errno(34) -- ERANGE
 		end
 
@@ -435,23 +440,18 @@ return function(env: {[string]: any}, help: any)
 	end
 
 	function env.exit(status: number)
-		help.exitcode = status
-		help.exited = true
 		help.runatexit()
 		error(help.eexit(status))
 	end
 
 	function env._Exit(status: number)
-		help.exitcode = status
-		help.exited = true
 		error(help.eexit(status))
 	end
-
 	env.quick_exit = env._Exit
 
 	function env.abort()
 		env.raise(6) -- SIGABRT
-		error("abort() called")
+		error(help.eexit(3))
 	end
 
 	function env.getpid(): number

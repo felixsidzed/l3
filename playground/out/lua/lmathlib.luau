@@ -50,8 +50,8 @@ function luaopen_math(a0: ptr): number
 	lua_setfield(a0, 4294967294, _str_4)
 	return 1
 end
-_functab[310] = luaopen_math
-mwrite("u32", _mfunctab + 1236, 310)
+_functab[338] = luaopen_math
+mwrite("u32", _mfunctab + 1236, 338)
 
 -- i32 (ptr)
 function math_abs(a0: ptr): number
@@ -61,8 +61,8 @@ function math_abs(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[311] = math_abs
-mwrite("u32", _mfunctab + 1240, 311)
+_functab[389] = math_abs
+mwrite("u32", _mfunctab + 1240, 389)
 
 -- i32 (ptr)
 function math_acos(a0: ptr): number
@@ -72,8 +72,8 @@ function math_acos(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[312] = math_acos
-mwrite("u32", _mfunctab + 1244, 312)
+_functab[390] = math_acos
+mwrite("u32", _mfunctab + 1244, 390)
 
 -- i32 (ptr)
 function math_asin(a0: ptr): number
@@ -83,8 +83,8 @@ function math_asin(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[313] = math_asin
-mwrite("u32", _mfunctab + 1248, 313)
+_functab[391] = math_asin
+mwrite("u32", _mfunctab + 1248, 391)
 
 -- i32 (ptr)
 function math_atan2(a0: ptr): number
@@ -95,8 +95,8 @@ function math_atan2(a0: ptr): number
 	lua_pushnumber(a0, v2)
 	return 1
 end
-_functab[314] = math_atan2
-mwrite("u32", _mfunctab + 1252, 314)
+_functab[392] = math_atan2
+mwrite("u32", _mfunctab + 1252, 392)
 
 -- i32 (ptr)
 function math_atan(a0: ptr): number
@@ -106,8 +106,8 @@ function math_atan(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[315] = math_atan
-mwrite("u32", _mfunctab + 1256, 315)
+_functab[393] = math_atan
+mwrite("u32", _mfunctab + 1256, 393)
 
 -- i32 (ptr)
 function math_ceil(a0: ptr): number
@@ -117,8 +117,8 @@ function math_ceil(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[316] = math_ceil
-mwrite("u32", _mfunctab + 1260, 316)
+_functab[394] = math_ceil
+mwrite("u32", _mfunctab + 1260, 394)
 
 -- i32 (ptr)
 function math_cosh(a0: ptr): number
@@ -128,8 +128,8 @@ function math_cosh(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[317] = math_cosh
-mwrite("u32", _mfunctab + 1264, 317)
+_functab[395] = math_cosh
+mwrite("u32", _mfunctab + 1264, 395)
 
 -- i32 (ptr)
 function math_cos(a0: ptr): number
@@ -139,8 +139,8 @@ function math_cos(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[318] = math_cos
-mwrite("u32", _mfunctab + 1268, 318)
+_functab[396] = math_cos
+mwrite("u32", _mfunctab + 1268, 396)
 
 -- i32 (ptr)
 function math_deg(a0: ptr): number
@@ -150,8 +150,8 @@ function math_deg(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[319] = math_deg
-mwrite("u32", _mfunctab + 1272, 319)
+_functab[397] = math_deg
+mwrite("u32", _mfunctab + 1272, 397)
 
 -- i32 (ptr)
 function math_exp(a0: ptr): number
@@ -161,8 +161,8 @@ function math_exp(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[320] = math_exp
-mwrite("u32", _mfunctab + 1276, 320)
+_functab[398] = math_exp
+mwrite("u32", _mfunctab + 1276, 398)
 
 -- i32 (ptr)
 function math_floor(a0: ptr): number
@@ -172,8 +172,8 @@ function math_floor(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[321] = math_floor
-mwrite("u32", _mfunctab + 1280, 321)
+_functab[399] = math_floor
+mwrite("u32", _mfunctab + 1280, 399)
 
 -- i32 (ptr)
 function math_fmod(a0: ptr): number
@@ -184,8 +184,8 @@ function math_fmod(a0: ptr): number
 	lua_pushnumber(a0, v2)
 	return 1
 end
-_functab[322] = math_fmod
-mwrite("u32", _mfunctab + 1284, 322)
+_functab[400] = math_fmod
+mwrite("u32", _mfunctab + 1284, 400)
 
 -- i32 (ptr)
 function math_frexp(a0: ptr): number
@@ -198,13 +198,13 @@ function math_frexp(a0: ptr): number
 	v2 = frexp(v1, v0)
 	lua_pushnumber(a0, v2)
 	v3 = mread("u32", v0)
-	v4lo, v4hi = bit32.arshift(bit32.lshift(v3, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v3, 32 - 32), 32 - 32), 31)
+	v4lo, v4hi = v3, bit32.arshift(v3, 31)
 	lua_pushinteger(a0, v4lo, v4hi)
 	llvm_lifetime_end_p0(v0)
 	return 2
 end
-_functab[323] = math_frexp
-mwrite("u32", _mfunctab + 1288, 323)
+_functab[401] = math_frexp
+mwrite("u32", _mfunctab + 1288, 401)
 
 -- i32 (ptr)
 function math_ldexp(a0: ptr): number
@@ -216,8 +216,8 @@ function math_ldexp(a0: ptr): number
 	lua_pushnumber(a0, v3)
 	return 1
 end
-_functab[324] = math_ldexp
-mwrite("u32", _mfunctab + 1292, 324)
+_functab[402] = math_ldexp
+mwrite("u32", _mfunctab + 1292, 402)
 
 -- i32 (ptr)
 function math_log10(a0: ptr): number
@@ -227,8 +227,8 @@ function math_log10(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[325] = math_log10
-mwrite("u32", _mfunctab + 1296, 325)
+_functab[403] = math_log10
+mwrite("u32", _mfunctab + 1296, 403)
 
 -- i32 (ptr)
 function math_log(a0: ptr): number
@@ -238,15 +238,15 @@ function math_log(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[326] = math_log
-mwrite("u32", _mfunctab + 1300, 326)
+_functab[404] = math_log
+mwrite("u32", _mfunctab + 1300, 404)
 
 -- i32 (ptr)
 function math_max(a0: ptr): number
 	local v0: number, v1: number, v2: boolean, v3: number, v4: number, v5: number, v6: boolean, v7: number, v8: number, v9: boolean, v10: number
 	v0 = lua_gettop(a0)
 	v1 = luaL_checknumber(a0, 1)
-	v2 = (bit32.arshift(bit32.lshift(v0, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(2, 32 - 32), 32 - 32))
+	v2 = ((bit32.bxor(v0, 2147483648) - 2147483648) < (bit32.bxor(2, 2147483648) - 2147483648))
 	if v2 then
 		v10 = v1
 	else
@@ -267,15 +267,15 @@ function math_max(a0: ptr): number
 	lua_pushnumber(a0, v10)
 	return 1
 end
-_functab[327] = math_max
-mwrite("u32", _mfunctab + 1304, 327)
+_functab[405] = math_max
+mwrite("u32", _mfunctab + 1304, 405)
 
 -- i32 (ptr)
 function math_min(a0: ptr): number
 	local v0: number, v1: number, v2: boolean, v3: number, v4: number, v5: number, v6: boolean, v7: number, v8: number, v9: boolean, v10: number
 	v0 = lua_gettop(a0)
 	v1 = luaL_checknumber(a0, 1)
-	v2 = (bit32.arshift(bit32.lshift(v0, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(2, 32 - 32), 32 - 32))
+	v2 = ((bit32.bxor(v0, 2147483648) - 2147483648) < (bit32.bxor(2, 2147483648) - 2147483648))
 	if v2 then
 		v10 = v1
 	else
@@ -296,8 +296,8 @@ function math_min(a0: ptr): number
 	lua_pushnumber(a0, v10)
 	return 1
 end
-_functab[328] = math_min
-mwrite("u32", _mfunctab + 1308, 328)
+_functab[406] = math_min
+mwrite("u32", _mfunctab + 1308, 406)
 
 -- i32 (ptr)
 function math_modf(a0: ptr): number
@@ -310,8 +310,8 @@ function math_modf(a0: ptr): number
 	lua_pushnumber(a0, v2)
 	return 2
 end
-_functab[329] = math_modf
-mwrite("u32", _mfunctab + 1312, 329)
+_functab[407] = math_modf
+mwrite("u32", _mfunctab + 1312, 407)
 
 -- i32 (ptr)
 function math_pow(a0: ptr): number
@@ -322,8 +322,8 @@ function math_pow(a0: ptr): number
 	lua_pushnumber(a0, v2)
 	return 1
 end
-_functab[330] = math_pow
-mwrite("u32", _mfunctab + 1316, 330)
+_functab[408] = math_pow
+mwrite("u32", _mfunctab + 1316, 408)
 
 -- i32 (ptr)
 function math_rad(a0: ptr): number
@@ -333,15 +333,15 @@ function math_rad(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[331] = math_rad
-mwrite("u32", _mfunctab + 1320, 331)
+_functab[409] = math_rad
+mwrite("u32", _mfunctab + 1320, 409)
 
 -- i32 (ptr)
 function math_random(a0: ptr): number
 	local v0: number, v1: number, v2: number, v3: number, v4: number, v5lo: number, v5hi: number, v6: number, v7: boolean, v8: number, v9: number, v10: number, v11: number, v12: number, v13lo: number, v13hi: number, v14: number, v15lo: number, v15hi: number, v16: number, v17: boolean, v18: number, v19: number, v20: number, v21: number, v22: number, v23: number, v24: number, v25: number, v26: number, v27: number
 	v0 = rand()
-	v1 = bit32.band(math.fmod(bit32.arshift(bit32.lshift(v0, 32 - 32), 32 - 32), bit32.arshift(bit32.lshift(2147483647, 32 - 32), 32 - 32)), 4294967295)
-	v2 = bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32)
+	v1 = bit32.band(math.fmod((bit32.bxor(v0, 2147483648) - 2147483648), (bit32.bxor(2147483647, 2147483648) - 2147483648)), 4294967295)
+	v2 = (bit32.bxor(v1, 2147483648) - 2147483648)
 	v3 = (v2 / 2147483647.0)
 	v4 = lua_gettop(a0)
 	if v4 == 0 then
@@ -350,12 +350,12 @@ function math_random(a0: ptr): number
 	elseif v4 == 1 then
 		v5lo, v5hi = luaL_checkinteger(a0, 1)
 		v6 = bit32.band(v5lo, 4294967295)
-		v7 = (bit32.arshift(bit32.lshift(v6, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+		v7 = ((bit32.bxor(v6, 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 		if v7 then
 		else
 			v8 = luaL_argerror(a0, 1, _str_32)
 		end
-		v9 = bit32.arshift(bit32.lshift(v6, 32 - 32), 32 - 32)
+		v9 = (bit32.bxor(v6, 2147483648) - 2147483648)
 		v10 = (v3 * v9)
 		v11 = llvm_floor_f64(v10)
 		v12 = (v11 + 1.0)
@@ -366,16 +366,16 @@ function math_random(a0: ptr): number
 		v14 = bit32.band(v13lo, 4294967295)
 		v15lo, v15hi = luaL_checkinteger(a0, 2)
 		v16 = bit32.band(v15lo, 4294967295)
-		v17 = (bit32.arshift(bit32.lshift(v14, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(v16, 32 - 32), 32 - 32))
+		v17 = ((bit32.bxor(v14, 2147483648) - 2147483648) > (bit32.bxor(v16, 2147483648) - 2147483648))
 		if v17 then
 			v18 = luaL_argerror(a0, 2, _str_32)
 		end
 		v19 = bit32.band((v16 - v14), 4294967295)
 		v20 = bit32.band((v19 + 1), 4294967295)
-		v21 = bit32.arshift(bit32.lshift(v20, 32 - 32), 32 - 32)
+		v21 = (bit32.bxor(v20, 2147483648) - 2147483648)
 		v22 = (v3 * v21)
 		v23 = llvm_floor_f64(v22)
-		v24 = bit32.arshift(bit32.lshift(v14, 32 - 32), 32 - 32)
+		v24 = (bit32.bxor(v14, 2147483648) - 2147483648)
 		v25 = (v23 + v24)
 		lua_pushnumber(a0, v25)
 		v27 = 1
@@ -385,8 +385,8 @@ function math_random(a0: ptr): number
 	end
 	return v27
 end
-_functab[332] = math_random
-mwrite("u32", _mfunctab + 1324, 332)
+_functab[410] = math_random
+mwrite("u32", _mfunctab + 1324, 410)
 
 -- i32 (ptr)
 function math_randomseed(a0: ptr): number
@@ -396,8 +396,8 @@ function math_randomseed(a0: ptr): number
 	srand(v1)
 	return 0
 end
-_functab[333] = math_randomseed
-mwrite("u32", _mfunctab + 1328, 333)
+_functab[411] = math_randomseed
+mwrite("u32", _mfunctab + 1328, 411)
 
 -- i32 (ptr)
 function math_sinh(a0: ptr): number
@@ -407,8 +407,8 @@ function math_sinh(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[334] = math_sinh
-mwrite("u32", _mfunctab + 1332, 334)
+_functab[412] = math_sinh
+mwrite("u32", _mfunctab + 1332, 412)
 
 -- i32 (ptr)
 function math_sin(a0: ptr): number
@@ -418,8 +418,8 @@ function math_sin(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[335] = math_sin
-mwrite("u32", _mfunctab + 1336, 335)
+_functab[413] = math_sin
+mwrite("u32", _mfunctab + 1336, 413)
 
 -- i32 (ptr)
 function math_sqrt(a0: ptr): number
@@ -429,8 +429,8 @@ function math_sqrt(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[336] = math_sqrt
-mwrite("u32", _mfunctab + 1340, 336)
+_functab[414] = math_sqrt
+mwrite("u32", _mfunctab + 1340, 414)
 
 -- i32 (ptr)
 function math_tanh(a0: ptr): number
@@ -440,8 +440,8 @@ function math_tanh(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[337] = math_tanh
-mwrite("u32", _mfunctab + 1344, 337)
+_functab[415] = math_tanh
+mwrite("u32", _mfunctab + 1344, 415)
 
 -- i32 (ptr)
 function math_tan(a0: ptr): number
@@ -451,69 +451,69 @@ function math_tan(a0: ptr): number
 	lua_pushnumber(a0, v1)
 	return 1
 end
-_functab[338] = math_tan
-mwrite("u32", _mfunctab + 1348, 338)
+_functab[416] = math_tan
+mwrite("u32", _mfunctab + 1348, 416)
 
 mwrite("u8", _str + 0, 109)
 mwrite("u8", _str + 1, 97)
 mwrite("u8", _str + 2, 116)
 mwrite("u8", _str + 3, 104)
 mwrite("ptr", mathlib + 0, _str_5)
-mwrite("ptr", mathlib + 8, 311)
+mwrite("ptr", mathlib + 8, 389)
 mwrite("ptr", mathlib + 16, _str_6)
-mwrite("ptr", mathlib + 24, 312)
+mwrite("ptr", mathlib + 24, 390)
 mwrite("ptr", mathlib + 32, _str_7)
-mwrite("ptr", mathlib + 40, 313)
+mwrite("ptr", mathlib + 40, 391)
 mwrite("ptr", mathlib + 48, _str_8)
-mwrite("ptr", mathlib + 56, 314)
+mwrite("ptr", mathlib + 56, 392)
 mwrite("ptr", mathlib + 64, _str_9)
-mwrite("ptr", mathlib + 72, 315)
+mwrite("ptr", mathlib + 72, 393)
 mwrite("ptr", mathlib + 80, _str_10)
-mwrite("ptr", mathlib + 88, 316)
+mwrite("ptr", mathlib + 88, 394)
 mwrite("ptr", mathlib + 96, _str_11)
-mwrite("ptr", mathlib + 104, 317)
+mwrite("ptr", mathlib + 104, 395)
 mwrite("ptr", mathlib + 112, _str_12)
-mwrite("ptr", mathlib + 120, 318)
+mwrite("ptr", mathlib + 120, 396)
 mwrite("ptr", mathlib + 128, _str_13)
-mwrite("ptr", mathlib + 136, 319)
+mwrite("ptr", mathlib + 136, 397)
 mwrite("ptr", mathlib + 144, _str_14)
-mwrite("ptr", mathlib + 152, 320)
+mwrite("ptr", mathlib + 152, 398)
 mwrite("ptr", mathlib + 160, _str_15)
-mwrite("ptr", mathlib + 168, 321)
+mwrite("ptr", mathlib + 168, 399)
 mwrite("ptr", mathlib + 176, _str_3)
-mwrite("ptr", mathlib + 184, 322)
+mwrite("ptr", mathlib + 184, 400)
 mwrite("ptr", mathlib + 192, _str_16)
-mwrite("ptr", mathlib + 200, 323)
+mwrite("ptr", mathlib + 200, 401)
 mwrite("ptr", mathlib + 208, _str_17)
-mwrite("ptr", mathlib + 216, 324)
+mwrite("ptr", mathlib + 216, 402)
 mwrite("ptr", mathlib + 224, _str_18)
-mwrite("ptr", mathlib + 232, 325)
+mwrite("ptr", mathlib + 232, 403)
 mwrite("ptr", mathlib + 240, _str_19)
-mwrite("ptr", mathlib + 248, 326)
+mwrite("ptr", mathlib + 248, 404)
 mwrite("ptr", mathlib + 256, _str_20)
-mwrite("ptr", mathlib + 264, 327)
+mwrite("ptr", mathlib + 264, 405)
 mwrite("ptr", mathlib + 272, _str_21)
-mwrite("ptr", mathlib + 280, 328)
+mwrite("ptr", mathlib + 280, 406)
 mwrite("ptr", mathlib + 288, _str_22)
-mwrite("ptr", mathlib + 296, 329)
+mwrite("ptr", mathlib + 296, 407)
 mwrite("ptr", mathlib + 304, _str_23)
-mwrite("ptr", mathlib + 312, 330)
+mwrite("ptr", mathlib + 312, 408)
 mwrite("ptr", mathlib + 320, _str_24)
-mwrite("ptr", mathlib + 328, 331)
+mwrite("ptr", mathlib + 328, 409)
 mwrite("ptr", mathlib + 336, _str_25)
-mwrite("ptr", mathlib + 344, 332)
+mwrite("ptr", mathlib + 344, 410)
 mwrite("ptr", mathlib + 352, _str_26)
-mwrite("ptr", mathlib + 360, 333)
+mwrite("ptr", mathlib + 360, 411)
 mwrite("ptr", mathlib + 368, _str_27)
-mwrite("ptr", mathlib + 376, 334)
+mwrite("ptr", mathlib + 376, 412)
 mwrite("ptr", mathlib + 384, _str_28)
-mwrite("ptr", mathlib + 392, 335)
+mwrite("ptr", mathlib + 392, 413)
 mwrite("ptr", mathlib + 400, _str_29)
-mwrite("ptr", mathlib + 408, 336)
+mwrite("ptr", mathlib + 408, 414)
 mwrite("ptr", mathlib + 416, _str_30)
-mwrite("ptr", mathlib + 424, 337)
+mwrite("ptr", mathlib + 424, 415)
 mwrite("ptr", mathlib + 432, _str_31)
-mwrite("ptr", mathlib + 440, 338)
+mwrite("ptr", mathlib + 440, 416)
 mwrite("u8", _str_1 + 0, 112)
 mwrite("u8", _str_1 + 1, 105)
 mwrite("u8", _str_2 + 0, 104)

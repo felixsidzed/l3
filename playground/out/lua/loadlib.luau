@@ -61,19 +61,19 @@ local _str_51 = _mglobals + 6677
 function luaopen_package(a0: ptr): number
 	local v0: number, v1: ptr, v2: boolean, v3: ptr, v4: ptr, v5: ptr, v6: boolean, v7: ptr, v8: ptr, v9: ptr
 	v0 = luaL_newmetatable(a0, _str)
-	lua_pushcclosure(a0, 343, 0)
+	lua_pushcclosure(a0, 436, 0)
 	lua_setfield(a0, 4294967294, _str_1)
 	luaL_register(a0, _str_2, pk_funcs)
 	lua_pushvalue(a0, 4294967295)
 	lua_replace(a0, 4294957295)
 	lua_createtable(a0, 4, 0)
-	lua_pushcclosure(a0, 347, 0)
+	lua_pushcclosure(a0, 440, 0)
 	lua_rawseti(a0, 4294967294, 1)
-	lua_pushcclosure(a0, 348, 0)
+	lua_pushcclosure(a0, 441, 0)
 	lua_rawseti(a0, 4294967294, 2)
-	lua_pushcclosure(a0, 349, 0)
+	lua_pushcclosure(a0, 442, 0)
 	lua_rawseti(a0, 4294967294, 3)
-	lua_pushcclosure(a0, 350, 0)
+	lua_pushcclosure(a0, 443, 0)
 	lua_rawseti(a0, 4294967294, 4)
 	lua_setfield(a0, 4294967294, _str_3)
 	v1 = getenv(_str_5)
@@ -107,8 +107,8 @@ function luaopen_package(a0: ptr): number
 	lua_settop(a0, 4294967294)
 	return 1
 end
-_functab[342] = luaopen_package
-mwrite("u32", _mfunctab + 1364, 342)
+_functab[333] = luaopen_package
+mwrite("u32", _mfunctab + 1364, 333)
 
 -- i32 (ptr)
 function gctm(a0: ptr): number
@@ -117,8 +117,8 @@ function gctm(a0: ptr): number
 	mwrite("ptr", v0, 0)
 	return 0
 end
-_functab[343] = gctm
-mwrite("u32", _mfunctab + 1368, 343)
+_functab[436] = gctm
+mwrite("u32", _mfunctab + 1368, 436)
 
 -- i32 (ptr)
 function ll_loadlib(a0: ptr): number
@@ -133,8 +133,8 @@ function ll_loadlib(a0: ptr): number
 	lua_pushstring(a0, v4)
 	return 3
 end
-_functab[344] = ll_loadlib
-mwrite("u32", _mfunctab + 1372, 344)
+_functab[437] = ll_loadlib
+mwrite("u32", _mfunctab + 1372, 437)
 
 -- i32 (ptr)
 function ll_seeall(a0: ptr): number
@@ -151,8 +151,8 @@ function ll_seeall(a0: ptr): number
 	lua_setfield(a0, 4294967294, _str_22)
 	return 0
 end
-_functab[345] = ll_seeall
-mwrite("u32", _mfunctab + 1376, 345)
+_functab[438] = ll_seeall
+mwrite("u32", _mfunctab + 1376, 438)
 
 -- i32 (ptr, ptr)
 function ll_loadfunc(a0: ptr, a1: ptr): number
@@ -186,8 +186,8 @@ function ll_loadfunc(a0: ptr, a1: ptr): number
 	end
 	return v10
 end
-_functab[346] = ll_loadfunc
-mwrite("u32", _mfunctab + 1380, 346)
+_functab[439] = ll_loadfunc
+mwrite("u32", _mfunctab + 1380, 439)
 
 -- i32 (ptr)
 function loader_preload(a0: ptr): number
@@ -208,8 +208,8 @@ function loader_preload(a0: ptr): number
 	end
 	return 1
 end
-_functab[347] = loader_preload
-mwrite("u32", _mfunctab + 1384, 347)
+_functab[440] = loader_preload
+mwrite("u32", _mfunctab + 1384, 440)
 
 -- i32 (ptr)
 function loader_Lua(a0: ptr): number
@@ -230,8 +230,8 @@ function loader_Lua(a0: ptr): number
 	end
 	return 1
 end
-_functab[348] = loader_Lua
-mwrite("u32", _mfunctab + 1388, 348)
+_functab[441] = loader_Lua
+mwrite("u32", _mfunctab + 1388, 441)
 
 -- i32 (ptr)
 function loader_C(a0: ptr): number
@@ -255,8 +255,8 @@ function loader_C(a0: ptr): number
 	end
 	return 1
 end
-_functab[349] = loader_C
-mwrite("u32", _mfunctab + 1392, 349)
+_functab[442] = loader_C
+mwrite("u32", _mfunctab + 1392, 442)
 
 -- i32 (ptr)
 function loader_Croot(a0: ptr): number
@@ -298,60 +298,60 @@ function loader_Croot(a0: ptr): number
 	end
 	return v21
 end
-_functab[350] = loader_Croot
-mwrite("u32", _mfunctab + 1396, 350)
+_functab[443] = loader_Croot
+mwrite("u32", _mfunctab + 1396, 443)
 
 -- ptr (ptr, ptr, ptr)
 function findfile(a0: ptr, a1: ptr, a2: ptr): ptr
 	local v0: ptr, v1: ptr, v2: boolean, v3: number, v4: ptr, v5: number, v6: ptr, v7: ptr, v8: ptr, v9: boolean, v10lo: number, v10hi: number, v11: ptr, v12: ptr, v13lo: number, v13hi: number, v14lo: number, v14hi: number, v15lo: number, v15hi: number, v16: ptr, v17: ptr, v18: ptr, v19: boolean, v20: number, v21: ptr, v22: ptr
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			v0 = luaL_gsub(a0, a1, _str_25, _str_26)
 			lua_getfield(a0, 4294957295, a2)
 			v1 = lua_tolstring(a0, 4294967295, 0)
 			v2 = (v1 == 0)
 			if v2 then
-				__PC = 1
+				_dispatchPc = 1
 			else
-				__PC = 2
+				_dispatchPc = 2
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			v3 = luaL_error(a0, _str_27, a2)
-			__PC = 2
-		elseif __PC == 2 then
+			_dispatchPc = 2
+		elseif _dispatchPc == 2 then
 			lua_pushlstring(a0, _str_28, 0, 0)
 			v4 = v1
-			__PC = 3
-		elseif __PC == 3 then
+			_dispatchPc = 3
+		elseif _dispatchPc == 3 then
 			v5 = mread("u8", v4)
 			if v5 == 59 then
-				__PC = 4
+				_dispatchPc = 4
 			elseif v5 == 0 then
 				v22 = 0
-				__PC = 9
+				_dispatchPc = 9
 			else
-				__PC = 5
+				_dispatchPc = 5
 			end
-		elseif __PC == 4 then
+		elseif _dispatchPc == 4 then
 			v6 = (v4 + 1)
 			v7 = v6
-			__PC = 11
-		elseif __PC == 5 then
+			_dispatchPc = 11
+		elseif _dispatchPc == 5 then
 			v8 = strchr(v4, 59)
 			v9 = (v8 == 0)
 			if v9 then
-				__PC = 6
+				_dispatchPc = 6
 			else
 				v12 = v8
-				__PC = 7
+				_dispatchPc = 7
 			end
-		elseif __PC == 6 then
+		elseif _dispatchPc == 6 then
 			v10lo, v10hi = strlen(v4)
-			v11 = (v4 + bit32.arshift(bit32.lshift(v10lo, 32 - 32), 32 - 32))
+			v11 = (v4 + (bit32.bxor(v10lo, 2147483648) - 2147483648))
 			v12 = v11
-			__PC = 7
-		elseif __PC == 7 then
+			_dispatchPc = 7
+		elseif _dispatchPc == 7 then
 			v13lo, v13hi = v12, 0
 			v14lo, v14hi = v4, 0
 			v15lo, v15hi = bit32.band(v13lo - v14lo, 0xFFFFFFFF), bit32.band(v13hi - v14hi - (v13lo < v14lo and 1 or 0), 0xFFFFFFFF)
@@ -362,37 +362,37 @@ function findfile(a0: ptr, a1: ptr, a2: ptr): ptr
 			v18 = fopen(v17, _str_32)
 			v19 = (v18 == 0)
 			if v19 then
-				__PC = 10
+				_dispatchPc = 10
 			else
-				__PC = 8
+				_dispatchPc = 8
 			end
-		elseif __PC == 8 then
+		elseif _dispatchPc == 8 then
 			v20 = fclose(v18)
 			v22 = v17
-			__PC = 9
-		elseif __PC == 9 then
+			_dispatchPc = 9
+		elseif _dispatchPc == 9 then
 			return v22
-		elseif __PC == 10 then
+		elseif _dispatchPc == 10 then
 			v21 = lua_pushfstring(a0, _str_30, v17)
 			lua_remove(a0, 4294967294)
 			lua_concat(a0, 2)
 			v7 = v12
-			__PC = 11
-		elseif __PC == 11 then
+			_dispatchPc = 11
+		elseif _dispatchPc == 11 then
 			v4 = v7
-			__PC = 3
+			_dispatchPc = 3
 		end
 	end
 end
-_functab[351] = findfile
-mwrite("u32", _mfunctab + 1400, 351)
+_functab[444] = findfile
+mwrite("u32", _mfunctab + 1400, 444)
 
 -- i32 (ptr)
 function ll_module(a0: ptr): number
 	local v0: ptr, v1: ptr, v2: number, v3: number, v4: number, v5: boolean, v6: ptr, v7: boolean, v8: number, v9: number, v10: boolean, v11: ptr, v12: boolean, v13: ptr, v14: ptr, v15lo: number, v15hi: number, v16lo: number, v16hi: number, v17lo: number, v17hi: number, v18: number, v19: boolean, v20: number, v21: boolean, v22: number, v23: boolean, v24: number, v25: number, v26: boolean, v27: number, v28: number, v29: boolean, v30: number
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			_msp += (-_msp) % 8
 			v0 = _msp
 			_msp += 120
@@ -404,38 +404,38 @@ function ll_module(a0: ptr): number
 			v4 = lua_type(a0, 4294967295)
 			v5 = (v4 == 5)
 			if v5 then
-				__PC = 4
+				_dispatchPc = 4
 			else
-				__PC = 1
+				_dispatchPc = 1
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			lua_settop(a0, 4294967294)
 			v6 = luaL_findtable(a0, 4294957294, v1, 1)
 			v7 = (v6 == 0)
 			if v7 then
-				__PC = 3
+				_dispatchPc = 3
 			else
-				__PC = 2
+				_dispatchPc = 2
 			end
-		elseif __PC == 2 then
+		elseif _dispatchPc == 2 then
 			v8 = luaL_error(a0, _str_43, v1)
 			v30 = v8
-			__PC = 12
-		elseif __PC == 3 then
+			_dispatchPc = 12
+		elseif _dispatchPc == 3 then
 			lua_pushvalue(a0, 4294967295)
 			lua_setfield(a0, v3, v1)
-			__PC = 4
-		elseif __PC == 4 then
+			_dispatchPc = 4
+		elseif _dispatchPc == 4 then
 			lua_getfield(a0, 4294967295, _str_44)
 			v9 = lua_type(a0, 4294967295)
 			v10 = (v9 == 0)
 			lua_settop(a0, 4294967294)
 			if v10 then
-				__PC = 5
+				_dispatchPc = 5
 			else
-				__PC = 6
+				_dispatchPc = 6
 			end
-		elseif __PC == 5 then
+		elseif _dispatchPc == 5 then
 			lua_pushvalue(a0, 4294967295)
 			lua_setfield(a0, 4294967294, _str_45)
 			lua_pushstring(a0, v1)
@@ -449,50 +449,50 @@ function ll_module(a0: ptr): number
 			v17lo, v17hi = bit32.band(v15lo - v16lo, 0xFFFFFFFF), bit32.band(v15hi - v16hi - (v15lo < v16lo and 1 or 0), 0xFFFFFFFF)
 			lua_pushlstring(a0, v1, v17lo, v17hi)
 			lua_setfield(a0, 4294967294, _str_46)
-			__PC = 6
-		elseif __PC == 6 then
+			_dispatchPc = 6
+		elseif _dispatchPc == 6 then
 			lua_pushvalue(a0, 4294967295)
 			llvm_lifetime_start_p0(v0)
 			v18 = lua_getstack(a0, 1, v0)
 			v19 = (v18 == 0)
 			if v19 then
-				__PC = 9
+				_dispatchPc = 9
 			else
-				__PC = 7
+				_dispatchPc = 7
 			end
-		elseif __PC == 7 then
+		elseif _dispatchPc == 7 then
 			v20 = lua_getinfo(a0, _str_47, v0)
 			v21 = (v20 == 0)
 			if v21 then
-				__PC = 9
+				_dispatchPc = 9
 			else
-				__PC = 8
+				_dispatchPc = 8
 			end
-		elseif __PC == 8 then
+		elseif _dispatchPc == 8 then
 			v22 = lua_iscfunction(a0, 4294967295)
 			v23 = (v22 == 0)
 			if v23 then
-				__PC = 10
+				_dispatchPc = 10
 			else
-				__PC = 9
+				_dispatchPc = 9
 			end
-		elseif __PC == 9 then
+		elseif _dispatchPc == 9 then
 			v24 = luaL_error(a0, _str_48)
-			__PC = 10
-		elseif __PC == 10 then
+			_dispatchPc = 10
+		elseif _dispatchPc == 10 then
 			lua_pushvalue(a0, 4294967294)
 			v25 = lua_setfenv(a0, 4294967294)
 			lua_settop(a0, 4294967294)
 			llvm_lifetime_end_p0(v0)
-			v26 = (bit32.arshift(bit32.lshift(v2, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(2, 32 - 32), 32 - 32))
+			v26 = ((bit32.bxor(v2, 2147483648) - 2147483648) < (bit32.bxor(2, 2147483648) - 2147483648))
 			if v26 then
 				v30 = 0
-				__PC = 12
+				_dispatchPc = 12
 			else
 				v27 = 2
-				__PC = 11
+				_dispatchPc = 11
 			end
-		elseif __PC == 11 then
+		elseif _dispatchPc == 11 then
 			lua_pushvalue(a0, v27)
 			lua_pushvalue(a0, 4294967294)
 			lua_call(a0, 1, 0)
@@ -500,18 +500,18 @@ function ll_module(a0: ptr): number
 			v29 = (v27 == v2)
 			if v29 then
 				v30 = 0
-				__PC = 12
+				_dispatchPc = 12
 			else
 				v27 = v28
-				__PC = 11
+				_dispatchPc = 11
 			end
-		elseif __PC == 12 then
+		elseif _dispatchPc == 12 then
 			return v30
 		end
 	end
 end
-_functab[352] = ll_module
-mwrite("u32", _mfunctab + 1404, 352)
+_functab[446] = ll_module
+mwrite("u32", _mfunctab + 1404, 446)
 
 -- i32 (ptr)
 function ll_require(a0: ptr): number
@@ -585,8 +585,8 @@ function ll_require(a0: ptr): number
 	end
 	return 1
 end
-_functab[353] = ll_require
-mwrite("u32", _mfunctab + 1408, 353)
+_functab[447] = ll_require
+mwrite("u32", _mfunctab + 1408, 447)
 
 mwrite("u8", _str + 0, 95)
 mwrite("u8", _str + 1, 76)
@@ -608,9 +608,9 @@ mwrite("u8", _str_2 + 4, 97)
 mwrite("u8", _str_2 + 5, 103)
 mwrite("u8", _str_2 + 6, 101)
 mwrite("ptr", pk_funcs + 0, _str_15)
-mwrite("ptr", pk_funcs + 8, 344)
+mwrite("ptr", pk_funcs + 8, 437)
 mwrite("ptr", pk_funcs + 16, _str_16)
-mwrite("ptr", pk_funcs + 24, 345)
+mwrite("ptr", pk_funcs + 24, 438)
 mwrite("u8", _str_3 + 0, 108)
 mwrite("u8", _str_3 + 1, 111)
 mwrite("u8", _str_3 + 2, 97)
@@ -885,9 +885,9 @@ mwrite("u8", _str_14 + 4, 111)
 mwrite("u8", _str_14 + 5, 97)
 mwrite("u8", _str_14 + 6, 100)
 mwrite("ptr", ll_funcs + 0, _str_41)
-mwrite("ptr", ll_funcs + 8, 352)
+mwrite("ptr", ll_funcs + 8, 446)
 mwrite("ptr", ll_funcs + 16, _str_42)
-mwrite("ptr", ll_funcs + 24, 353)
+mwrite("ptr", ll_funcs + 24, 447)
 mwrite("u8", _str_15 + 0, 108)
 mwrite("u8", _str_15 + 1, 111)
 mwrite("u8", _str_15 + 2, 97)

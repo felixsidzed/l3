@@ -64,15 +64,15 @@ function luaopen_debug(a0: ptr): number
 	luaL_register(a0, _str, dblib)
 	return 1
 end
-_functab[186] = luaopen_debug
-mwrite("u32", _mfunctab + 740, 186)
+_functab[247] = luaopen_debug
+mwrite("u32", _mfunctab + 740, 247)
 
 -- i32 (ptr)
 function db_debug(a0: ptr): number
 	local v0: ptr, v1: ptr, v2lo: number, v2hi: number, v3: ptr, v4: ptr, v5: boolean, v6: number, v7: number, v8: ptr, v9: number, v10: number, v11: number, v12: number, v13: boolean, v14: number, v15: boolean, v16lo: number, v16hi: number, v17: number, v18: boolean, v19: number, v20: boolean, v21: ptr, v22: ptr, v23: number, v24: ptr, v25: number, v26: ptr, v27lo: number, v27hi: number, v28: ptr, v29: ptr, v30: boolean
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			_msp += (-_msp) % 16
 			v0 = _msp
 			_msp += 250
@@ -83,11 +83,11 @@ function db_debug(a0: ptr): number
 			v4 = fgets(v0, 250, v3)
 			v5 = (v4 == 0)
 			if v5 then
-				__PC = 6
+				_dispatchPc = 6
 			else
-				__PC = 1
+				_dispatchPc = 1
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			v6 = mread("u32", v0)
 			v7 = bit32.bxor(v6, 1953394531)
 			v8 = (v0 + 4)
@@ -99,35 +99,35 @@ function db_debug(a0: ptr): number
 			v14 = (v13 and 1 or 0)
 			v15 = (v14 == 0)
 			if v15 then
-				__PC = 6
+				_dispatchPc = 6
 			else
-				__PC = 2
+				_dispatchPc = 2
 			end
-		elseif __PC == 2 then
+		elseif _dispatchPc == 2 then
 			v16lo, v16hi = strlen(v0)
 			v17 = luaL_loadbuffer(a0, v0, v16lo, v16hi, _str_16)
 			v18 = (v17 == 0)
 			if v18 then
-				__PC = 3
+				_dispatchPc = 3
 			else
-				__PC = 4
+				_dispatchPc = 4
 			end
-		elseif __PC == 3 then
+		elseif _dispatchPc == 3 then
 			v19 = lua_pcall(a0, 0, 0, 0)
 			v20 = (v19 == 0)
 			if v20 then
-				__PC = 5
+				_dispatchPc = 5
 			else
-				__PC = 4
+				_dispatchPc = 4
 			end
-		elseif __PC == 4 then
+		elseif _dispatchPc == 4 then
 			v21 = lua_tolstring(a0, 4294967295, 0)
 			v22 = mread("ptr", stderr)
 			v23 = fputs(v21, v22)
 			v24 = mread("ptr", stderr)
 			v25 = fputc(10, v24)
-			__PC = 5
-		elseif __PC == 5 then
+			_dispatchPc = 5
+		elseif _dispatchPc == 5 then
 			lua_settop(a0, 0)
 			llvm_lifetime_end_p0(v0)
 			llvm_lifetime_start_p0(v0)
@@ -137,18 +137,18 @@ function db_debug(a0: ptr): number
 			v29 = fgets(v0, 250, v28)
 			v30 = (v29 == 0)
 			if v30 then
-				__PC = 6
+				_dispatchPc = 6
 			else
-				__PC = 1
+				_dispatchPc = 1
 			end
-		elseif __PC == 6 then
+		elseif _dispatchPc == 6 then
 			llvm_lifetime_end_p0(v0)
 			return 0
 		end
 	end
 end
-_functab[187] = db_debug
-mwrite("u32", _mfunctab + 744, 187)
+_functab[248] = db_debug
+mwrite("u32", _mfunctab + 744, 248)
 
 -- i32 (ptr)
 function db_getfenv(a0: ptr): number
@@ -156,8 +156,8 @@ function db_getfenv(a0: ptr): number
 	lua_getfenv(a0, 1)
 	return 1
 end
-_functab[188] = db_getfenv
-mwrite("u32", _mfunctab + 748, 188)
+_functab[249] = db_getfenv
+mwrite("u32", _mfunctab + 748, 249)
 
 -- i32 (ptr)
 function db_gethook(a0: ptr): number
@@ -177,7 +177,7 @@ function db_gethook(a0: ptr): number
 	v5 = lua_gethookmask(v4)
 	v6 = lua_gethook(v4)
 	v7 = (v6 ~= 0)
-	v8 = (v6 ~= 201)
+	v8 = (v6 ~= 265)
 	v9 = (v7 and v8)
 	if v9 then
 		lua_pushlstring(a0, _str_18, 13, 0)
@@ -202,7 +202,7 @@ function db_gethook(a0: ptr): number
 	else
 		v15 = bit32.band((v12 + 1), 4294967295)
 		v16lo, v16hi = v12, 0
-		v17 = (v0 + bit32.arshift(bit32.lshift(v16lo, 32 - 32), 32 - 32))
+		v17 = (v0 + (bit32.bxor(v16lo, 2147483648) - 2147483648))
 		mwrite("u8", v17, 114)
 		v18 = v15
 	end
@@ -213,29 +213,29 @@ function db_gethook(a0: ptr): number
 	else
 		v21 = bit32.band((v18 + 1), 4294967295)
 		v22lo, v22hi = v18, 0
-		v23 = (v0 + bit32.arshift(bit32.lshift(v22lo, 32 - 32), 32 - 32))
+		v23 = (v0 + (bit32.bxor(v22lo, 2147483648) - 2147483648))
 		mwrite("u8", v23, 108)
 		v24 = v21
 	end
 	v25lo, v25hi = v24, 0
-	v26 = (v0 + bit32.arshift(bit32.lshift(v25lo, 32 - 32), 32 - 32))
+	v26 = (v0 + (bit32.bxor(v25lo, 2147483648) - 2147483648))
 	mwrite("u8", v26, 0)
 	lua_pushstring(a0, v0)
 	v27 = lua_gethookcount(v4)
-	v28lo, v28hi = bit32.arshift(bit32.lshift(v27, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v27, 32 - 32), 32 - 32), 31)
+	v28lo, v28hi = v27, bit32.arshift(v27, 31)
 	lua_pushinteger(a0, v28lo, v28hi)
 	llvm_lifetime_end_p0(v0)
 	return 3
 end
-_functab[189] = db_gethook
-mwrite("u32", _mfunctab + 752, 189)
+_functab[250] = db_gethook
+mwrite("u32", _mfunctab + 752, 250)
 
 -- i32 (ptr)
 function db_getinfo(a0: ptr): number
 	local v0: ptr, v1: number, v2: boolean, v3: ptr, v4: number, v5: ptr, v6: number, v7: ptr, v8: number, v9: number, v10: boolean, v11lo: number, v11hi: number, v12: number, v13: number, v14: boolean, v15: number, v16: boolean, v17: ptr, v18: ptr, v19: number, v20: ptr, v21: number, v22: boolean, v23: number, v24: ptr, v25: boolean, v26: ptr, v27: ptr, v28: ptr, v29: ptr, v30: number, v31lo: number, v31hi: number, v32: ptr, v33: number, v34lo: number, v34hi: number, v35: ptr, v36: ptr, v37: ptr, v38: boolean, v39: ptr, v40: number, v41lo: number, v41hi: number, v42: ptr, v43: boolean, v44: ptr, v45: number, v46lo: number, v46hi: number, v47: ptr, v48: boolean, v49: ptr, v50: ptr, v51: ptr, v52: ptr, v53: ptr, v54: boolean, v55: boolean, v56: ptr, v57: boolean, v58: boolean, v59: number
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			_msp += (-_msp) % 8
 			v0 = _msp
 			_msp += 120
@@ -243,78 +243,78 @@ function db_getinfo(a0: ptr): number
 			v1 = lua_type(a0, 1)
 			v2 = (v1 == 8)
 			if v2 then
-				__PC = 1
+				_dispatchPc = 1
 			else
 				v4, v5 = 0, a0
-				__PC = 2
+				_dispatchPc = 2
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			v3 = lua_tothread(a0, 1)
 			v4, v5 = 1, v3
-			__PC = 2
-		elseif __PC == 2 then
+			_dispatchPc = 2
+		elseif _dispatchPc == 2 then
 			v6 = bit32.bor(v4, 2)
 			v7 = luaL_optlstring(a0, v6, _str_24, 0)
 			v8 = bit32.band((v4 + 1), 4294967295)
 			v9 = lua_isnumber(a0, v8)
 			v10 = (v9 == 0)
 			if v10 then
-				__PC = 5
+				_dispatchPc = 5
 			else
-				__PC = 3
+				_dispatchPc = 3
 			end
-		elseif __PC == 3 then
+		elseif _dispatchPc == 3 then
 			v11lo, v11hi = lua_tointeger(a0, v8)
 			v12 = bit32.band(v11lo, 4294967295)
 			v13 = lua_getstack(v5, v12, v0)
 			v14 = (v13 == 0)
 			if v14 then
-				__PC = 4
+				_dispatchPc = 4
 			else
 				v20 = v7
-				__PC = 8
+				_dispatchPc = 8
 			end
-		elseif __PC == 4 then
+		elseif _dispatchPc == 4 then
 			lua_pushnil(a0)
 			v59 = 1
-			__PC = 28
-		elseif __PC == 5 then
+			_dispatchPc = 28
+		elseif _dispatchPc == 5 then
 			v15 = lua_type(a0, v8)
 			v16 = (v15 == 6)
 			if v16 then
-				__PC = 7
+				_dispatchPc = 7
 			else
-				__PC = 6
+				_dispatchPc = 6
 			end
-		elseif __PC == 6 then
+		elseif _dispatchPc == 6 then
 			v19 = luaL_argerror(a0, v8, _str_26)
 			v59 = v19
-			__PC = 28
-		elseif __PC == 7 then
+			_dispatchPc = 28
+		elseif _dispatchPc == 7 then
 			v17 = lua_pushfstring(a0, _str_25, v7)
 			v18 = lua_tolstring(a0, 4294967295, 0)
 			lua_pushvalue(a0, v8)
 			lua_xmove(a0, v5, 1)
 			v20 = v18
-			__PC = 8
-		elseif __PC == 8 then
+			_dispatchPc = 8
+		elseif _dispatchPc == 8 then
 			v21 = lua_getinfo(v5, v20, v0)
 			v22 = (v21 == 0)
 			if v22 then
-				__PC = 27
+				_dispatchPc = 27
 			else
-				__PC = 9
+				_dispatchPc = 9
 			end
-		elseif __PC == 9 then
+		elseif _dispatchPc == 9 then
 			lua_createtable(a0, 0, 2)
 			v24 = strchr(v20, 83)
 			v25 = (v24 == 0)
 			if v25 then
-				__PC = 11
+				_dispatchPc = 11
 			else
-				__PC = 10
+				_dispatchPc = 10
 			end
-		elseif __PC == 10 then
+		elseif _dispatchPc == 10 then
 			v26 = (v0 + 32)
 			v27 = mread("ptr", v26)
 			lua_pushstring(a0, v27)
@@ -324,58 +324,58 @@ function db_getinfo(a0: ptr): number
 			lua_setfield(a0, 4294967294, _str_29)
 			v29 = (v0 + 48)
 			v30 = mread("u32", v29)
-			v31lo, v31hi = bit32.arshift(bit32.lshift(v30, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v30, 32 - 32), 32 - 32), 31)
+			v31lo, v31hi = v30, bit32.arshift(v30, 31)
 			lua_pushinteger(a0, v31lo, v31hi)
 			lua_setfield(a0, 4294967294, _str_30)
 			v32 = (v0 + 52)
 			v33 = mread("u32", v32)
-			v34lo, v34hi = bit32.arshift(bit32.lshift(v33, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v33, 32 - 32), 32 - 32), 31)
+			v34lo, v34hi = v33, bit32.arshift(v33, 31)
 			lua_pushinteger(a0, v34lo, v34hi)
 			lua_setfield(a0, 4294967294, _str_31)
 			v35 = (v0 + 24)
 			v36 = mread("ptr", v35)
 			lua_pushstring(a0, v36)
 			lua_setfield(a0, 4294967294, _str_32)
-			__PC = 11
-		elseif __PC == 11 then
+			_dispatchPc = 11
+		elseif _dispatchPc == 11 then
 			v37 = strchr(v20, 108)
 			v38 = (v37 == 0)
 			if v38 then
-				__PC = 13
+				_dispatchPc = 13
 			else
-				__PC = 12
+				_dispatchPc = 12
 			end
-		elseif __PC == 12 then
+		elseif _dispatchPc == 12 then
 			v39 = (v0 + 40)
 			v40 = mread("u32", v39)
-			v41lo, v41hi = bit32.arshift(bit32.lshift(v40, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v40, 32 - 32), 32 - 32), 31)
+			v41lo, v41hi = v40, bit32.arshift(v40, 31)
 			lua_pushinteger(a0, v41lo, v41hi)
 			lua_setfield(a0, 4294967294, _str_33)
-			__PC = 13
-		elseif __PC == 13 then
+			_dispatchPc = 13
+		elseif _dispatchPc == 13 then
 			v42 = strchr(v20, 117)
 			v43 = (v42 == 0)
 			if v43 then
-				__PC = 15
+				_dispatchPc = 15
 			else
-				__PC = 14
+				_dispatchPc = 14
 			end
-		elseif __PC == 14 then
+		elseif _dispatchPc == 14 then
 			v44 = (v0 + 44)
 			v45 = mread("u32", v44)
-			v46lo, v46hi = bit32.arshift(bit32.lshift(v45, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v45, 32 - 32), 32 - 32), 31)
+			v46lo, v46hi = v45, bit32.arshift(v45, 31)
 			lua_pushinteger(a0, v46lo, v46hi)
 			lua_setfield(a0, 4294967294, _str_34)
-			__PC = 15
-		elseif __PC == 15 then
+			_dispatchPc = 15
+		elseif _dispatchPc == 15 then
 			v47 = strchr(v20, 110)
 			v48 = (v47 == 0)
 			if v48 then
-				__PC = 17
+				_dispatchPc = 17
 			else
-				__PC = 16
+				_dispatchPc = 16
 			end
-		elseif __PC == 16 then
+		elseif _dispatchPc == 16 then
 			v49 = (v0 + 8)
 			v50 = mread("ptr", v49)
 			lua_pushstring(a0, v50)
@@ -384,71 +384,71 @@ function db_getinfo(a0: ptr): number
 			v52 = mread("ptr", v51)
 			lua_pushstring(a0, v52)
 			lua_setfield(a0, 4294967294, _str_36)
-			__PC = 17
-		elseif __PC == 17 then
+			_dispatchPc = 17
+		elseif _dispatchPc == 17 then
 			v53 = strchr(v20, 76)
 			v54 = (v53 == 0)
 			if v54 then
-				__PC = 22
+				_dispatchPc = 22
 			else
-				__PC = 18
+				_dispatchPc = 18
 			end
-		elseif __PC == 18 then
+		elseif _dispatchPc == 18 then
 			v55 = (a0 == v5)
 			if v55 then
-				__PC = 20
+				_dispatchPc = 20
 			else
-				__PC = 19
+				_dispatchPc = 19
 			end
-		elseif __PC == 19 then
+		elseif _dispatchPc == 19 then
 			lua_xmove(v5, a0, 1)
-			__PC = 21
-		elseif __PC == 20 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 20 then
 			lua_pushvalue(a0, 4294967294)
 			lua_remove(a0, 4294967293)
-			__PC = 21
-		elseif __PC == 21 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 21 then
 			lua_setfield(a0, 4294967294, _str_37)
-			__PC = 22
-		elseif __PC == 22 then
+			_dispatchPc = 22
+		elseif _dispatchPc == 22 then
 			v56 = strchr(v20, 102)
 			v57 = (v56 == 0)
 			if v57 then
 				v59 = 1
-				__PC = 28
+				_dispatchPc = 28
 			else
-				__PC = 23
+				_dispatchPc = 23
 			end
-		elseif __PC == 23 then
+		elseif _dispatchPc == 23 then
 			v58 = (a0 == v5)
 			if v58 then
-				__PC = 25
+				_dispatchPc = 25
 			else
-				__PC = 24
+				_dispatchPc = 24
 			end
-		elseif __PC == 24 then
+		elseif _dispatchPc == 24 then
 			lua_xmove(v5, a0, 1)
-			__PC = 26
-		elseif __PC == 25 then
+			_dispatchPc = 26
+		elseif _dispatchPc == 25 then
 			lua_pushvalue(a0, 4294967294)
 			lua_remove(a0, 4294967293)
-			__PC = 26
-		elseif __PC == 26 then
+			_dispatchPc = 26
+		elseif _dispatchPc == 26 then
 			lua_setfield(a0, 4294967294, _str_38)
 			v59 = 1
-			__PC = 28
-		elseif __PC == 27 then
+			_dispatchPc = 28
+		elseif _dispatchPc == 27 then
 			v23 = luaL_argerror(a0, v6, _str_27)
 			v59 = v23
-			__PC = 28
-		elseif __PC == 28 then
+			_dispatchPc = 28
+		elseif _dispatchPc == 28 then
 			llvm_lifetime_end_p0(v0)
 			return v59
 		end
 	end
 end
-_functab[190] = db_getinfo
-mwrite("u32", _mfunctab + 756, 190)
+_functab[251] = db_getinfo
+mwrite("u32", _mfunctab + 756, 251)
 
 -- i32 (ptr)
 function db_getlocal(a0: ptr): number
@@ -492,16 +492,16 @@ function db_getlocal(a0: ptr): number
 	llvm_lifetime_end_p0(v0)
 	return v17
 end
-_functab[191] = db_getlocal
-mwrite("u32", _mfunctab + 760, 191)
+_functab[252] = db_getlocal
+mwrite("u32", _mfunctab + 760, 252)
 
 -- i32 (ptr)
 function db_getregistry(a0: ptr): number
 	lua_pushvalue(a0, 4294957296)
 	return 1
 end
-_functab[192] = db_getregistry
-mwrite("u32", _mfunctab + 764, 192)
+_functab[253] = db_getregistry
+mwrite("u32", _mfunctab + 764, 253)
 
 -- i32 (ptr)
 function db_getmetatable(a0: ptr): number
@@ -514,8 +514,8 @@ function db_getmetatable(a0: ptr): number
 	end
 	return 1
 end
-_functab[193] = db_getmetatable
-mwrite("u32", _mfunctab + 768, 193)
+_functab[254] = db_getmetatable
+mwrite("u32", _mfunctab + 768, 254)
 
 -- i32 (ptr)
 function db_getupvalue(a0: ptr): number
@@ -523,8 +523,8 @@ function db_getupvalue(a0: ptr): number
 	v0 = auxupvalue(a0, 1)
 	return v0
 end
-_functab[194] = db_getupvalue
-mwrite("u32", _mfunctab + 772, 194)
+_functab[255] = db_getupvalue
+mwrite("u32", _mfunctab + 772, 255)
 
 -- i32 (ptr)
 function db_setfenv(a0: ptr): number
@@ -538,8 +538,8 @@ function db_setfenv(a0: ptr): number
 	end
 	return 1
 end
-_functab[195] = db_setfenv
-mwrite("u32", _mfunctab + 776, 195)
+_functab[256] = db_setfenv
+mwrite("u32", _mfunctab + 776, 256)
 
 -- i32 (ptr)
 function db_sethook(a0: ptr): number
@@ -554,7 +554,7 @@ function db_sethook(a0: ptr): number
 	end
 	v5 = bit32.band((v3 + 1), 4294967295)
 	v6 = lua_type(a0, v5)
-	v7 = (bit32.arshift(bit32.lshift(v6, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(1, 32 - 32), 32 - 32))
+	v7 = ((bit32.bxor(v6, 2147483648) - 2147483648) < (bit32.bxor(1, 2147483648) - 2147483648))
 	if v7 then
 		lua_settop(a0, v5)
 		v27, v28, v29 = 0, 0, 0
@@ -576,10 +576,10 @@ function db_sethook(a0: ptr): number
 		v21 = (v20 == 0)
 		v22 = bit32.bor(v19, 4)
 		v23 = (if v21 then v19 else v22)
-		v24 = (bit32.arshift(bit32.lshift(v12, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+		v24 = ((bit32.bxor(v12, 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 		v25 = bit32.bor(v23, 8)
 		v26 = (if v24 then v25 else v23)
-		v27, v28, v29 = 201, v12, v26
+		v27, v28, v29 = 265, v12, v26
 	end
 	gethooktable(a0)
 	lua_pushlightuserdata(a0, v4)
@@ -589,8 +589,8 @@ function db_sethook(a0: ptr): number
 	v30 = lua_sethook(v4, v27, v29, v28)
 	return 0
 end
-_functab[196] = db_sethook
-mwrite("u32", _mfunctab + 780, 196)
+_functab[257] = db_sethook
+mwrite("u32", _mfunctab + 780, 257)
 
 -- i32 (ptr)
 function db_setlocal(a0: ptr): number
@@ -630,8 +630,8 @@ function db_setlocal(a0: ptr): number
 	llvm_lifetime_end_p0(v0)
 	return v17
 end
-_functab[197] = db_setlocal
-mwrite("u32", _mfunctab + 784, 197)
+_functab[258] = db_setlocal
+mwrite("u32", _mfunctab + 784, 258)
 
 -- i32 (ptr)
 function db_setmetatable(a0: ptr): number
@@ -646,8 +646,8 @@ function db_setmetatable(a0: ptr): number
 	lua_pushboolean(a0, v2)
 	return 1
 end
-_functab[198] = db_setmetatable
-mwrite("u32", _mfunctab + 788, 198)
+_functab[259] = db_setmetatable
+mwrite("u32", _mfunctab + 788, 259)
 
 -- i32 (ptr)
 function db_setupvalue(a0: ptr): number
@@ -656,84 +656,84 @@ function db_setupvalue(a0: ptr): number
 	v0 = auxupvalue(a0, 0)
 	return v0
 end
-_functab[199] = db_setupvalue
-mwrite("u32", _mfunctab + 792, 199)
+_functab[260] = db_setupvalue
+mwrite("u32", _mfunctab + 792, 260)
 
 -- i32 (ptr)
 function db_errorfb(a0: ptr): number
 	local v0: ptr, v1: number, v2: boolean, v3: ptr, v4: number, v5: ptr, v6: number, v7: number, v8: boolean, v9lo: number, v9hi: number, v10: number, v11: boolean, v12: number, v13: number, v14: number, v15: boolean, v16: number, v17: number, v18: boolean, v19: number, v20: boolean, v21: ptr, v22: ptr, v23: ptr, v24: ptr, v25: ptr, v26: ptr, v27: boolean, v28: number, v29: number, v30: number, v31: boolean, v32: boolean, v33: number, v34: number, v35: boolean, v36: number, v37: number, v38: number, v39: boolean, v40: number, v41: number, v42: number, v43: boolean, v44: number, v45: ptr, v46: number, v47: boolean, v48: ptr, v49: ptr, v50: number, v51: boolean, v52: ptr, v53: ptr, v54: ptr, v55: number, v56: ptr, v57: number, v58: ptr, v59: number, v60: number, v61: number, v62: boolean, v63: number, v64: number
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			_msp += (-_msp) % 8
 			v0 = _msp
 			_msp += 120
 			v1 = lua_type(a0, 1)
 			v2 = (v1 == 8)
 			if v2 then
-				__PC = 1
+				_dispatchPc = 1
 			else
 				v4, v5 = 0, a0
-				__PC = 2
+				_dispatchPc = 2
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			v3 = lua_tothread(a0, 1)
 			v4, v5 = 1, v3
-			__PC = 2
-		elseif __PC == 2 then
+			_dispatchPc = 2
+		elseif _dispatchPc == 2 then
 			llvm_lifetime_start_p0(v0)
 			v6 = bit32.bor(v4, 2)
 			v7 = lua_isnumber(a0, v6)
 			v8 = (v7 == 0)
 			if v8 then
-				__PC = 4
+				_dispatchPc = 4
 			else
-				__PC = 3
+				_dispatchPc = 3
 			end
-		elseif __PC == 3 then
+		elseif _dispatchPc == 3 then
 			v9lo, v9hi = lua_tointeger(a0, v6)
 			v10 = bit32.band(v9lo, 4294967295)
 			lua_settop(a0, 4294967294)
 			v13 = v10
-			__PC = 5
-		elseif __PC == 4 then
+			_dispatchPc = 5
+		elseif _dispatchPc == 4 then
 			v11 = (a0 == v5)
 			v12 = (v11 and 1 or 0)
 			v13 = v12
-			__PC = 5
-		elseif __PC == 5 then
+			_dispatchPc = 5
+		elseif _dispatchPc == 5 then
 			v14 = lua_gettop(a0)
 			v15 = (v14 == v4)
 			if v15 then
-				__PC = 8
+				_dispatchPc = 8
 			else
-				__PC = 6
+				_dispatchPc = 6
 			end
-		elseif __PC == 6 then
+		elseif _dispatchPc == 6 then
 			v16 = bit32.band((v4 + 1), 4294967295)
 			v17 = lua_isstring(a0, v16)
 			v18 = (v17 == 0)
 			if v18 then
-				__PC = 27
+				_dispatchPc = 27
 			else
-				__PC = 7
+				_dispatchPc = 7
 			end
-		elseif __PC == 7 then
+		elseif _dispatchPc == 7 then
 			lua_pushlstring(a0, _str_17, 1, 0)
-			__PC = 9
-		elseif __PC == 8 then
+			_dispatchPc = 9
+		elseif _dispatchPc == 8 then
 			lua_pushlstring(a0, _str_42, 0, 0)
-			__PC = 9
-		elseif __PC == 9 then
+			_dispatchPc = 9
+		elseif _dispatchPc == 9 then
 			lua_pushlstring(a0, _str_43, 16, 0)
 			v19 = lua_getstack(v5, v13, v0)
 			v20 = (v19 == 0)
 			if v20 then
-				__PC = 26
+				_dispatchPc = 26
 			else
-				__PC = 10
+				_dispatchPc = 10
 			end
-		elseif __PC == 10 then
+		elseif _dispatchPc == 10 then
 			v21 = (v0 + 56)
 			v22 = (v0 + 40)
 			v23 = (v0 + 16)
@@ -741,126 +741,126 @@ function db_errorfb(a0: ptr): number
 			v25 = (v0 + 24)
 			v26 = (v0 + 48)
 			v27, v28 = true, v13
-			__PC = 11
-		elseif __PC == 11 then
+			_dispatchPc = 11
+		elseif _dispatchPc == 11 then
 			v29 = v28
-			__PC = 12
-		elseif __PC == 12 then
+			_dispatchPc = 12
+		elseif _dispatchPc == 12 then
 			v30 = bit32.band((v29 + 1), 4294967295)
-			v31 = (bit32.arshift(bit32.lshift(v29, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(11, 32 - 32), 32 - 32))
+			v31 = ((bit32.bxor(v29, 2147483648) - 2147483648) > (bit32.bxor(11, 2147483648) - 2147483648))
 			v32 = (v31 and v27)
 			if v32 then
-				__PC = 22
+				_dispatchPc = 22
 			else
-				__PC = 13
+				_dispatchPc = 13
 			end
-		elseif __PC == 13 then
+		elseif _dispatchPc == 13 then
 			lua_pushlstring(a0, _str_45, 2, 0)
 			v44 = lua_getinfo(v5, _str_46, v0)
 			v45 = lua_pushfstring(a0, _str_47, v21)
 			v46 = mread("u32", v22)
-			v47 = (bit32.arshift(bit32.lshift(v46, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			v47 = ((bit32.bxor(v46, 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if v47 then
-				__PC = 14
+				_dispatchPc = 14
 			else
-				__PC = 15
+				_dispatchPc = 15
 			end
-		elseif __PC == 14 then
+		elseif _dispatchPc == 14 then
 			v48 = lua_pushfstring(a0, _str_48, v46)
-			__PC = 15
-		elseif __PC == 15 then
+			_dispatchPc = 15
+		elseif _dispatchPc == 15 then
 			v49 = mread("ptr", v23)
 			v50 = mread("u8", v49)
 			v51 = (v50 == 0)
 			if v51 then
-				__PC = 17
+				_dispatchPc = 17
 			else
-				__PC = 16
+				_dispatchPc = 16
 			end
-		elseif __PC == 16 then
+		elseif _dispatchPc == 16 then
 			v52 = mread("ptr", v24)
 			v53 = lua_pushfstring(a0, _str_49, v52)
-			__PC = 21
-		elseif __PC == 17 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 17 then
 			v54 = mread("ptr", v25)
 			v55 = mread("u8", v54)
 			if v55 == 109 then
-				__PC = 19
+				_dispatchPc = 19
 			elseif v55 == 67 or v55 == 116 then
-				__PC = 18
+				_dispatchPc = 18
 			else
-				__PC = 20
+				_dispatchPc = 20
 			end
-		elseif __PC == 18 then
+		elseif _dispatchPc == 18 then
 			lua_pushlstring(a0, _str_51, 2, 0)
-			__PC = 21
-		elseif __PC == 19 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 19 then
 			v56 = lua_pushfstring(a0, _str_50)
-			__PC = 21
-		elseif __PC == 20 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 20 then
 			v57 = mread("u32", v26)
 			v58 = lua_pushfstring(a0, _str_52, v21, v57)
-			__PC = 21
-		elseif __PC == 21 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 21 then
 			v59 = lua_gettop(a0)
 			v60 = bit32.band((v59 - v4), 4294967295)
 			lua_concat(a0, v60)
 			v61 = lua_getstack(v5, v30, v0)
 			v62 = (v61 == 0)
 			if v62 then
-				__PC = 26
+				_dispatchPc = 26
 			else
 				v29 = v30
-				__PC = 12
+				_dispatchPc = 12
 			end
-		elseif __PC == 22 then
+		elseif _dispatchPc == 22 then
 			v33 = bit32.band((v29 + 11), 4294967295)
 			v34 = lua_getstack(v5, v33, v0)
 			v35 = (v34 == 0)
 			if v35 then
 				v41 = v29
-				__PC = 25
+				_dispatchPc = 25
 			else
-				__PC = 23
+				_dispatchPc = 23
 			end
-		elseif __PC == 23 then
+		elseif _dispatchPc == 23 then
 			lua_pushlstring(a0, _str_44, 5, 0)
 			v36 = v30
-			__PC = 24
-		elseif __PC == 24 then
+			_dispatchPc = 24
+		elseif _dispatchPc == 24 then
 			v37 = bit32.band((v36 + 10), 4294967295)
 			v38 = lua_getstack(v5, v37, v0)
 			v39 = (v38 == 0)
 			v40 = bit32.band((v36 + 1), 4294967295)
 			if v39 then
 				v41 = v36
-				__PC = 25
+				_dispatchPc = 25
 			else
 				v36 = v40
-				__PC = 24
+				_dispatchPc = 24
 			end
-		elseif __PC == 25 then
+		elseif _dispatchPc == 25 then
 			v42 = lua_getstack(v5, v41, v0)
 			v43 = (v42 == 0)
 			if v43 then
-				__PC = 26
+				_dispatchPc = 26
 			else
 				v27, v28 = false, v41
-				__PC = 11
+				_dispatchPc = 11
 			end
-		elseif __PC == 26 then
+		elseif _dispatchPc == 26 then
 			v63 = lua_gettop(a0)
 			v64 = bit32.band((v63 - v4), 4294967295)
 			lua_concat(a0, v64)
-			__PC = 27
-		elseif __PC == 27 then
+			_dispatchPc = 27
+		elseif _dispatchPc == 27 then
 			llvm_lifetime_end_p0(v0)
 			return 1
 		end
 	end
 end
-_functab[200] = db_errorfb
-mwrite("u32", _mfunctab + 796, 200)
+_functab[261] = db_errorfb
+mwrite("u32", _mfunctab + 796, 261)
 
 -- void (ptr, ptr)
 function hookf(a0: ptr, a1: ptr): unknown
@@ -873,13 +873,13 @@ function hookf(a0: ptr, a1: ptr): unknown
 	v1 = (v0 == 6)
 	if v1 then
 		v2 = mread("u32", a1)
-		v3lo, v3hi = bit32.arshift(bit32.lshift(v2, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v2, 32 - 32), 32 - 32), 31)
-		v4 = (hookf_hooknames + bit32.arshift(bit32.lshift(v3lo, 32 - 32), 32 - 32) * 8)
+		v3lo, v3hi = v2, bit32.arshift(v2, 31)
+		v4 = (hookf_hooknames + (bit32.bxor(v3lo, 2147483648) - 2147483648) * 8)
 		v5 = mread("ptr", v4)
 		lua_pushstring(a0, v5)
 		v6 = (a1 + 40)
 		v7 = mread("u32", v6)
-		v8 = (bit32.arshift(bit32.lshift(v7, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(4294967295, 32 - 32), 32 - 32))
+		v8 = ((bit32.bxor(v7, 2147483648) - 2147483648) > (bit32.bxor(4294967295, 2147483648) - 2147483648))
 		if v8 then
 			v9lo, v9hi = v7, 0
 			lua_pushinteger(a0, v9lo, v9hi)
@@ -890,8 +890,8 @@ function hookf(a0: ptr, a1: ptr): unknown
 	end
 	return
 end
-_functab[201] = hookf
-mwrite("u32", _mfunctab + 800, 201)
+_functab[265] = hookf
+mwrite("u32", _mfunctab + 800, 265)
 
 -- void (ptr)
 function gethooktable(a0: ptr): unknown
@@ -910,8 +910,8 @@ function gethooktable(a0: ptr): unknown
 	end
 	return
 end
-_functab[202] = gethooktable
-mwrite("u32", _mfunctab + 804, 202)
+_functab[266] = gethooktable
+mwrite("u32", _mfunctab + 804, 266)
 
 -- i32 (ptr, i32)
 function auxupvalue(a0: ptr, a1: number): number
@@ -945,8 +945,8 @@ function auxupvalue(a0: ptr, a1: number): number
 	end
 	return v11
 end
-_functab[203] = auxupvalue
-mwrite("u32", _mfunctab + 808, 203)
+_functab[269] = auxupvalue
+mwrite("u32", _mfunctab + 808, 269)
 
 mwrite("u8", _str + 0, 100)
 mwrite("u8", _str + 1, 101)
@@ -954,33 +954,33 @@ mwrite("u8", _str + 2, 98)
 mwrite("u8", _str + 3, 117)
 mwrite("u8", _str + 4, 103)
 mwrite("ptr", dblib + 0, _str)
-mwrite("ptr", dblib + 8, 187)
+mwrite("ptr", dblib + 8, 248)
 mwrite("ptr", dblib + 16, _str_1)
-mwrite("ptr", dblib + 24, 188)
+mwrite("ptr", dblib + 24, 249)
 mwrite("ptr", dblib + 32, _str_2)
-mwrite("ptr", dblib + 40, 189)
+mwrite("ptr", dblib + 40, 250)
 mwrite("ptr", dblib + 48, _str_3)
-mwrite("ptr", dblib + 56, 190)
+mwrite("ptr", dblib + 56, 251)
 mwrite("ptr", dblib + 64, _str_4)
-mwrite("ptr", dblib + 72, 191)
+mwrite("ptr", dblib + 72, 252)
 mwrite("ptr", dblib + 80, _str_5)
-mwrite("ptr", dblib + 88, 192)
+mwrite("ptr", dblib + 88, 253)
 mwrite("ptr", dblib + 96, _str_6)
-mwrite("ptr", dblib + 104, 193)
+mwrite("ptr", dblib + 104, 254)
 mwrite("ptr", dblib + 112, _str_7)
-mwrite("ptr", dblib + 120, 194)
+mwrite("ptr", dblib + 120, 255)
 mwrite("ptr", dblib + 128, _str_8)
-mwrite("ptr", dblib + 136, 195)
+mwrite("ptr", dblib + 136, 256)
 mwrite("ptr", dblib + 144, _str_9)
-mwrite("ptr", dblib + 152, 196)
+mwrite("ptr", dblib + 152, 257)
 mwrite("ptr", dblib + 160, _str_10)
-mwrite("ptr", dblib + 168, 197)
+mwrite("ptr", dblib + 168, 258)
 mwrite("ptr", dblib + 176, _str_11)
-mwrite("ptr", dblib + 184, 198)
+mwrite("ptr", dblib + 184, 259)
 mwrite("ptr", dblib + 192, _str_12)
-mwrite("ptr", dblib + 200, 199)
+mwrite("ptr", dblib + 200, 260)
 mwrite("ptr", dblib + 208, _str_13)
-mwrite("ptr", dblib + 216, 200)
+mwrite("ptr", dblib + 216, 261)
 mwrite("u8", _str_1 + 0, 103)
 mwrite("u8", _str_1 + 1, 101)
 mwrite("u8", _str_1 + 2, 116)

@@ -5,6 +5,16 @@
 
 #define bbidx(bb) (*bbIndex.find((bb)))
 
+static bool issetjmp(LLVMValueRef insn) {
+	if (LLVMGetInstructionOpcode(insn) != LLVMCall)
+		return false;
+	LLVMValueRef callee = LLVMGetCalledValue(insn);
+	if (!LLVMIsAFunction(callee))
+		return false;
+	const char* name = LLVMGetValueName(callee);
+	return !strcmp(name, "_setjmp") || !strcmp(name, "setjmp") || !strcmp(name, "__sigsetjmp");
+}
+
 bool Lifter::isHeader(LLVMBasicBlockRef bb) {
 	uint32_t idx = bbidx(bb);
 	for (uint32_t i = idx; i < blocks.size; i++) {
@@ -52,7 +62,23 @@ void Lifter::emitBody(LLVMBasicBlockRef bb) {
 	LLVMValueRef insn = LLVMGetFirstInstruction(bb);
 	LLVMValueRef term = LLVMGetBasicBlockTerminator(bb);
 	while (insn && insn != term) {
-		if (LLVMGetInstructionOpcode(insn) != LLVMPHI) {
+		if (issetjmp(insn)) {
+			uint32_t pc = eresumeBump++;
+			const l3::string& buf = liftValue(LLVMGetOperand(insn, 0));
+			const l3::string& res = vname(ssavar(insn));
+			indent();
+			fprintf(out, "_setjmpResume[%u] = function(x) %s = x end\n", pc, res.c());
+			indent();
+			fprintf(out, "_setjmpSave(%s, _setjmpFrame, %u, _msp)\n", buf.c(), pc);
+			indent();
+			fprintf(out, "%s = 0\n", res.c());
+			indent();
+			fprintf(out, "_dispatchPc = %u\n", pc);
+			depth--;
+			indent();
+			fprintf(out, "elseif _dispatchPc == %u then\n", pc);
+			depth++;
+		} else if (LLVMGetInstructionOpcode(insn) != LLVMPHI) {
 			indent();
 			//fprintf(out, "--[[%s ]] ", llstrvalue(insn).c());
 			liftInsn(bb, insn);
@@ -392,7 +418,12 @@ void Lifter::emitCfg(LLVMBasicBlockRef entry) {
 	uint32_t d = depth;
 	out = tmpfile();
 	assert(out);
-	duplicateBlock = false;
+	bool hassetjmp = false;
+	for (uint32_t i = 0; i < blocks.size; i++)
+		for (LLVMValueRef insn = LLVMGetFirstInstruction(blocks[i]); insn; insn = LLVMGetNextInstruction(insn))
+			hassetjmp |= issetjmp(insn);
+	duplicateBlock = hassetjmp;
+	eresumeBump = (uint32_t)blocks.size;
 	emitRegion(entry, nullptr, true);
 
 	FILE* tmp = out;
@@ -410,11 +441,18 @@ void Lifter::emitCfg(LLVMBasicBlockRef entry) {
 	auto jump = [&](LLVMBasicBlockRef from, LLVMBasicBlockRef to) {
 		emitEdge(from, to);
 		indent();
-		fprintf(out, "__PC = %u\n", (uint32_t)bbidx(to));
+		fprintf(out, "_dispatchPc = %u\n", (uint32_t)bbidx(to));
 	};
 
 	indent();
-	fprintf(out, "local __PC = %u\n", (uint32_t)bbidx(entry));
+	fprintf(out, "local _dispatchPc = %u\n", (uint32_t)bbidx(entry));
+	if (hassetjmp) {
+		indent();
+		fputs("local _setjmpFrame, _setjmpResume = _setjmpNewFrame(), {}\n", out);
+		indent();
+		fputs("local function _setjmpRun()\n", out);
+		depth++;
+	}
 	indent();
 	fputs("while true do\n", out);
 	depth++;
@@ -424,7 +462,7 @@ void Lifter::emitCfg(LLVMBasicBlockRef entry) {
 		LLVMValueRef term = LLVMGetBasicBlockTerminator(bb);
 
 		indent();
-		fprintf(out, i ? "elseif __PC == %u then\n" : "if __PC == %u then\n", i);
+		fprintf(out, i ? "elseif _dispatchPc == %u then\n" : "if _dispatchPc == %u then\n", i);
 		depth++;
 		emitBody(bb);
 
@@ -506,4 +544,25 @@ void Lifter::emitCfg(LLVMBasicBlockRef entry) {
 	depth--;
 	indent();
 	fputs("end\n", out);
+
+	if (hassetjmp) {
+		depth--;
+		indent();
+		fputs("end\n", out);
+		indent();
+		// yall see the shoes
+		// u see the money
+		// aughhhh
+		fputs(
+			"while true do "
+			"local r = table.pack(xpcall(_setjmpRun, function(e) if luatype(e) ~= \"string\" or string.find(e, \"setjmp traceback:\\n\") then return e end return `{e}\\nsetjmp traceback:\\n{_backtrace(nil, 2)}` end))\n"
+			"\tif r[1] then return table.unpack(r,2,r.n) end\n"
+			"\tlocal e = r[2]\n"
+			"\tif luatype(e) ~= \"table\" or e.frame ~= _setjmpFrame then error(e,0) end\n"
+			"\t_msp,_dispatchPc = e.sp, e.pc\n"
+			"\t_setjmpResume[e.pc](e.val)\n"
+			"end\n",
+			out
+		);
+	}
 }

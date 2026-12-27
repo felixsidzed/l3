@@ -3,7 +3,7 @@
 
 const PAGESIZE = 4096
 const DEBUGENV = true
-const RTSTACKHIDDEN = false
+const RTSTACKHIDDEN = true
 
 const fs = (require)("@merry/fs")
 const process = (require)("@merry/process")
@@ -118,8 +118,27 @@ local function mreadbounded(va: number, len: number): string
 	return table.concat(parts)
 end
 
+local function traceback(...)
+	local lines = {}
+	for _, v in debug.traceback(...):split("\n") do
+		if (not RTSTACKHIDDEN or not v:find("runtime")) and #v > 0 then
+			table.insert(lines, `    {v}`)
+		end
+	end
+	return table.concat(lines, "\n")
+end
+
 local env: any = {
+	debugprint = print,
 	bit32 = bit32,
+	math = math,
+
+	table = table, -- preciate it
+	_backtrace = traceback,
+	xpcall = xpcall,
+	luatype = type,
+	error = error,
+	string = string,
 
 	mread = mread,
 	mwrite = mwrite,
@@ -158,10 +177,14 @@ end
 mwrite("ptr", pargv, 0)
 env._mbuiltins = pstr
 
-local TOKEN4: {[string]: { [number]: any, me: string }} = {}
 local help = { atexit = {} :: any }
+local TOKEN4: {[string]: { [number]: any, me: string }} = {}
 do
 	function help.readcstr(va: number, len: number?): string
+		if len == 0 then
+			return ""
+		end
+		
 		local parts: {string} = {}
 
 		while len == nil or len > 0 do
@@ -196,14 +219,15 @@ do
 		return p
 	end
 	
-	local function wegroombro(me: string, tokenize: boolean)
+	local function ewrap(me: string, tokenize: boolean)
 		local ud = newproxy(true)
 		local mt = getmetatable(ud)
 		if tokenize then
 			mt.__call = function(self, ...)
-				local tok = ('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'):gsub('[xy]', function(c)
-					return ('%x'):format(c == 'x' and math.random(0, 15) or math.random(8, 11))
-				end)
+				-- local tok = ('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'):gsub('[xy]', function(c)
+				-- 	return ('%x'):format(c == 'x' and math.random(0, 15) or math.random(8, 11))
+				-- end)
+				local tok = newproxy(false)
 				TOKEN4[tok] = { me = me, ... }
 				return tok
 			end
@@ -215,26 +239,27 @@ do
 		return ud
 	end
 
-	help.eexit = wegroombro("E:EXIT", true)
-	help.etrap = wegroombro("E:TRAP", false)
-	help.elongjmp = wegroombro("E:LONGJMP", true)
-	help.edebugtrap = wegroombro("E:DEBUGTRAP", false)
+	help.eexit = ewrap("E:EXIT", true)
+	help.etrap = ewrap("E:TRAP", false)
+	help.elongjmp = ewrap("E:LONGJMP", true)
+	help.edebugtrap = ewrap("E:DEBUGTRAP", false)
 end
 
 for _, f in stdlib do f(env, help) end
 
+local rawenv = {} -- raw honeyyyy -rpimal
 if DEBUGENV then
 	local oenv = env
-	env = setmetatable({}, { __index = function(t,k)
+	env = setmetatable(rawenv, { __index = function(t,k)
 		local v = oenv[k]
 		if not v then
 			--							BOTSWANNA ANTI DEBUG.INFO WAFFEN
-			print(`!! env['{k}'] is nil @ {debug.traceback():split("\n")[2]}`)
+			print(`!! undefined reference '{k}' @ {debug.traceback():split("\n")[2]}`)
 		end
 		return v
 	end })
 else
-	env = setmetatable({}, { __index = env })
+	env = setmetatable(rawenv, { __index = env })
 end
 
 local OUTDIR = process.args[1]
@@ -248,14 +273,18 @@ end
 local entryp
 local entryPoints = {"main", "_start", "WinMain", "wmain"}
 for _, v in entryPoints do
-	entryp = env[v]
+	entryp = rawenv[v]
 	if entryp then
 		break
 	end
 end
 
+if not entryp then
+	error(`no entry point ({table.concat(entryPoints, "/")})`)
+end
+
 local _, result = xpcall(entryp, function(err: string)
-	local err2 = err:split(" ")
+	local err2 = err:split("\n")[1]:split(" ")
 	local untok = TOKEN4[err2[#err2]]
 	if untok then
 		if untok.me == "E:EXIT" then
@@ -264,14 +293,7 @@ local _, result = xpcall(entryp, function(err: string)
 	end
 
 	for _, f in help.atexit do f() end
-	local lines = {}
-	for i, v in debug.traceback(nil, 2):split("\n") do
-		if (not RTSTACKHIDDEN or not v:find("runtime")) and #v > 0 then
-			table.insert(lines, `    {v}`)
-		end
-	end
-	table.remove(lines)
-	print(`\27[31m{err}\n\27[90m[\27[34mStack Begin\27[90m]\n\27[0m{table.concat(lines, "\n")}\n\27[90m[\27[34mStack End\27[90m]`)
+	print(`\27[31m{err}\n\27[90m[\27[34mStack Begin\27[90m]\n\27[0m{traceback(nil, 3)}\n\27[90m[\27[34mStack End\27[90m]`)
 	return nil
 end, argc, argv)
 for _, f in help.atexit do f() end

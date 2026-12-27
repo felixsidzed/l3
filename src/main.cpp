@@ -63,7 +63,7 @@ int main(int argc, char** argv) {
 		lifter.out = nullptr;
 		fclose(out);
 
-		lifter.funcIds.clear();
+		//lifter.funcIds.clear();
 		lifter.insnResult.clear();
 
 		lifter.loops.clear();

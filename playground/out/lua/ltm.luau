@@ -39,19 +39,19 @@ function luaT_init(a0: ptr): unknown
 	v0 = (a0 + 32)
 	v1lo, v1hi = 0, 0
 	while true do
-		v2 = (luaT_init_luaT_eventname + bit32.arshift(bit32.lshift(v1lo, 32 - 32), 32 - 32) * 8)
+		v2 = (luaT_init_luaT_eventname + (bit32.bxor(v1lo, 2147483648) - 2147483648) * 8)
 		v3 = mread("ptr", v2)
 		v4lo, v4hi = strlen(v3)
 		v5 = luaS_newlstr(a0, v3, v4lo, v4hi)
 		v6 = mread("ptr", v0)
 		v7 = (v6 + 296)
-		v8 = (v7 + bit32.arshift(bit32.lshift(v1lo, 32 - 32), 32 - 32) * 8)
+		v8 = (v7 + (bit32.bxor(v1lo, 2147483648) - 2147483648) * 8)
 		mwrite("ptr", v8, v5)
 		v9 = (v5 + 9)
 		v10 = mread("u8", v9)
 		v11 = bit32.bor(v10, 32)
 		mwrite("u8", v9, v11)
-		v12lo, v12hi = bit32.band(v1lo + 1, 0xFFFFFFFF), bit32.band(v1hi + 0 + (v1lo + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+		v12lo, v12hi = bit32.band(v1lo + 1, 0xFFFFFFFF), bit32.band(v1hi + 0 + (v1lo + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 		v13 = (v12lo == 17 and v12hi == 0)
 		if v13 then
 			break
@@ -60,8 +60,8 @@ function luaT_init(a0: ptr): unknown
 	end
 	return
 end
-_functab[466] = luaT_init
-mwrite("u32", _mfunctab + 1860, 466)
+_functab[507] = luaT_init
+mwrite("u32", _mfunctab + 1860, 507)
 
 -- ptr (ptr, i32, ptr)
 function luaT_gettm(a0: ptr, a1: number, a2: ptr): ptr
@@ -83,8 +83,8 @@ function luaT_gettm(a0: ptr, a1: number, a2: ptr): ptr
 	end
 	return v9
 end
-_functab[467] = luaT_gettm
-mwrite("u32", _mfunctab + 1864, 467)
+_functab[319] = luaT_gettm
+mwrite("u32", _mfunctab + 1864, 319)
 
 -- ptr (ptr, ptr, i32)
 function luaT_gettmbyobj(a0: ptr, a1: ptr, a2: number): ptr
@@ -103,8 +103,8 @@ function luaT_gettmbyobj(a0: ptr, a1: ptr, a2: number): ptr
 		v6 = (a0 + 32)
 		v7 = mread("ptr", v6)
 		v8 = (v7 + 224)
-		v9lo, v9hi = bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32), 31)
-		v10 = (v8 + bit32.arshift(bit32.lshift(v9lo, 32 - 32), 32 - 32) * 8)
+		v9lo, v9hi = v1, bit32.arshift(v1, 31)
+		v10 = (v8 + (bit32.bxor(v9lo, 2147483648) - 2147483648) * 8)
 		v11 = v10
 	end
 	v12 = mread("ptr", v11)
@@ -116,15 +116,15 @@ function luaT_gettmbyobj(a0: ptr, a1: ptr, a2: number): ptr
 		v15 = mread("ptr", v14)
 		v16 = (v15 + 296)
 		v17lo, v17hi = a2, 0
-		v18 = (v16 + bit32.arshift(bit32.lshift(v17lo, 32 - 32), 32 - 32) * 8)
+		v18 = (v16 + (bit32.bxor(v17lo, 2147483648) - 2147483648) * 8)
 		v19 = mread("ptr", v18)
 		v20 = luaH_getstr(v12, v19)
 		v21 = v20
 	end
 	return v21
 end
-_functab[468] = luaT_gettmbyobj
-mwrite("u32", _mfunctab + 1868, 468)
+_functab[302] = luaT_gettmbyobj
+mwrite("u32", _mfunctab + 1868, 302)
 
 mwrite("u8", _str + 0, 110)
 mwrite("u8", _str + 1, 105)

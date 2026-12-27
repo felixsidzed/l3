@@ -46,9 +46,21 @@ static inline l3::string wrap(uint32_t bits, const l3::string& e) {
 }
 
 static inline l3::string sext(uint32_t bits, const l3::string& e) {
+	if (bits >= 32)
+		return e;
+	return "bit32.arshift(bit32.lshift(" + e + ", " + num(32 - bits) + "), " + num(32 - bits) + ")";
+}
+
+static inline l3::string sint(uint32_t bits, const l3::string& e) {
 	if (bits >= 64)
 		return e;
-	return "bit32.arshift(bit32.lshift(" + e + ", 32 - " + num(bits) + "), 32 - " + num(bits) + ")";
+	const uint64_t sign = 1ull << (bits - 1);
+	const l3::string& in = bits < 32 ? "bit32.band(" + e + ", " + mask(bits) + ")" : e;
+	return "(bit32.bxor(" + in + ", " + num(sign) + ") - " + num(sign) + ")";
+}
+
+static inline l3::string mul32(const l3::string& a, const l3::string& b) {
+	return "((" + a + " * bit32.rshift(" + b + ", 16)) % 65536 * 65536 + " + a + " * bit32.band(" + b + ", 65535))";
 }
 
 static void halves(const l3::string& e, l3::string& lo, l3::string& hi) {
@@ -93,11 +105,11 @@ static l3::string intbin(LLVMOpcode op, uint32_t bits, const l3::string& a, cons
 	switch (op) {
 	case LLVMAdd: return wrap(bits, "(" + a + " + " + b + ")");
 	case LLVMSub: return wrap(bits, "(" + a + " - " + b + ")");
-	case LLVMMul: return wrap(bits, "(" + a + " * " + b + ")");
+	case LLVMMul: return wrap(bits, mul32(a, b));
 	case LLVMUDiv: return "(" + a + " // " + b + ")";
-	case LLVMSDiv: return "bit32.band(math.modf(" + sext(bits, a) + " / " + sext(bits, b) + "), " + std::to_string((1ULL << bits) - 1) + ")";
+	case LLVMSDiv: return "bit32.band(math.modf(" + sint(bits, a) + " / " + sint(bits, b) + "), " + mask(bits) + ")";
 	case LLVMURem: return "(" + a + " % " + b + ")";
-	case LLVMSRem: return wrap(bits, "math.fmod(" + sext(bits, a) + ", " + sext(bits, b) + ")");
+	case LLVMSRem: return wrap(bits, "math.fmod(" + sint(bits, a) + ", " + sint(bits, b) + ")");
 	case LLVMShl: return wrap(bits, "bit32.lshift(" + a + ", " + b + ")");
 	case LLVMLShr: return "bit32.rshift(" + a + ", " + b + ")";
 	case LLVMAShr: return wrap(bits, "bit32.arshift(" + sext(bits, a) + ", " + b + ")");
@@ -115,7 +127,7 @@ static l3::string intbin64(LLVMOpcode op, const l3::string& a, const l3::string&
 
 	switch (op) {
 	case LLVMAdd:
-		return "bit32.band("+al+" + "+bl+", 0xFFFFFFFF), bit32.band("+ah+" + "+bh+" + ("+al+" + "+bl+" >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)";
+		return "bit32.band("+al+" + "+bl+", 0xFFFFFFFF), bit32.band("+ah+" + "+bh+" + ("+al+" + "+bl+" >= 0x100000000 and 1 or 0), 0xFFFFFFFF)";
 	case LLVMSub:
 		return "bit32.band("+al+ " - "+bl+", 0xFFFFFFFF), bit32.band("+ah+ " - "+bh+ " - ("+al+ " < "+bl+ " and 1 or 0), 0xFFFFFFFF)";
 	case LLVMAnd:
@@ -162,7 +174,7 @@ static l3::string icmp(LLVMIntPredicate pred, uint32_t bits, const l3::string& a
 	}
 
 	if (sign)
-		return "(" + sext(bits, a) + " " + rel + " " + sext(bits, b) + ")";
+		return "(" + sint(bits, a) + " " + rel + " " + sint(bits, b) + ")";
 
 	return "(" + a + " " + rel + " " + b + ")";
 }
@@ -231,6 +243,36 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 	if (isi64(from))
 		halves(v, lo, hi);
 
+	if (op == LLVMBitCast) {
+		LLVMTypeKind fk = LLVMGetTypeKind(from);
+		LLVMTypeKind tk = LLVMGetTypeKind(to);
+
+		if (fk == LLVMVectorTypeKind && intbits(LLVMGetElementType(from)) == 1 && db && db <= 32 && LLVMGetVectorSize(from) == db) {
+			l3::string r = "(";
+			for (uint32_t i = 0; i < db; i++) {
+				if (i) r += " + ";
+				r += "(" + v + "[" + num(i + 1) + "] and " + num(1ull << i) + " or 0)";
+			}
+			return r + ")";
+		} else if (tk == LLVMVectorTypeKind && intbits(LLVMGetElementType(to)) == 1 && sb && sb <= 32 && LLVMGetVectorSize(to) == sb) {
+			l3::string r = "{";
+			for (uint32_t i = 0; i < sb; i++) {
+				if (i) r += ", ";
+				r += "bit32.band(" + v + ", " + num(1ull << i) + ") ~= 0";
+			}
+			return r + "}";
+		} else if (fk == LLVMVectorTypeKind || tk == LLVMVectorTypeKind)
+			return "";
+		else if (fk == LLVMDoubleTypeKind && db == 64)
+			return "string.unpack(\"<I4I4\", string.pack(\"<d\", " + v + "))";
+		else if (sb == 64 && tk == LLVMDoubleTypeKind)
+			return "string.unpack(\"<d\", string.pack(\"<I4I4\", " + lo + ", " + hi + "))";
+		else if (fk == LLVMFloatTypeKind && db == 32)
+			return "string.unpack(\"<I4\", string.pack(\"<f\", " + v + "))";
+		else if (sb == 32 && tk == LLVMFloatTypeKind)
+			return "string.unpack(\"<f\", string.pack(\"<I4\", " + v + "))";
+	}
+
 	switch (op) {
 	case LLVMTrunc:
 		if (!sb || !db)
@@ -279,7 +321,7 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 			return "";
 		if (db == 64)
 			return (op == LLVMFPToUI ? "_i64_fptoui(" : "_i64_fptosi(") + v + ")";
-		return wrap(db, "_trunc(" + v + ")");
+		return wrap(db, "bit32.band(" + v + ")");
 
 	case LLVMSIToFP:
 		if (!sb)
@@ -288,7 +330,7 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 			return "(" + v + " and -1 or 0)";
 		if (sb == 64)
 			return "((" + hi + " - (" + hi + " >= 0x80000000 and 0x100000000 or 0)) * 0x100000000 + " + lo + ")";
-		return sext(sb, v);
+		return sint(sb, v);
 
 	case LLVMUIToFP:
 		if (!sb)
@@ -314,7 +356,6 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 	case LLVMBitCast:
 	case LLVMAddrSpaceCast:
 	case LLVMFreeze:
-		// TODO: int64 <-> float bitcasts need real reinterpretation
 		if ((sb == 64) != (db == 64))
 			return "";
 		return v;
@@ -327,11 +368,108 @@ static l3::string cast(LLVMOpcode op, LLVMTypeRef from, LLVMTypeRef to, const l3
 #define operand(i) (liftValue(LLVMGetOperand(insn, i)))
 #define resultingInsn(fmt, ...) fprintf(out, "%s = " fmt, vname(ssavar(insn)).c(), __VA_ARGS__)
 #define resultingInsn64(fmt, ...) do { uint32_t id_ = ssavar(insn); fprintf(out, "%s, %s = " fmt, vname(id_, 0).c(), vname(id_, 1).c(), __VA_ARGS__); } while (false)
-void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
+void Lifter::liftInsn(LLVMBasicBlockRef bb, LLVMValueRef insn) {
 	LLVMOpcode op = LLVMGetInstructionOpcode(insn);
 	LLVMTypeRef ty = LLVMTypeOf(insn);
 
 	l3::string expr;
+
+	if (LLVMGetTypeKind(ty) == LLVMVectorTypeKind) {
+		bool binary = false, unary = false;
+
+		switch (op) {
+		case LLVMAdd: case LLVMSub: case LLVMMul:
+		case LLVMUDiv: case LLVMSDiv: case LLVMURem: case LLVMSRem:
+		case LLVMShl: case LLVMLShr: case LLVMAShr:
+		case LLVMAnd: case LLVMOr: case LLVMXor:
+		case LLVMFAdd: case LLVMFSub: case LLVMFMul: case LLVMFDiv: case LLVMFRem:
+		case LLVMICmp: case LLVMFCmp:
+			binary = true;
+			break;
+		case LLVMTrunc: case LLVMZExt: case LLVMSExt:
+		case LLVMFPToUI: case LLVMFPToSI: case LLVMUIToFP: case LLVMSIToFP:
+		case LLVMFPTrunc: case LLVMFPExt: case LLVMPtrToInt: case LLVMIntToPtr:
+		case LLVMBitCast: case LLVMAddrSpaceCast: case LLVMFreeze: case LLVMFNeg: {
+			LLVMTypeRef from = LLVMTypeOf(LLVMGetOperand(insn, 0));
+			unary = LLVMGetTypeKind(from) == LLVMVectorTypeKind && LLVMGetVectorSize(from) == LLVMGetVectorSize(ty);
+		} break;
+		default:
+			break;
+		}
+
+		if (binary || unary || op == LLVMSelect || op == LLVMShuffleVector) {
+			uint32_t n = LLVMGetVectorSize(ty);
+			LLVMTypeRef et = LLVMGetElementType(ty);
+
+			LLVMValueRef a = LLVMGetOperand(insn, 0);
+			LLVMTypeRef at = LLVMTypeOf(a);
+			bool avec = LLVMGetTypeKind(at) == LLVMVectorTypeKind;
+			LLVMTypeRef st = avec ? LLVMGetElementType(at) : at;
+
+			bool ok = !isi64(et) && !isi64(st);
+			l3::string table = "{";
+
+			// bat simpson im sorry
+			auto lane = [&](LLVMValueRef v, uint32_t i) -> l3::string {
+				if (LLVMIsConstant(v))
+					if (LLVMValueRef e = LLVMGetAggregateElement(v, i))
+						return liftValue(e);
+				return liftValue(v) + "[" + num(i + 1) + "]";
+			};
+
+			for (uint32_t i = 0; ok && i < n; i++) {
+				l3::string e;
+
+				if (op == LLVMShuffleVector) {
+					int m = LLVMGetMaskValue(insn, i);
+					uint32_t width = LLVMGetVectorSize(at);
+
+					if (m == LLVMGetUndefMaskElem())
+						e = "nil";
+					else if ((uint32_t)m < width)
+						e = lane(a, m);
+					else
+						e = lane(LLVMGetOperand(insn, 1), m - width);
+				} else if (op == LLVMSelect) {
+					const l3::string& c = avec ? lane(a, i) : liftValue(a);
+					e = "(if " + c + " then " + lane(LLVMGetOperand(insn, 1), i) + " else " + lane(LLVMGetOperand(insn, 2), i) + ")";
+				} else if (unary) {
+					if (op == LLVMFNeg)
+						e = "(-" + lane(a, i) + ")";
+					else
+						e = cast(op, st, et, lane(a, i));
+				} else {
+					const l3::string& x = lane(a, i);
+					const l3::string& y = lane(LLVMGetOperand(insn, 1), i);
+
+					switch (op) {
+					case LLVMICmp: e = icmp(LLVMGetICmpPredicate(insn), intbits(st), x, y); break;
+					case LLVMFCmp: e = fcmp(LLVMGetFCmpPredicate(insn), x, y); break;
+					case LLVMFAdd: e = "(" + x + " + " + y + ")"; break;
+					case LLVMFSub: e = "(" + x + " - " + y + ")"; break;
+					case LLVMFMul: e = "(" + x + " * " + y + ")"; break;
+					case LLVMFDiv: e = "(" + x + " / " + y + ")"; break;
+					case LLVMFRem: e = "math.fmod(" + x + ", " + y + ")"; break;
+					default: e = intbin(op, intbits(et), x, y); break;
+					}
+				}
+
+				if (e.empty())
+					ok = false;
+
+				if (i) table += ", ";
+				table += e;
+			}
+
+			if (ok) {
+				table += "}";
+				resultingInsn("%s", table.c());
+			} else
+				fprintf(out, "-- %s", llstrvalue(insn).c());
+			return;
+		}
+	}
+
 	switch (op) {
 	case LLVMRet: {
 		if (LLVMGetNumOperands(insn)) {
@@ -425,7 +563,7 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 				ib = 32;
 			}
 
-			dyn += " + " + sext(ib, iv);
+			dyn += " + " + sint(ib, iv);
 			if (size != 1)
 				dyn += " * " + num(size);
 		}
@@ -528,13 +666,16 @@ void Lifter::liftInsn(LLVMBasicBlockRef, LLVMValueRef insn) {
 			size_t length = 0;
 			const l3::string& name = lname(LLVMGetValueName2(callee, &length));
 
-			if (length >= 5 && !memcmp(name, "llvm.", 5)) { // TODO: intrinsics
-				if (isi64(ty)) {
-					resultingInsn64("0, 0 -- %s", name.c());
-				} else if (!isvoid) {
-					resultingInsn("nil -- %s", name.c());
-				} else
-					fprintf(out, "-- %s", name.c());
+			if (name == "llvm_va_start_p0") {
+				LLVMValueRef func = LLVMGetBasicBlockParent(bb);
+				uint32_t ngp = 0;
+				for (LLVMValueRef p = LLVMGetFirstParam(func); p; p = LLVMGetNextParam(p)) {
+					LLVMTypeKind kind = LLVMGetTypeKind(LLVMTypeOf(p));
+					if (kind == LLVMIntegerTypeKind || kind == LLVMPointerTypeKind)
+						ngp++;
+				}
+
+				fprintf(out, "llvm_va_start_p0(%s, _msp, %u, ...)", args.c(), ngp);
 				return;
 			}
 

@@ -8,11 +8,12 @@ type Block = {
 	size: number,
 }
 
-return function(env: {[string]: any}, help: any)
-	local ALIGN = 16
-	local HEAP_END = env._mstack
+const ALIGNMENT = 16
 
-	local brk: ptr = (env._mheap + ALIGN - 1) // ALIGN * ALIGN
+return function(env: {[string]: any}, help: any)
+	local heapend = env._mstack
+
+	local brk: ptr = (env._mheap + ALIGNMENT - 1) // ALIGNMENT * ALIGNMENT
 	local sizes: {[ptr]: number} = {}
 	local free: {Block} = {}
 
@@ -78,8 +79,8 @@ return function(env: {[string]: any}, help: any)
 	end
 
 	local function allocate(size: number, alignment: number): ptr
-		local rounded = math.max(ALIGN, (size + ALIGN - 1) // ALIGN * ALIGN)
-		alignment = math.max(alignment, ALIGN)
+		local rounded = math.max(ALIGNMENT, (size + ALIGNMENT - 1) // ALIGNMENT * ALIGNMENT)
+		alignment = math.max(alignment, ALIGNMENT)
 
 		for i, block in free do
 			local addr = (block.addr + alignment - 1) // alignment * alignment
@@ -91,7 +92,7 @@ return function(env: {[string]: any}, help: any)
 		end
 
 		local addr = (brk + alignment - 1) // alignment * alignment
-		if addr + rounded > HEAP_END then
+		if addr + rounded > heapend then
 			env.set_errno(12) -- ENOMEM
 			return 0
 		end
@@ -107,7 +108,7 @@ return function(env: {[string]: any}, help: any)
 	end
 
 	function env.malloc(size: number): ptr
-		return allocate(size, ALIGN)
+		return allocate(size, ALIGNMENT)
 	end
 
 	function env.calloc(count: number, size: number): ptr
@@ -117,7 +118,7 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		local addr = allocate(total, ALIGN)
+		local addr = allocate(total, ALIGNMENT)
 		if addr ~= 0 then
 			help.fill(addr, 0, sizes[addr])
 		end
@@ -132,7 +133,8 @@ return function(env: {[string]: any}, help: any)
 
 		local size = sizes[addr]
 		if size == nil then
-			error(`free(): invalid pointer {addr}`)
+			env.raise(11) -- SIGSEGV
+			return
 		end
 
 		sizes[addr] = nil
@@ -141,12 +143,13 @@ return function(env: {[string]: any}, help: any)
 
 	function env.realloc(addr: ptr, size: number): ptr
 		if addr == 0 then
-			return allocate(size, ALIGN)
+			return allocate(size, ALIGNMENT)
 		end
 
 		local old = sizes[addr]
 		if old == nil then
-			error(`realloc(): invalid pointer {addr}`)
+			env.raise(11) -- SIGSEGV
+			return 0;
 		end
 
 		if size == 0 then
@@ -154,18 +157,18 @@ return function(env: {[string]: any}, help: any)
 			return 0
 		end
 
-		local rounded = math.max(ALIGN, (size + ALIGN - 1) // ALIGN * ALIGN)
+		local rounded = math.max(ALIGNMENT, (size + ALIGNMENT - 1) // ALIGNMENT * ALIGNMENT)
 		if rounded <= old then
 			return addr
 		end
 
-		if addr + old == brk and addr + rounded <= HEAP_END then
+		if addr + old == brk and addr + rounded <= heapend then
 			brk = addr + rounded
 			sizes[addr] = rounded
 			return addr
 		end
 
-		local new = allocate(size, ALIGN)
+		local new = allocate(size, ALIGNMENT)
 		if new == 0 then
 			return 0
 		end
@@ -205,7 +208,6 @@ return function(env: {[string]: any}, help: any)
 
 		return dest
 	end
-
 	env.memmove = env.memcpy
 
 	function env.memset(dest: ptr, value: number, len: number): ptr
@@ -237,6 +239,7 @@ return function(env: {[string]: any}, help: any)
 
 		return 0
 	end
+	env.bcmp = env.memcmp
 
 	function env.memchr(s: ptr, char: number, len: number): ptr
 		if len <= 0 then

@@ -69,22 +69,38 @@ return function(env: {[string]: any}, help: any)
 		env.mwrite("u32", perrno, value)
 	end
 
-	function env.strerror(code: ErrorCode): string
+	local function message(code: ErrorCode): string
 		return errors[code] or "Unknown error"
 	end
 
-	function env.strerror_r(code: ErrorCode, buffer: number, size: number): number
-		local message = env.strerror(code)
-		local written = message:sub(1, math.max(0, size - 1))
-
-		if size > 0 then
-			env.mwrite("string", buffer, written .. "\0")
+	local cache: {[string]: ptr} = {}
+	function env.strerror(code: ErrorCode): ptr
+		local text = message(code)
+		local addr = cache[text]
+		if addr == nil then
+			addr = env.malloc(#text + 1) :: number
+			if addr ~= 0 then
+				env.mwrite("raw", addr, text .. "\0")
+				cache[text] = addr
+			end
 		end
 
-		return if #message >= size then 34 else 0
+		return addr
+	end
+
+	function env.strerror_r(code: ErrorCode, buffer: number, size: number): number
+		local text = message(code)
+		local written = text:sub(1, math.max(0, size - 1))
+
+		if size > 0 then
+			env.mwrite("raw", buffer, written .. "\0")
+		end
+
+		return if #text >= size then 34 else 0
 	end
 
 	function env.perror(prefix: number)
-		print(`{help.readcstr(prefix)}: {env.strerror(env.errno())}`)
+		local head = if prefix == 0 then "" else help.readcstr(prefix)
+		print((if head == "" then "" else head .. ": ") .. message(env.errno()))
 	end
 end

@@ -25,15 +25,15 @@ function luaopen_table(a0: ptr): number
 	luaL_register(a0, _str, tab_funcs)
 	return 1
 end
-_functab[454] = luaopen_table
-mwrite("u32", _mfunctab + 1812, 454)
+_functab[334] = luaopen_table
+mwrite("u32", _mfunctab + 1812, 334)
 
 -- i32 (ptr)
 function tconcat(a0: ptr): number
 	local v0: ptr, v1: ptr, v2: ptr, v3lo: number, v3hi: number, v4: number, v5: number, v6: boolean, v7lo: number, v7hi: number, v8lo: number, v8hi: number, v9lo: number, v9hi: number, v10: number, v11: boolean, v12: number, v13: number, v14: boolean, v15: number, v16: ptr, v17: number, v18lo: number, v18hi: number, v19: number, v20: boolean, v21: boolean, v22: number, v23: boolean, v24: number, v25: ptr, v26: number
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			_msp += (-_msp) % 8
 			v0 = _msp
 			_msp += 8216
@@ -47,81 +47,81 @@ function tconcat(a0: ptr): number
 			v3lo, v3hi = luaL_optinteger(a0, 3, 1, 0)
 			v4 = bit32.band(v3lo, 4294967295)
 			v5 = lua_type(a0, 4)
-			v6 = (bit32.arshift(bit32.lshift(v5, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(1, 32 - 32), 32 - 32))
+			v6 = ((bit32.bxor(v5, 2147483648) - 2147483648) < (bit32.bxor(1, 2147483648) - 2147483648))
 			if v6 then
-				__PC = 2
+				_dispatchPc = 2
 			else
-				__PC = 1
+				_dispatchPc = 1
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			v8lo, v8hi = luaL_checkinteger(a0, 4)
 			v9lo, v9hi = v8lo, v8hi
-			__PC = 3
-		elseif __PC == 2 then
+			_dispatchPc = 3
+		elseif _dispatchPc == 2 then
 			v7lo, v7hi = lua_objlen(a0, 1)
 			v9lo, v9hi = v7lo, v7hi
-			__PC = 3
-		elseif __PC == 3 then
+			_dispatchPc = 3
+		elseif _dispatchPc == 3 then
 			v10 = bit32.band(v9lo, 4294967295)
 			luaL_buffinit(a0, v0)
-			v11 = (bit32.arshift(bit32.lshift(v4, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(v10, 32 - 32), 32 - 32))
+			v11 = ((bit32.bxor(v4, 2147483648) - 2147483648) < (bit32.bxor(v10, 2147483648) - 2147483648))
 			if v11 then
 				v12 = v4
-				__PC = 5
+				_dispatchPc = 5
 			else
-				__PC = 4
+				_dispatchPc = 4
 			end
-		elseif __PC == 4 then
+		elseif _dispatchPc == 4 then
 			v21 = (v4 == v10)
 			if v21 then
-				__PC = 8
+				_dispatchPc = 8
 			else
-				__PC = 11
+				_dispatchPc = 11
 			end
-		elseif __PC == 5 then
+		elseif _dispatchPc == 5 then
 			lua_rawgeti(a0, 1, v12)
 			v13 = lua_isstring(a0, 4294967295)
 			v14 = (v13 == 0)
 			if v14 then
-				__PC = 6
+				_dispatchPc = 6
 			else
-				__PC = 7
+				_dispatchPc = 7
 			end
-		elseif __PC == 6 then
+		elseif _dispatchPc == 6 then
 			v15 = lua_type(a0, 4294967295)
 			v16 = lua_typename(a0, v15)
 			v17 = luaL_error(a0, _str_11, v16, v12)
-			__PC = 7
-		elseif __PC == 7 then
+			_dispatchPc = 7
+		elseif _dispatchPc == 7 then
 			luaL_addvalue(v0)
 			v18lo, v18hi = mread("u32", v1), mread("u32", (v1 + 4))
 			luaL_addlstring(v0, v2, v18lo, v18hi)
 			v19 = bit32.band((v12 + 1), 4294967295)
 			v20 = (v19 == v10)
 			if v20 then
-				__PC = 8
+				_dispatchPc = 8
 			else
 				v12 = v19
-				__PC = 5
+				_dispatchPc = 5
 			end
-		elseif __PC == 8 then
+		elseif _dispatchPc == 8 then
 			lua_rawgeti(a0, 1, v10)
 			v22 = lua_isstring(a0, 4294967295)
 			v23 = (v22 == 0)
 			if v23 then
-				__PC = 9
+				_dispatchPc = 9
 			else
-				__PC = 10
+				_dispatchPc = 10
 			end
-		elseif __PC == 9 then
+		elseif _dispatchPc == 9 then
 			v24 = lua_type(a0, 4294967295)
 			v25 = lua_typename(a0, v24)
 			v26 = luaL_error(a0, _str_11, v25, v10)
-			__PC = 10
-		elseif __PC == 10 then
+			_dispatchPc = 10
+		elseif _dispatchPc == 10 then
 			luaL_addvalue(v0)
-			__PC = 11
-		elseif __PC == 11 then
+			_dispatchPc = 11
+		elseif _dispatchPc == 11 then
 			luaL_pushresult(v0)
 			llvm_lifetime_end_p0(v1)
 			llvm_lifetime_end_p0(v0)
@@ -129,8 +129,8 @@ function tconcat(a0: ptr): number
 		end
 	end
 end
-_functab[455] = tconcat
-mwrite("u32", _mfunctab + 1816, 455)
+_functab[539] = tconcat
+mwrite("u32", _mfunctab + 1816, 539)
 
 -- i32 (ptr)
 function foreach(a0: ptr): number
@@ -166,8 +166,8 @@ function foreach(a0: ptr): number
 	end
 	return v6
 end
-_functab[456] = foreach
-mwrite("u32", _mfunctab + 1820, 456)
+_functab[540] = foreach
+mwrite("u32", _mfunctab + 1820, 540)
 
 -- i32 (ptr)
 function foreachi(a0: ptr): number
@@ -176,11 +176,11 @@ function foreachi(a0: ptr): number
 	v0lo, v0hi = lua_objlen(a0, 1)
 	v1 = bit32.band(v0lo, 4294967295)
 	luaL_checktype(a0, 2, 6)
-	v2 = (bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(1, 32 - 32), 32 - 32))
+	v2 = ((bit32.bxor(v1, 2147483648) - 2147483648) < (bit32.bxor(1, 2147483648) - 2147483648))
 	if v2 then
 		v11 = 0
 	else
-		v3lo, v3hi = bit32.band(v0lo + 1, 0xFFFFFFFF), bit32.band(v0hi + 0 + (v0lo + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+		v3lo, v3hi = bit32.band(v0lo + 1, 0xFFFFFFFF), bit32.band(v0hi + 0 + (v0lo + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 		v4lo, v4hi = bit32.band(v3lo, 4294967295), bit32.band(v3hi, 0)
 		v5lo, v5hi = 1, 0
 		while true do
@@ -196,7 +196,7 @@ function foreachi(a0: ptr): number
 				break
 			end
 			lua_settop(a0, 4294967294)
-			v9lo, v9hi = bit32.band(v5lo + 1, 0xFFFFFFFF), bit32.band(v5hi + 0 + (v5lo + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			v9lo, v9hi = bit32.band(v5lo + 1, 0xFFFFFFFF), bit32.band(v5hi + 0 + (v5lo + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			v10 = (v9lo == v4lo and v9hi == v4hi)
 			if v10 then
 				v11 = 0
@@ -208,8 +208,8 @@ function foreachi(a0: ptr): number
 	end
 	return v11
 end
-_functab[457] = foreachi
-mwrite("u32", _mfunctab + 1824, 457)
+_functab[541] = foreachi
+mwrite("u32", _mfunctab + 1824, 541)
 
 -- i32 (ptr)
 function getn(a0: ptr): number
@@ -221,8 +221,8 @@ function getn(a0: ptr): number
 	lua_pushinteger(a0, v2lo, v2hi)
 	return 1
 end
-_functab[458] = getn
-mwrite("u32", _mfunctab + 1828, 458)
+_functab[542] = getn
+mwrite("u32", _mfunctab + 1828, 542)
 
 -- i32 (ptr)
 function maxn(a0: ptr): number
@@ -259,15 +259,15 @@ function maxn(a0: ptr): number
 	lua_pushnumber(a0, v11)
 	return 1
 end
-_functab[459] = maxn
-mwrite("u32", _mfunctab + 1832, 459)
+_functab[543] = maxn
+mwrite("u32", _mfunctab + 1832, 543)
 
 -- i32 (ptr)
 function tinsert(a0: ptr): number
 	local v0lo: number, v0hi: number, v1: number, v2: number, v3: number, v4lo: number, v4hi: number, v5: number, v6: boolean, v7: number, v8: number, v9: boolean, v10: number, v11: number, v12: number
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			luaL_checktype(a0, 1, 5)
 			v0lo, v0hi = lua_objlen(a0, 1)
 			v1 = bit32.band(v0lo, 4294967295)
@@ -275,50 +275,50 @@ function tinsert(a0: ptr): number
 			v3 = lua_gettop(a0)
 			if v3 == 2 then
 				v11 = v2
-				__PC = 3
+				_dispatchPc = 3
 			elseif v3 == 3 then
-				__PC = 1
+				_dispatchPc = 1
 			else
-				__PC = 4
+				_dispatchPc = 4
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			v4lo, v4hi = luaL_checkinteger(a0, 2)
 			v5 = bit32.band(v4lo, 4294967295)
-			v6 = (bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(v5, 32 - 32), 32 - 32))
+			v6 = ((bit32.bxor(v1, 2147483648) - 2147483648) < (bit32.bxor(v5, 2147483648) - 2147483648))
 			if v6 then
 				v11 = v5
-				__PC = 3
+				_dispatchPc = 3
 			else
 				v7 = v2
-				__PC = 2
+				_dispatchPc = 2
 			end
-		elseif __PC == 2 then
+		elseif _dispatchPc == 2 then
 			v8 = bit32.band((v7 + 4294967295), 4294967295)
 			lua_rawgeti(a0, 1, v8)
 			lua_rawseti(a0, 1, v7)
-			v9 = (bit32.arshift(bit32.lshift(v8, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(v5, 32 - 32), 32 - 32))
+			v9 = ((bit32.bxor(v8, 2147483648) - 2147483648) > (bit32.bxor(v5, 2147483648) - 2147483648))
 			if v9 then
 				v7 = v8
-				__PC = 2
+				_dispatchPc = 2
 			else
 				v11 = v5
-				__PC = 3
+				_dispatchPc = 3
 			end
-		elseif __PC == 3 then
+		elseif _dispatchPc == 3 then
 			lua_rawseti(a0, 1, v11)
 			v12 = 0
-			__PC = 5
-		elseif __PC == 4 then
+			_dispatchPc = 5
+		elseif _dispatchPc == 4 then
 			v10 = luaL_error(a0, _str_12)
 			v12 = v10
-			__PC = 5
-		elseif __PC == 5 then
+			_dispatchPc = 5
+		elseif _dispatchPc == 5 then
 			return v12
 		end
 	end
 end
-_functab[460] = tinsert
-mwrite("u32", _mfunctab + 1836, 460)
+_functab[544] = tinsert
+mwrite("u32", _mfunctab + 1836, 544)
 
 -- i32 (ptr)
 function tremove(a0: ptr): number
@@ -330,14 +330,14 @@ function tremove(a0: ptr): number
 	v3lo, v3hi = _i64_ashr(v2lo, v2hi, 32)
 	v4lo, v4hi = luaL_optinteger(a0, 2, v3lo, v3hi)
 	v5 = bit32.band(v4lo, 4294967295)
-	v6 = (bit32.arshift(bit32.lshift(v5, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(1, 32 - 32), 32 - 32))
-	v7 = (bit32.arshift(bit32.lshift(v5, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32))
+	v6 = ((bit32.bxor(v5, 2147483648) - 2147483648) < (bit32.bxor(1, 2147483648) - 2147483648))
+	v7 = ((bit32.bxor(v5, 2147483648) - 2147483648) > (bit32.bxor(v1, 2147483648) - 2147483648))
 	v8 = (v6 or v7)
 	if v8 then
 		v13 = 0
 	else
 		lua_rawgeti(a0, 1, v5)
-		v9 = (bit32.arshift(bit32.lshift(v5, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32))
+		v9 = ((bit32.bxor(v5, 2147483648) - 2147483648) < (bit32.bxor(v1, 2147483648) - 2147483648))
 		if v9 then
 			v10 = v5
 			while true do
@@ -357,8 +357,8 @@ function tremove(a0: ptr): number
 	end
 	return v13
 end
-_functab[461] = tremove
-mwrite("u32", _mfunctab + 1840, 461)
+_functab[545] = tremove
+mwrite("u32", _mfunctab + 1840, 545)
 
 -- i32 (ptr)
 function setn(a0: ptr): number
@@ -368,8 +368,8 @@ function setn(a0: ptr): number
 	lua_pushvalue(a0, 1)
 	return 1
 end
-_functab[462] = setn
-mwrite("u32", _mfunctab + 1844, 462)
+_functab[546] = setn
+mwrite("u32", _mfunctab + 1844, 546)
 
 -- i32 (ptr)
 function sort(a0: ptr): number
@@ -378,7 +378,7 @@ function sort(a0: ptr): number
 	v0lo, v0hi = lua_objlen(a0, 1)
 	luaL_checkstack(a0, 40, _str_10)
 	v1 = lua_type(a0, 2)
-	v2 = (bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(1, 32 - 32), 32 - 32))
+	v2 = ((bit32.bxor(v1, 2147483648) - 2147483648) < (bit32.bxor(1, 2147483648) - 2147483648))
 	if v2 then
 	else
 		luaL_checktype(a0, 2, 6)
@@ -388,13 +388,13 @@ function sort(a0: ptr): number
 	auxsort(a0, 1, v3)
 	return 0
 end
-_functab[463] = sort
-mwrite("u32", _mfunctab + 1848, 463)
+_functab[547] = sort
+mwrite("u32", _mfunctab + 1848, 547)
 
 -- void (ptr, i32, i32)
 function auxsort(a0: ptr, a1: number, a2: number): unknown
 	local v0: boolean, v1: number, v2: number, v3: number, v4: boolean, v5: number, v6: boolean, v7: number, v8: number, v9: number, v10: boolean, v11: number, v12: boolean, v13: boolean, v14: number, v15: number, v16: number, v17: number, v18: number, v19: number, v20: boolean, v21: number, v22: number, v23: number, v24: number, v25: boolean, v26: number, v27: number, v28: boolean, v29: number, v30: number, v31: number, v32: boolean, v33: number, v34: number, v35: boolean, v36: number, v37: number, v38: number, v39: boolean, v40: number, v41: number, v42: boolean, v43: number, v44: number, v45: boolean, v46: number, v47: number, v48: number, v49: number, v50: number, v51: boolean
-	v0 = (bit32.arshift(bit32.lshift(a1, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(a2, 32 - 32), 32 - 32))
+	v0 = ((bit32.bxor(a1, 2147483648) - 2147483648) < (bit32.bxor(a2, 2147483648) - 2147483648))
 	if v0 then
 		v1, v2 = a2, a1
 		repeat
@@ -414,7 +414,7 @@ function auxsort(a0: ptr, a1: number, a2: number): unknown
 				break
 			else
 				v7 = bit32.band((v1 + v2), 4294967295)
-				v8 = bit32.band(math.modf(bit32.arshift(bit32.lshift(v7, 32 - 32), 32 - 32) / bit32.arshift(bit32.lshift(2, 32 - 32), 32 - 32)), 4294967295)
+				v8 = bit32.band(math.modf((bit32.bxor(v7, 2147483648) - 2147483648) / (bit32.bxor(2, 2147483648) - 2147483648)), 4294967295)
 				lua_rawgeti(a0, 1, v8)
 				lua_rawgeti(a0, 1, v2)
 				v9 = sort_comp(a0, 4294967294, 4294967295)
@@ -455,7 +455,7 @@ function auxsort(a0: ptr, a1: number, a2: number): unknown
 						else
 							v26, v27 = v18, v17
 							repeat
-								v28 = (bit32.arshift(bit32.lshift(v27, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32))
+								v28 = ((bit32.bxor(v27, 2147483648) - 2147483648) < (bit32.bxor(v1, 2147483648) - 2147483648))
 								if v28 then
 								else
 									v29 = luaL_error(a0, _str_14)
@@ -481,7 +481,7 @@ function auxsort(a0: ptr, a1: number, a2: number): unknown
 						else
 							v33, v34 = v23, v16
 							repeat
-								v35 = (bit32.arshift(bit32.lshift(v34, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(v2, 32 - 32), 32 - 32))
+								v35 = ((bit32.bxor(v34, 2147483648) - 2147483648) > (bit32.bxor(v2, 2147483648) - 2147483648))
 								if v35 then
 								else
 									v36 = luaL_error(a0, _str_14)
@@ -498,7 +498,7 @@ function auxsort(a0: ptr, a1: number, a2: number): unknown
 								end
 							until v39
 						end
-						v42 = (bit32.arshift(bit32.lshift(v40, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(v22, 32 - 32), 32 - 32))
+						v42 = ((bit32.bxor(v40, 2147483648) - 2147483648) > (bit32.bxor(v22, 2147483648) - 2147483648))
 						if v42 then
 							v15, v16, v17 = v22, v41, v22
 						else
@@ -511,14 +511,14 @@ function auxsort(a0: ptr, a1: number, a2: number): unknown
 					lua_rawseti(a0, 1, v22)
 					v43 = bit32.band((v22 - v2), 4294967295)
 					v44 = bit32.band((v1 - v22), 4294967295)
-					v45 = (bit32.arshift(bit32.lshift(v43, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(v44, 32 - 32), 32 - 32))
+					v45 = ((bit32.bxor(v43, 2147483648) - 2147483648) < (bit32.bxor(v44, 2147483648) - 2147483648))
 					v46 = bit32.band((v21 + 2), 4294967295)
 					v47 = (if v45 then v46 else v2)
 					v48 = (if v45 then v1 else v21)
 					v49 = (if v45 then v21 else v1)
 					v50 = (if v45 then v2 else v46)
 					auxsort(a0, v50, v49)
-					v51 = (bit32.arshift(bit32.lshift(v47, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(v48, 32 - 32), 32 - 32))
+					v51 = ((bit32.bxor(v47, 2147483648) - 2147483648) < (bit32.bxor(v48, 2147483648) - 2147483648))
 					if v51 then
 						v1, v2 = v48, v47
 					else
@@ -529,8 +529,8 @@ function auxsort(a0: ptr, a1: number, a2: number): unknown
 	end
 	return
 end
-_functab[464] = auxsort
-mwrite("u32", _mfunctab + 1852, 464)
+_functab[548] = auxsort
+mwrite("u32", _mfunctab + 1852, 548)
 
 -- i32 (ptr, i32, i32)
 function sort_comp(a0: ptr, a1: number, a2: number): number
@@ -553,8 +553,8 @@ function sort_comp(a0: ptr, a1: number, a2: number): number
 	end
 	return v6
 end
-_functab[465] = sort_comp
-mwrite("u32", _mfunctab + 1856, 465)
+_functab[549] = sort_comp
+mwrite("u32", _mfunctab + 1856, 549)
 
 mwrite("u8", _str + 0, 116)
 mwrite("u8", _str + 1, 97)
@@ -562,23 +562,23 @@ mwrite("u8", _str + 2, 98)
 mwrite("u8", _str + 3, 108)
 mwrite("u8", _str + 4, 101)
 mwrite("ptr", tab_funcs + 0, _str_1)
-mwrite("ptr", tab_funcs + 8, 455)
+mwrite("ptr", tab_funcs + 8, 539)
 mwrite("ptr", tab_funcs + 16, _str_2)
-mwrite("ptr", tab_funcs + 24, 456)
+mwrite("ptr", tab_funcs + 24, 540)
 mwrite("ptr", tab_funcs + 32, _str_3)
-mwrite("ptr", tab_funcs + 40, 457)
+mwrite("ptr", tab_funcs + 40, 541)
 mwrite("ptr", tab_funcs + 48, _str_4)
-mwrite("ptr", tab_funcs + 56, 458)
+mwrite("ptr", tab_funcs + 56, 542)
 mwrite("ptr", tab_funcs + 64, _str_5)
-mwrite("ptr", tab_funcs + 72, 459)
+mwrite("ptr", tab_funcs + 72, 543)
 mwrite("ptr", tab_funcs + 80, _str_6)
-mwrite("ptr", tab_funcs + 88, 460)
+mwrite("ptr", tab_funcs + 88, 544)
 mwrite("ptr", tab_funcs + 96, _str_7)
-mwrite("ptr", tab_funcs + 104, 461)
+mwrite("ptr", tab_funcs + 104, 545)
 mwrite("ptr", tab_funcs + 112, _str_8)
-mwrite("ptr", tab_funcs + 120, 462)
+mwrite("ptr", tab_funcs + 120, 546)
 mwrite("ptr", tab_funcs + 128, _str_9)
-mwrite("ptr", tab_funcs + 136, 463)
+mwrite("ptr", tab_funcs + 136, 547)
 mwrite("u8", _str_1 + 0, 99)
 mwrite("u8", _str_1 + 1, 111)
 mwrite("u8", _str_1 + 2, 110)

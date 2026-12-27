@@ -118,23 +118,32 @@ l3::string Lifter::liftValue(LLVMValueRef val) {
 	}
 
 	case LLVMArgumentValueKind: {
+		LLVMTypeRef ty = LLVMTypeOf(val);
+		bool wide = LLVMGetTypeKind(ty) == LLVMIntegerTypeKind && LLVMGetIntTypeWidth(ty) == 64;
+		
 		const l3::string& name = lname(LLVMGetValueName(val));
-		if (name && !name.empty())
+		if (name && !name.empty()) {
+			if (wide) return "lo" + name + ", hi" + name;
 			return name;
+		}
 
 		LLVMValueRef fn = LLVMGetParamParent(val);
 		uint32_t count = LLVMCountParams(fn);
 		for (unsigned i = 0; i < count; i++) {
-			if (LLVMGetParam(fn, i) == val)
+			if (LLVMGetParam(fn, i) == val) {
+				if (wide) return "loa" + std::to_string(i) + ", hia" + std::to_string(i);
 				return "a" + std::to_string(i);
+			}
 		}
 		return "nil";
 	}
 
-	case LLVMFunctionValueKind:
-		if (auto it = funcIds.find(val))
+	case LLVMFunctionValueKind: {
+		if (auto it = funcIds.find(fname(val)))
 			return std::to_string(*it);
-		return lname(LLVMGetValueName(val));
+		else
+		return "nil";
+	}
 
 	case LLVMGlobalVariableValueKind:
 	case LLVMGlobalAliasValueKind:

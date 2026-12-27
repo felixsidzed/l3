@@ -3,57 +3,57 @@
 
 type ptr = number
 
-local _str_1 = _mglobals + 13031
-local _str_2 = _mglobals + 13041
-local _str_3 = _mglobals + 13050
-local _str_4 = _mglobals + 13101
-local _str_5 = _mglobals + 13106
-local _str_6 = _mglobals + 13115
-local _str_7 = _mglobals + 13116
-local _str_8 = _mglobals + 13118
-local _str_9 = _mglobals + 13158
-local _str_10 = _mglobals + 13160
-local _str_11 = _mglobals + 13202
-local _str_12 = _mglobals + 13207
-local _str_13 = _mglobals + 13213
-local _str_14 = _mglobals + 13218
-local _str_15 = _mglobals + 13224
-local _str_16 = _mglobals + 13227
-local _str_17 = _mglobals + 13231
-local _str_18 = _mglobals + 13237
-local _str_19 = _mglobals + 13241
-local _str_20 = _mglobals + 13247
-local _str_22 = _mglobals + 13249
-local _str_23 = _mglobals + 13258
-local _str_24 = _mglobals + 13264
-local _str_26 = _mglobals + 13270
-local _str_27 = _mglobals + 13274
-local _str_28 = _mglobals + 13279
-local _str_29 = _mglobals + 13285
-local _str_30 = _mglobals + 13291
-local _str_31 = _mglobals + 13301
-local _str_32 = _mglobals + 13304
-local _str_33 = _mglobals + 13307
-local _str_34 = _mglobals + 13310
-local _str_35 = _mglobals + 13313
-local _str_36 = _mglobals + 13316
-local _str_37 = _mglobals + 13319
-local _str_38 = _mglobals + 13322
-local _str_39 = _mglobals + 13325
-local _str_40 = _mglobals + 13328
-local _str_41 = _mglobals + 13334
-local _str_42 = _mglobals + 13358
-local _str_43 = _mglobals + 13379
-local _str_44 = _mglobals + 13393
-local _str_45 = _mglobals + 13416
+local _str_1 = _mglobals + 12479
+local _str_2 = _mglobals + 12489
+local _str_3 = _mglobals + 12498
+local _str_4 = _mglobals + 12549
+local _str_5 = _mglobals + 12554
+local _str_6 = _mglobals + 12563
+local _str_7 = _mglobals + 12564
+local _str_8 = _mglobals + 12566
+local _str_9 = _mglobals + 12606
+local _str_10 = _mglobals + 12608
+local _str_11 = _mglobals + 12650
+local _str_12 = _mglobals + 12655
+local _str_13 = _mglobals + 12661
+local _str_14 = _mglobals + 12666
+local _str_15 = _mglobals + 12672
+local _str_16 = _mglobals + 12675
+local _str_17 = _mglobals + 12679
+local _str_18 = _mglobals + 12685
+local _str_19 = _mglobals + 12689
+local _str_20 = _mglobals + 12695
+local _str_22 = _mglobals + 12697
+local _str_23 = _mglobals + 12706
+local _str_24 = _mglobals + 12712
+local _str_26 = _mglobals + 12718
+local _str_27 = _mglobals + 12722
+local _str_28 = _mglobals + 12727
+local _str_29 = _mglobals + 12733
+local _str_30 = _mglobals + 12739
+local _str_31 = _mglobals + 12749
+local _str_32 = _mglobals + 12752
+local _str_33 = _mglobals + 12755
+local _str_34 = _mglobals + 12758
+local _str_35 = _mglobals + 12761
+local _str_36 = _mglobals + 12764
+local _str_37 = _mglobals + 12767
+local _str_38 = _mglobals + 12770
+local _str_39 = _mglobals + 12773
+local _str_40 = _mglobals + 12776
+local _str_41 = _mglobals + 12782
+local _str_42 = _mglobals + 12806
+local _str_43 = _mglobals + 12827
+local _str_44 = _mglobals + 12841
+local _str_45 = _mglobals + 12864
 
 -- void (ptr, i32)
 function luaU_print(a0: ptr, a1: number): unknown
 	local v0: ptr, v1: number, v2: ptr, v3: ptr, v4: ptr, v5: number, v6: ptr, v7: ptr, v8: ptr, v9: number, v10: boolean, v11: ptr, v12: ptr, v13: number, v14: ptr, v15: number, v16: boolean, v17: ptr, v18: number, v19: number, v20: ptr, v21: number, v22: number, v23: ptr, v24: number, v25: boolean, v26: ptr, v27: boolean, v28: ptr, v29: ptr, v30: number, v31: number, v32: boolean, v33: ptr, v34: ptr, v35: number, v36: number, v37: boolean, v38: ptr, v39: number, v40: ptr, v41: number, v42: boolean, v43: ptr, v44: ptr, v45: number, v46: boolean, v47: ptr, v48: number, v49: boolean, v50: ptr, v51: number, v52: ptr, v53: ptr, v54: number, v55: boolean, v56: ptr, v57: ptr, v58: ptr, v59: ptr, v60: ptr, v61: number, v62lo: number, v62hi: number, v63: ptr, v64: number, v65: number, v66: number, v67: number, v68: number, v69: number, v70: number, v71: number, v72: ptr, v73: boolean, v74: number, v75: number, v76: ptr, v77: number, v78: number, v79: number, v80: boolean, v81: number, v82: number, v83: number, v84: number, v85lo: number, v85hi: number, v86: ptr, v87: ptr, v88: number, v89: ptr, v90: number, v91: number, v92: number, v93: number, v94: number, v95: boolean, v96: number, v97: number, v98: boolean, v99: number
 	local __v = {}
-	local __PC = 0
+	local _dispatchPc = 0
 	while true do
-		if __PC == 0 then
+		if _dispatchPc == 0 then
 			v0 = (a0 + 88)
 			v1 = mread("u32", v0)
 			v2 = (a0 + 64)
@@ -61,21 +61,21 @@ function luaU_print(a0: ptr, a1: number): unknown
 			v4 = (v3 + 24)
 			v5 = mread("u8", v4)
 			if v5 == 64 or v5 == 61 then
-				__PC = 1
+				_dispatchPc = 1
 			elseif v5 == 27 then
 				v7 = _str_1
-				__PC = 3
+				_dispatchPc = 3
 			else
-				__PC = 2
+				_dispatchPc = 2
 			end
-		elseif __PC == 1 then
+		elseif _dispatchPc == 1 then
 			v6 = (v3 + 25)
 			v7 = v6
-			__PC = 3
-		elseif __PC == 2 then
+			_dispatchPc = 3
+		elseif _dispatchPc == 2 then
 			v7 = _str_2
-			__PC = 3
-		elseif __PC == 3 then
+			_dispatchPc = 3
+		elseif _dispatchPc == 3 then
 			v8 = (a0 + 96)
 			v9 = mread("u32", v8)
 			v10 = (v9 == 0)
@@ -123,23 +123,23 @@ function luaU_print(a0: ptr, a1: number): unknown
 			v52 = (a0 + 24)
 			v53 = mread("ptr", v52)
 			v54 = mread("u32", v14)
-			v55 = (bit32.arshift(bit32.lshift(v54, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			v55 = ((bit32.bxor(v54, 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if v55 then
-				__PC = 4
+				_dispatchPc = 4
 			else
-				__PC = 42
+				_dispatchPc = 42
 			end
-		elseif __PC == 4 then
+		elseif _dispatchPc == 4 then
 			v56 = (a0 + 40)
 			v57 = (a0 + 32)
 			v58 = (a0 + 16)
 			v59 = (a0 + 72)
 			v60 = (a0 + 56)
 			v61 = 0
-			__PC = 5
-		elseif __PC == 5 then
-			v62lo, v62hi = bit32.arshift(bit32.lshift(v61, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v61, 32 - 32), 32 - 32), 31)
-			v63 = (v53 + bit32.arshift(bit32.lshift(v62lo, 32 - 32), 32 - 32) * 4)
+			_dispatchPc = 5
+		elseif _dispatchPc == 5 then
+			v62lo, v62hi = v61, bit32.arshift(v61, 31)
+			v63 = (v53 + (bit32.bxor(v62lo, 2147483648) - 2147483648) * 4)
 			v64 = mread("u32", v63)
 			v65 = bit32.band(v64, 63)
 			v66 = bit32.rshift(v64, 6)
@@ -151,292 +151,292 @@ function luaU_print(a0: ptr, a1: number): unknown
 			v72 = mread("ptr", v56)
 			v73 = (v72 == 0)
 			if v73 then
-				__PC = 8
+				_dispatchPc = 8
 			else
-				__PC = 6
+				_dispatchPc = 6
 			end
-		elseif __PC == 6 then
-			v76 = (v72 + bit32.arshift(bit32.lshift(v62lo, 32 - 32), 32 - 32) * 4)
+		elseif _dispatchPc == 6 then
+			v76 = (v72 + (bit32.bxor(v62lo, 2147483648) - 2147483648) * 4)
 			v77 = mread("u32", v76)
 			v78 = bit32.band((v61 + 1), 4294967295)
 			v79 = printf(_str_11, v78)
-			v80 = (bit32.arshift(bit32.lshift(v77, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			v80 = ((bit32.bxor(v77, 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if v80 then
-				__PC = 7
+				_dispatchPc = 7
 			else
 				v82 = v78
-				__PC = 9
+				_dispatchPc = 9
 			end
-		elseif __PC == 7 then
+		elseif _dispatchPc == 7 then
 			v81 = printf(_str_12, v77)
 			v84 = v78
-			__PC = 10
-		elseif __PC == 8 then
+			_dispatchPc = 10
+		elseif _dispatchPc == 8 then
 			v74 = bit32.band((v61 + 1), 4294967295)
 			v75 = printf(_str_11, v74)
 			v82 = v74
-			__PC = 9
-		elseif __PC == 9 then
+			_dispatchPc = 9
+		elseif _dispatchPc == 9 then
 			v83 = printf(_str_13)
 			v84 = v82
-			__PC = 10
-		elseif __PC == 10 then
+			_dispatchPc = 10
+		elseif _dispatchPc == 10 then
 			v85lo, v85hi = v65, 0
-			v86 = (luaP_opnames + bit32.arshift(bit32.lshift(v85lo, 32 - 32), 32 - 32) * 8)
+			v86 = (luaP_opnames + (bit32.bxor(v85lo, 2147483648) - 2147483648) * 8)
 			v87 = mread("ptr", v86)
 			v88 = printf(_str_14, v87)
-			v89 = (luaP_opmodes + bit32.arshift(bit32.lshift(v85lo, 32 - 32), 32 - 32))
+			v89 = (luaP_opmodes + (bit32.bxor(v85lo, 2147483648) - 2147483648))
 			v90 = mread("u8", v89)
 			v91 = v90
 			v92 = bit32.band(v91, 3)
 			if v92 == 0 then
-				__PC = 17
+				_dispatchPc = 17
 			elseif v92 == 1 then
-				__PC = 14
+				_dispatchPc = 14
 			elseif v92 == 2 then
-				__PC = 11
+				_dispatchPc = 11
 			elseif v92 == 3 then
-				__PC = 21
+				_dispatchPc = 21
 			else
-				__PC = 55
+				_dispatchPc = 55
 			end
-		elseif __PC == 11 then
+		elseif _dispatchPc == 11 then
 			__v[228] = (v65 == 22)
 			if __v[228] then
-				__PC = 13
+				_dispatchPc = 13
 			else
-				__PC = 12
+				_dispatchPc = 12
 			end
-		elseif __PC == 12 then
+		elseif _dispatchPc == 12 then
 			__v[232] = printf(_str_17, v67, v71)
-			__PC = 21
-		elseif __PC == 13 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 13 then
 			__v[230] = printf(_str_15, v71)
-			__PC = 26
-		elseif __PC == 14 then
+			_dispatchPc = 26
+		elseif _dispatchPc == 14 then
 			__v[218] = bit32.band(v91, 48)
 			__v[220] = (__v[218] == 48)
 			if __v[220] then
-				__PC = 16
+				_dispatchPc = 16
 			else
-				__PC = 15
+				_dispatchPc = 15
 			end
-		elseif __PC == 15 then
+		elseif _dispatchPc == 15 then
 			__v[226] = printf(_str_17, v67, v69)
-			__PC = 21
-		elseif __PC == 16 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 16 then
 			__v[222] = bit32.bxor(v69, 4294967295)
 			__v[224] = printf(_str_17, v67, __v[222])
-			__PC = 21
-		elseif __PC == 17 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 17 then
 			v93 = printf(_str_15, v67)
 			v94 = bit32.band(v90, 48)
 			v95 = (v94 == 0)
 			if v95 then
-				__PC = 19
+				_dispatchPc = 19
 			else
-				__PC = 18
+				_dispatchPc = 18
 			end
-		elseif __PC == 18 then
+		elseif _dispatchPc == 18 then
 			v96 = bit32.band(v68, 255)
 			v97 = bit32.bxor(v96, 4294967295)
-			v98 = (bit32.arshift(bit32.lshift(v64, 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			v98 = ((bit32.bxor(v64, 2147483648) - 2147483648) < (bit32.bxor(0, 2147483648) - 2147483648))
 			v99 = (if v98 then v97 else v68)
 			__v[200] = printf(_str_16, v99)
-			__PC = 19
-		elseif __PC == 19 then
+			_dispatchPc = 19
+		elseif _dispatchPc == 19 then
 			__v[202] = bit32.band(v90, 12)
 			__v[204] = (__v[202] == 0)
 			if __v[204] then
-				__PC = 21
+				_dispatchPc = 21
 			else
-				__PC = 20
+				_dispatchPc = 20
 			end
-		elseif __PC == 20 then
+		elseif _dispatchPc == 20 then
 			__v[206] = bit32.band(v64, 4194304)
 			__v[208] = (__v[206] == 0)
 			__v[210] = bit32.band(v69, 255)
 			__v[212] = bit32.bxor(__v[210], 4294967295)
 			__v[214] = (if __v[208] then v70 else __v[212])
 			__v[216] = printf(_str_16, __v[214])
-			__PC = 21
-		elseif __PC == 21 then
+			_dispatchPc = 21
+		elseif _dispatchPc == 21 then
 			if v65 == 1 then
-				__PC = 40
+				_dispatchPc = 40
 			elseif v65 == 4 or v65 == 8 then
-				__PC = 37
+				_dispatchPc = 37
 			elseif v65 == 5 or v65 == 7 then
-				__PC = 36
+				_dispatchPc = 36
 			elseif v65 == 6 or v65 == 11 then
-				__PC = 34
+				_dispatchPc = 34
 			elseif v65 == 9 or v65 == 12 or v65 == 13 or v65 == 14 or v65 == 15 or v65 == 17 or v65 == 23 or v65 == 24 or v65 == 25 then
-				__PC = 27
+				_dispatchPc = 27
 			elseif v65 == 22 or v65 == 31 or v65 == 32 then
-				__PC = 26
+				_dispatchPc = 26
 			elseif v65 == 36 then
-				__PC = 25
+				_dispatchPc = 25
 			elseif v65 == 34 then
-				__PC = 22
+				_dispatchPc = 22
 			else
 				__v[330] = v61
-				__PC = 41
+				_dispatchPc = 41
 			end
-		elseif __PC == 22 then
+		elseif _dispatchPc == 22 then
 			__v[318] = (v70 == 0)
 			if __v[318] then
-				__PC = 24
+				_dispatchPc = 24
 			else
-				__PC = 23
+				_dispatchPc = 23
 			end
-		elseif __PC == 23 then
+		elseif _dispatchPc == 23 then
 			__v[328] = printf(_str_24, v70)
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 24 then
-			__v[320], __v[321] = bit32.arshift(bit32.lshift(v84, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(v84, 32 - 32), 32 - 32), 31)
-			__v[322] = (v53 + bit32.arshift(bit32.lshift(__v[320], 32 - 32), 32 - 32) * 4)
+			_dispatchPc = 41
+		elseif _dispatchPc == 24 then
+			__v[320], __v[321] = v84, bit32.arshift(v84, 31)
+			__v[322] = (v53 + (bit32.bxor(__v[320], 2147483648) - 2147483648) * 4)
 			__v[324] = mread("u32", __v[322])
 			__v[326] = printf(_str_24, __v[324])
 			__v[330] = v84
-			__PC = 41
-		elseif __PC == 25 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 25 then
 			__v[308] = mread("ptr", v57)
 			__v[310], __v[311] = v69, 0
-			__v[312] = (__v[308] + bit32.arshift(bit32.lshift(__v[310], 32 - 32), 32 - 32) * 8)
+			__v[312] = (__v[308] + (bit32.bxor(__v[310], 2147483648) - 2147483648) * 8)
 			__v[314] = mread("ptr", __v[312])
 			__v[316] = printf(_str_23, __v[314])
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 26 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 26 then
 			__v[302] = bit32.band((v61 + 2), 4294967295)
 			__v[304] = bit32.band((__v[302] + v71), 4294967295)
 			__v[306] = printf(_str_22, __v[304])
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 27 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 27 then
 			__v[274] = bit32.band(v64, 4194304)
 			__v[276] = (__v[274] == 0)
 			__v[278] = bit32.band(v64, 2151677952)
 			__v[280] = (__v[278] == 0)
 			if __v[280] then
 				__v[330] = v61
-				__PC = 41
+				_dispatchPc = 41
 			else
-				__PC = 28
+				_dispatchPc = 28
 			end
-		elseif __PC == 28 then
-			__v[282] = (bit32.arshift(bit32.lshift(v64, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(4294967295, 32 - 32), 32 - 32))
+		elseif _dispatchPc == 28 then
+			__v[282] = ((bit32.bxor(v64, 2147483648) - 2147483648) > (bit32.bxor(4294967295, 2147483648) - 2147483648))
 			__v[284] = printf(_str_18)
 			if __v[282] then
-				__PC = 30
+				_dispatchPc = 30
 			else
-				__PC = 29
+				_dispatchPc = 29
 			end
-		elseif __PC == 29 then
+		elseif _dispatchPc == 29 then
 			__v[286] = bit32.band(v68, 255)
 			PrintConstant(a0, __v[286])
-			__PC = 31
-		elseif __PC == 30 then
+			_dispatchPc = 31
+		elseif _dispatchPc == 30 then
 			__v[288] = mread("ptr", stdout)
 			__v[290] = putc(45, __v[288])
-			__PC = 31
-		elseif __PC == 31 then
+			_dispatchPc = 31
+		elseif _dispatchPc == 31 then
 			__v[292] = mread("ptr", stdout)
 			__v[294] = putc(32, __v[292])
 			if __v[276] then
-				__PC = 33
+				_dispatchPc = 33
 			else
-				__PC = 32
+				_dispatchPc = 32
 			end
-		elseif __PC == 32 then
+		elseif _dispatchPc == 32 then
 			__v[296] = bit32.band(v69, 255)
 			PrintConstant(a0, __v[296])
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 33 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 33 then
 			__v[298] = mread("ptr", stdout)
 			__v[300] = putc(45, __v[298])
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 34 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 34 then
 			__v[266] = bit32.band(v64, 4194304)
 			__v[268] = (__v[266] == 0)
 			if __v[268] then
 				__v[330] = v61
-				__PC = 41
+				_dispatchPc = 41
 			else
-				__PC = 35
+				_dispatchPc = 35
 			end
-		elseif __PC == 35 then
+		elseif _dispatchPc == 35 then
 			__v[270] = printf(_str_18)
 			__v[272] = bit32.band(v69, 255)
 			PrintConstant(a0, __v[272])
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 36 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 36 then
 			__v[254] = mread("ptr", v58)
 			__v[256], __v[257] = v69, 0
-			__v[258] = (__v[254] + bit32.arshift(bit32.lshift(__v[256], 32 - 32), 32 - 32) * 16)
+			__v[258] = (__v[254] + (bit32.bxor(__v[256], 2147483648) - 2147483648) * 16)
 			__v[260] = mread("ptr", __v[258])
 			__v[262] = (__v[260] + 24)
 			__v[264] = printf(_str_19, __v[262])
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 37 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 37 then
 			__v[236] = mread("u32", v59)
-			__v[238] = (bit32.arshift(bit32.lshift(__v[236], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			__v[238] = ((bit32.bxor(__v[236], 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if __v[238] then
-				__PC = 38
+				_dispatchPc = 38
 			else
 				__v[250] = _str_20
-				__PC = 39
+				_dispatchPc = 39
 			end
-		elseif __PC == 38 then
+		elseif _dispatchPc == 38 then
 			__v[240] = mread("ptr", v60)
 			__v[242], __v[243] = v68, 0
-			__v[244] = (__v[240] + bit32.arshift(bit32.lshift(__v[242], 32 - 32), 32 - 32) * 8)
+			__v[244] = (__v[240] + (bit32.bxor(__v[242], 2147483648) - 2147483648) * 8)
 			__v[246] = mread("ptr", __v[244])
 			__v[248] = (__v[246] + 24)
 			__v[250] = __v[248]
-			__PC = 39
-		elseif __PC == 39 then
+			_dispatchPc = 39
+		elseif _dispatchPc == 39 then
 			__v[252] = printf(_str_19, __v[250])
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 40 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 40 then
 			__v[234] = printf(_str_18)
 			PrintConstant(a0, v69)
 			__v[330] = v61
-			__PC = 41
-		elseif __PC == 41 then
+			_dispatchPc = 41
+		elseif _dispatchPc == 41 then
 			__v[332] = mread("ptr", stdout)
 			__v[334] = putc(10, __v[332])
 			__v[336] = bit32.band((__v[330] + 1), 4294967295)
-			__v[338] = (bit32.arshift(bit32.lshift(__v[336], 32 - 32), 32 - 32) < bit32.arshift(bit32.lshift(v54, 32 - 32), 32 - 32))
+			__v[338] = ((bit32.bxor(__v[336], 2147483648) - 2147483648) < (bit32.bxor(v54, 2147483648) - 2147483648))
 			if __v[338] then
 				v61 = __v[336]
-				__PC = 5
+				_dispatchPc = 5
 			else
-				__PC = 42
+				_dispatchPc = 42
 			end
-		elseif __PC == 42 then
+		elseif _dispatchPc == 42 then
 			__v[340] = (a1 == 0)
 			if __v[340] then
-				__PC = 51
+				_dispatchPc = 51
 			else
-				__PC = 43
+				_dispatchPc = 43
 			end
-		elseif __PC == 43 then
+		elseif _dispatchPc == 43 then
 			__v[342] = mread("u32", v44)
 			__v[344] = printf(_str_41, __v[342], a0)
-			__v[346] = (bit32.arshift(bit32.lshift(__v[342], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			__v[346] = ((bit32.bxor(__v[342], 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if __v[346] then
 				__v[348] = 0
-				__PC = 44
+				_dispatchPc = 44
 			else
-				__PC = 45
+				_dispatchPc = 45
 			end
-		elseif __PC == 44 then
+		elseif _dispatchPc == 44 then
 			__v[350] = bit32.band((__v[348] + 1), 4294967295)
 			__v[352] = printf(_str_11, __v[350])
 			PrintConstant(a0, __v[348])
@@ -444,28 +444,28 @@ function luaU_print(a0: ptr, a1: number): unknown
 			__v[356] = putc(10, __v[354])
 			__v[358] = (__v[350] == __v[342])
 			if __v[358] then
-				__PC = 45
+				_dispatchPc = 45
 			else
 				__v[348] = __v[350]
-				__PC = 44
+				_dispatchPc = 44
 			end
-		elseif __PC == 45 then
+		elseif _dispatchPc == 45 then
 			__v[360] = mread("u32", v40)
 			__v[362] = printf(_str_42, __v[360], a0)
-			__v[364] = (bit32.arshift(bit32.lshift(__v[360], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			__v[364] = ((bit32.bxor(__v[360], 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if __v[364] then
-				__PC = 46
+				_dispatchPc = 46
 			else
-				__PC = 48
+				_dispatchPc = 48
 			end
-		elseif __PC == 46 then
+		elseif _dispatchPc == 46 then
 			__v[366] = (a0 + 48)
 			__v[368], __v[369] = __v[360], 0
 			__v[370], __v[371] = 0, 0
-			__PC = 47
-		elseif __PC == 47 then
+			_dispatchPc = 47
+		elseif _dispatchPc == 47 then
 			__v[372] = mread("ptr", __v[366])
-			__v[374] = (__v[372] + bit32.arshift(bit32.lshift(__v[370], 32 - 32), 32 - 32) * 16)
+			__v[374] = (__v[372] + (bit32.bxor(__v[370], 2147483648) - 2147483648) * 16)
 			__v[376] = mread("ptr", __v[374])
 			__v[378] = (__v[376] + 24)
 			__v[380] = (__v[374] + 8)
@@ -476,89 +476,89 @@ function luaU_print(a0: ptr, a1: number): unknown
 			__v[390] = bit32.band((__v[388] + 1), 4294967295)
 			__v[392] = bit32.band(__v[370], 4294967295)
 			__v[394] = printf(_str_43, __v[392], __v[378], __v[384], __v[390])
-			__v[396], __v[397] = bit32.band(__v[370] + 1, 0xFFFFFFFF), bit32.band(__v[371] + 0 + (__v[370] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[396], __v[397] = bit32.band(__v[370] + 1, 0xFFFFFFFF), bit32.band(__v[371] + 0 + (__v[370] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[398] = (__v[396] == __v[368] and __v[397] == __v[369])
 			if __v[398] then
-				__PC = 48
+				_dispatchPc = 48
 			else
 				__v[370], __v[371] = __v[396], __v[397]
-				__PC = 47
+				_dispatchPc = 47
 			end
-		elseif __PC == 48 then
+		elseif _dispatchPc == 48 then
 			__v[400] = (a0 + 72)
 			__v[402] = mread("u32", __v[400])
 			__v[404] = printf(_str_44, __v[402], a0)
 			__v[406] = (a0 + 56)
 			__v[408] = mread("ptr", __v[406])
 			__v[410] = (__v[408] ~= 0)
-			__v[412] = (bit32.arshift(bit32.lshift(__v[402], 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+			__v[412] = ((bit32.bxor(__v[402], 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			__v[414] = (__v[412] and __v[410])
 			if __v[414] then
-				__PC = 49
+				_dispatchPc = 49
 			else
-				__PC = 51
+				_dispatchPc = 51
 			end
-		elseif __PC == 49 then
+		elseif _dispatchPc == 49 then
 			__v[416], __v[417] = __v[402], 0
 			__v[418], __v[419] = 0, 0
-			__PC = 50
-		elseif __PC == 50 then
+			_dispatchPc = 50
+		elseif _dispatchPc == 50 then
 			__v[420] = mread("ptr", __v[406])
-			__v[422] = (__v[420] + bit32.arshift(bit32.lshift(__v[418], 32 - 32), 32 - 32) * 8)
+			__v[422] = (__v[420] + (bit32.bxor(__v[418], 2147483648) - 2147483648) * 8)
 			__v[424] = mread("ptr", __v[422])
 			__v[426] = (__v[424] + 24)
 			__v[428] = bit32.band(__v[418], 4294967295)
 			__v[430] = printf(_str_45, __v[428], __v[426])
-			__v[432], __v[433] = bit32.band(__v[418] + 1, 0xFFFFFFFF), bit32.band(__v[419] + 0 + (__v[418] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[432], __v[433] = bit32.band(__v[418] + 1, 0xFFFFFFFF), bit32.band(__v[419] + 0 + (__v[418] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[434] = (__v[432] == __v[416] and __v[433] == __v[417])
 			if __v[434] then
-				__PC = 51
+				_dispatchPc = 51
 			else
 				__v[418], __v[419] = __v[432], __v[433]
-				__PC = 50
+				_dispatchPc = 50
 			end
-		elseif __PC == 51 then
-			__v[436] = (bit32.arshift(bit32.lshift(v1, 32 - 32), 32 - 32) > bit32.arshift(bit32.lshift(0, 32 - 32), 32 - 32))
+		elseif _dispatchPc == 51 then
+			__v[436] = ((bit32.bxor(v1, 2147483648) - 2147483648) > (bit32.bxor(0, 2147483648) - 2147483648))
 			if __v[436] then
-				__PC = 52
+				_dispatchPc = 52
 			else
-				__PC = 54
+				_dispatchPc = 54
 			end
-		elseif __PC == 52 then
+		elseif _dispatchPc == 52 then
 			__v[438] = (a0 + 32)
 			__v[440], __v[441] = v1, 0
 			__v[442], __v[443] = 0, 0
-			__PC = 53
-		elseif __PC == 53 then
+			_dispatchPc = 53
+		elseif _dispatchPc == 53 then
 			__v[444] = mread("ptr", __v[438])
-			__v[446] = (__v[444] + bit32.arshift(bit32.lshift(__v[442], 32 - 32), 32 - 32) * 8)
+			__v[446] = (__v[444] + (bit32.bxor(__v[442], 2147483648) - 2147483648) * 8)
 			__v[448] = mread("ptr", __v[446])
 			luaU_print(__v[448], a1)
-			__v[450], __v[451] = bit32.band(__v[442] + 1, 0xFFFFFFFF), bit32.band(__v[443] + 0 + (__v[442] + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+			__v[450], __v[451] = bit32.band(__v[442] + 1, 0xFFFFFFFF), bit32.band(__v[443] + 0 + (__v[442] + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 			__v[452] = (__v[450] == __v[440] and __v[451] == __v[441])
 			if __v[452] then
-				__PC = 54
+				_dispatchPc = 54
 			else
 				__v[442], __v[443] = __v[450], __v[451]
-				__PC = 53
+				_dispatchPc = 53
 			end
-		elseif __PC == 54 then
+		elseif _dispatchPc == 54 then
 			return
-		elseif __PC == 55 then
+		elseif _dispatchPc == 55 then
 			--   unreachable
 		end
 	end
 end
-_functab[507] = luaU_print
-mwrite("u32", _mfunctab + 2024, 507)
+_functab[571] = luaU_print
+mwrite("u32", _mfunctab + 2000, 571)
 
 -- void (ptr, i32)
 function PrintConstant(a0: ptr, a1: number): unknown
 	local v0: ptr, v1: ptr, v2lo: number, v2hi: number, v3: ptr, v4: ptr, v5: number, v6: number, v7: number, v8: boolean, v9: ptr, v10: number, v11: number, v12: number, v13: ptr, v14: ptr, v15: ptr, v16lo: number, v16hi: number, v17: ptr, v18: number, v19: boolean, v20lo: number, v20hi: number, v21: ptr, v22: number, v23: number, v24: number, v25: number, v26: number, v27: number, v28: number, v29: number, v30: number, v31: number, v32: number, v33: ptr, v34: ptr, v35lo: number, v35hi: number, v36: ptr, v37: number, v38: number, v39: boolean, v40: ptr, v41: number, v42: number, v43: number, v44lo: number, v44hi: number, v45: boolean, v46: ptr, v47: number, v48: number
 	v0 = (a0 + 16)
 	v1 = mread("ptr", v0)
-	v2lo, v2hi = bit32.arshift(bit32.lshift(a1, 32 - 32), 32 - 32), bit32.arshift(bit32.arshift(bit32.lshift(a1, 32 - 32), 32 - 32), 31)
-	v3 = (v1 + bit32.arshift(bit32.lshift(v2lo, 32 - 32), 32 - 32) * 16)
+	v2lo, v2hi = a1, bit32.arshift(a1, 31)
+	v3 = (v1 + (bit32.bxor(v2lo, 2147483648) - 2147483648) * 16)
 	v4 = (v3 + 8)
 	v5 = mread("u32", v4)
 	if v5 == 0 then
@@ -583,9 +583,9 @@ function PrintConstant(a0: ptr, a1: number): unknown
 		else
 			v20lo, v20hi = 0, 0
 			repeat
-				v21 = (v14 + bit32.arshift(bit32.lshift(v20lo, 32 - 32), 32 - 32))
+				v21 = (v14 + (bit32.bxor(v20lo, 2147483648) - 2147483648))
 				v22 = mread("u8", v21)
-				v23 = bit32.band(bit32.arshift(bit32.lshift(v22, 32 - 8), 32 - 8), 4294967295)
+				v23 = bit32.band(bit32.arshift(bit32.lshift(v22, 24), 24), 4294967295)
 				if v22 == 34 then
 					v24 = printf(_str_31)
 				elseif v22 == 92 then
@@ -608,7 +608,7 @@ function PrintConstant(a0: ptr, a1: number): unknown
 					v33 = __ctype_b_loc()
 					v34 = mread("ptr", v33)
 					v35lo, v35hi = v22, 0
-					v36 = (v34 + bit32.arshift(bit32.lshift(v35lo, 32 - 32), 32 - 32) * 2)
+					v36 = (v34 + (bit32.bxor(v35lo, 2147483648) - 2147483648) * 2)
 					v37 = mread("u16", v36)
 					v38 = bit32.band(v37, 16384)
 					v39 = (v38 == 0)
@@ -620,7 +620,7 @@ function PrintConstant(a0: ptr, a1: number): unknown
 						v41 = putc(v23, v40)
 					end
 				end
-				v44lo, v44hi = bit32.band(v20lo + 1, 0xFFFFFFFF), bit32.band(v20hi + 0 + (v20lo + 1 >= 0xFFFFFFFF and 1 or 0), 0xFFFFFFFF)
+				v44lo, v44hi = bit32.band(v20lo + 1, 0xFFFFFFFF), bit32.band(v20hi + 0 + (v20lo + 1 >= 0x100000000 and 1 or 0), 0xFFFFFFFF)
 				v45 = (v44lo == v16lo and v44hi == v16hi)
 				if not (v45) then
 					v20lo, v20hi = v44lo, v44hi
@@ -635,8 +635,8 @@ function PrintConstant(a0: ptr, a1: number): unknown
 	end
 	return
 end
-_functab[508] = PrintConstant
-mwrite("u32", _mfunctab + 2028, 508)
+_functab[573] = PrintConstant
+mwrite("u32", _mfunctab + 2004, 573)
 
 mwrite("u8", _str_1 + 0, 40)
 mwrite("u8", _str_1 + 1, 98)

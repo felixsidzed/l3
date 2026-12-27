@@ -210,7 +210,7 @@ return function(env: any, help: any)
 				local addr = args[ai]
 				ai += 1
 
-				local str = if addr == 0 or addr == nil then "(null)" else help.readcstr(addr) :: string
+				local str = if addr == 0 or addr == nil then "(null)" else help.readcstr(addr, prec) :: string
 				if prec ~= nil then
 					str = str:sub(1, prec)
 				end

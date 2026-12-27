@@ -80,7 +80,7 @@ return function(env: {[string]: any}, help: any)
 		local chunk = string.char(value % 256)
 		while len > 0 do
 			local n = math.min(len, PAGESIZE - va % PAGESIZE)
-			env.mwrite("string", va, string.rep(chunk, n))
+			env.mwrite("raw", va, string.rep(chunk, n))
 			va += n
 			len -= n
 		end
